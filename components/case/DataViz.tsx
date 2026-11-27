@@ -39,11 +39,8 @@ const RULES: [string, string][] = [
 
 const ROUNDS: { img: string; w: number; h: number; text: string }[] = [
   { img: "round-dark", w: 1400, h: 601, text: "Dark and glossy first: glass cubes, faceted tetrahedra, prisms. Striking, and too heavy for a tool used all day." },
-  { img: "round-light", w: 1400, h: 1198, text: "So the palette went light and the art carried the weight: six directions, from pearl cubes to ink marble." },
-  { img: "round-grass", w: 1400, h: 969, text: "The shards read as blades, so they grew into glass leaves: broad ones against long arching ones. Broad won." },
-  { img: "round-palettes", w: 1400, h: 1172, text: "The leaves in all six pastel palettes, compared on the same screen." },
-  { img: "round-blend", w: 1400, h: 969, text: "The last two blended: periwinkle warming to rose quartz, led from either end." },
-  { img: "round-blend-dark", w: 1400, h: 1731, text: "Both blends at night. Rose leads won: on a periwinkle page, the rose actions are the one warm thing." },
+  { img: "round-grass", w: 1400, h: 969, text: "Then light, and the art grew into glass leaves: broad ones against long arching ones. Broad won." },
+  { img: "round-blend-dark", w: 1400, h: 1731, text: "Periwinkle blended with rose quartz, seen at night. Rose leads won: on a periwinkle page, the rose actions are the one warm thing." },
 ];
 
 export function DataViz() {
@@ -106,9 +103,9 @@ export function DataViz() {
         <h3 className="text-h3 font-semibold">How the palette was chosen</h3>
         <p className="mt-2 max-w-[62ch] text-[17px] leading-relaxed text-ink-2">
           The colors came out of a recorded exploration, not a mood board: twelve rounds, each a set of options compared
-          on the same screens.
+          on the same screens. Three of them below.
         </p>
-        <ul className="mt-8 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-8 grid gap-x-8 gap-y-10 sm:grid-cols-3">
           {ROUNDS.map((r, i) => (
             <li key={r.img}>
               <span className="dv-shot dv-frame">

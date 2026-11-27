@@ -208,7 +208,7 @@ export default function Home() {
                 ["Launch", "A concept: a working web and phone app, about 8,500 lines of TypeScript, with tests."],
                 ["Result", "What I’d measure: drafts approved without edits, and meetings logged within a day."],
               ] as const).map(([step, text], i) => (
-                <li key={step} className="flex flex-col rounded-xl border border-line bg-surface p-5 sm:p-6">
+                <li key={step} className="flex flex-col rounded-xl bg-surface p-5 shadow-[var(--shadow-lift)] sm:p-6">
                   <span className="font-mono text-[13px] tracking-wide text-accent">{String(i + 1).padStart(2, "0")}</span>
                   <span className="mt-3 text-[17px] font-medium leading-snug">{step}</span>
                   <span className="mt-2 text-[15px] leading-relaxed text-ink-2 [text-wrap:pretty]">{text}</span>

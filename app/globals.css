@@ -1016,23 +1016,23 @@ button.sig-source:hover b {
   border-radius: 12px;
   box-shadow: var(--shadow-lift);
 }
-/* Silver in the light theme (decision 0112), graphite in the dark (0113): a brushed band, a thin dark bezel inside it. */
+/* White in the light theme, matte charcoal in the dark, like Morning Crate's phone (decision 0138; was silver and
+   graphite, decisions 0112 and 0113). No black bezel: a hairline edge and a soft shadow carry the shape. */
 .mob-frame {
   border-color: transparent;
   background:
     linear-gradient(var(--bg), var(--bg)) padding-box,
-    linear-gradient(145deg, #f6f7f9 0%, #cfd2d8 38%, #eceef1 62%, #b8bcc4 100%) border-box;
-  box-shadow: 0 0 0 1px #a9adb5, inset 0 0 0 3px #111216, var(--shadow-lift);
+    linear-gradient(#ffffff, #ffffff) border-box;
+  box-shadow: inset 0 0 0 1px rgb(15 18 30 / 0.05), 0 1px 2px rgb(15 18 30 / 0.08), 0 40px 80px -36px rgb(15 18 30 / 0.35);
 }
-/* Dark theme (decision 0113): graphite, with a thin light edge so it holds its shape on the dark page. */
 :root[data-theme="dark"] .mob-frame {
-  background: linear-gradient(var(--bg), var(--bg)) padding-box, linear-gradient(145deg, #3d4048 0%, #1d1f24 38%, #2b2e34 62%, #111215 100%) border-box;
-  box-shadow: 0 0 0 1px #3a3d45, inset 0 0 0 3px #111216, var(--shadow-lift);
+  background: linear-gradient(var(--bg), var(--bg)) padding-box, linear-gradient(#1d2027, #1d2027) border-box;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.09), 0 40px 80px -36px rgb(0 0 0 / 0.8);
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .mob-frame {
-    background: linear-gradient(var(--bg), var(--bg)) padding-box, linear-gradient(145deg, #3d4048 0%, #1d1f24 38%, #2b2e34 62%, #111215 100%) border-box;
-    box-shadow: 0 0 0 1px #3a3d45, inset 0 0 0 3px #111216, var(--shadow-lift);
+    background: linear-gradient(var(--bg), var(--bg)) padding-box, linear-gradient(#1d2027, #1d2027) border-box;
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.09), 0 40px 80px -36px rgb(0 0 0 / 0.8);
   }
 }
 .mob-tabs {
@@ -4741,26 +4741,39 @@ html[data-theme="dark"] .ask-wrap .ask-bullets > li::before {
   background: var(--viz-risk);
 }
 
-/* The phone recording in the walkthrough sits in a silver phone (decision 0134): a brushed band lit from the top
-   left, the same one the home page tile uses, with a thin black bezel around the screen. Silver in both themes. */
+/* The phone recording in the walkthrough sits in a white phone, matte charcoal in the dark theme, like Morning
+   Crate's (decision 0138; was silver, decision 0134). A hairline edge instead of a black bezel. */
 .case-demo.is-phone {
   max-width: 320px;
   margin-inline: auto;
   padding: 10px;
   border-radius: 46px;
-  background: linear-gradient(110deg, #f6f7f9 0%, #cfd2d8 38%, #eceef1 62%, #b8bcc4 100%);
+  background: #ffffff;
   box-shadow:
-    inset 0 0 0 1px #a9adb5,
-    inset 0 1px 0 rgb(255 255 255 / 0.9),
-    0 22px 44px -26px rgb(40 36 70 / 0.5);
+    inset 0 0 0 1px rgb(15 18 30 / 0.05),
+    inset 0 -4px 10px rgb(15 18 30 / 0.05),
+    0 1px 2px rgb(15 18 30 / 0.08),
+    0 30px 60px -30px rgb(15 18 30 / 0.35);
 }
 .case-demo.is-phone .case-demo-frame {
   max-width: none;
   margin: 0;
   border-radius: 36px;
-  outline: 3px solid #111216;
+  outline: 1px solid rgb(15 18 30 / 0.06);
   outline-offset: 0;
   box-shadow: none;
+}
+:root[data-theme="dark"] .case-demo.is-phone {
+  background: #1d2027;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.09), 0 30px 60px -30px rgb(0 0 0 / 0.8);
+}
+:root[data-theme="dark"] .case-demo.is-phone .case-demo-frame { outline-color: rgb(255 255 255 / 0.06); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .case-demo.is-phone {
+    background: #1d2027;
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.09), 0 30px 60px -30px rgb(0 0 0 / 0.8);
+  }
+  :root:not([data-theme="light"]) .case-demo.is-phone .case-demo-frame { outline-color: rgb(255 255 255 / 0.06); }
 }
 @media (min-width: 1024px) {
   .case-step-phone .case-demo.is-phone {
@@ -4821,7 +4834,7 @@ html[data-theme="dark"] .inter-item[data-kind="meet"] { --inter-edge: #3fd0a4; b
 html[data-theme="dark"] .inter-item[data-kind="email"] { --inter-edge: #bf9bea; background: #241e33; }
 html[data-theme="dark"] .inter-item[data-kind="ticket"] { --inter-edge: #f7b955; background: #282114; }
 
-/* On the phone recordings the Play and Pause button sits under the silver phone, off the screen (decision 0136).
+/* On the phone recordings the Play and Pause button sits under the phone, off the screen (decision 0136).
    The button is a child of the figure, not the frame, so the frame's overflow does not clip it. */
 .case-demo {
   position: relative;
@@ -4851,4 +4864,17 @@ html:root body .proto-card.inter-item {
 }
 .dv-frame img {
   outline: 1px solid var(--rule);
+}
+
+/* Like Morning Crate (decision 0138): the web recordings and chapter 04's pictures sit on a soft lift with rounded
+   corners instead of a hairline border. The phone recording keeps its white phone. */
+.case-demo:not(.is-phone) .case-demo-frame {
+  border-radius: 14px;
+  outline: 0;
+  box-shadow: var(--shadow-lift);
+}
+.dv-frame img {
+  outline: 0;
+  border-radius: 14px;
+  box-shadow: var(--shadow-lift);
 }
