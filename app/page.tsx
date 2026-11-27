@@ -194,7 +194,7 @@ export default function Home() {
             </div>
             <dl className="mt-10 grid gap-4 sm:grid-cols-3">
               {([
-                ["13", "products already put AI around the meeting, from Salesforce and HubSpot to Gong and Attio", "Per my research as of Nov 6, 2026"],
+                ["13", "products already put AI around the meeting, from Salesforce and HubSpot to Gong and Attio", "Per my research, begun in May 2026 and updated Nov 6, 2026"],
                 ["0 of 13", "show a source on every line the AI writes", "The same read"],
                 ["76%", "of CRM users say less than half of their CRM data is accurate", "Validity 2025 survey, via Cirrus Insight"],
               ] as const).map(([v, l, src]) => (

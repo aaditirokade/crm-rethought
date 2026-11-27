@@ -204,3 +204,4 @@ One line per commit: the commit message. Newest day at the bottom. Never rewrite
 - 2026-11-27: told as a story: the problem, solution and result up front, Daniel's slipped promise opens the challenge, descriptive titles; the session's prompt log (decision 0144).
 - 2026-11-27: Groundwork as the layer between the meeting and the record; what the team lead sees (decision 0145).
 - 2026-11-27: the background's research source reads "Per my research as of Nov 6, 2026".
+- 2026-11-27: the background's source reads "Per my research, begun in May 2026 and updated Nov 6, 2026"; the counts are from the Nov 6 read of public pages.
