@@ -215,6 +215,7 @@ export default function Home() {
             n="01"
             kicker=""
             title="CRMs are built for reporting, not for the people who fill them in"
+            top
             visual={<ProblemReel />}
           >
             <p>
@@ -236,6 +237,7 @@ export default function Home() {
             kicker=""
             title="Briefs and automatic logs are now expected. Trust isn&rsquo;t built in yet."
             flip
+            top
             visual={<Coverage />}
           >
             <p>

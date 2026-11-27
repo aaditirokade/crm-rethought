@@ -27,7 +27,7 @@ function Steps({ items, after = false }: { items: [string, string][]; after?: bo
         <li key={s} className="relative pb-6 last:pb-0">
           {i < items.length - 1 ? <span aria-hidden="true" className={`absolute bottom-[4px] left-[19px] top-[46px] border-l-[2.5px] border-dotted ${after ? "border-accent/45" : "border-[var(--line-strong)]/50"}`} /> : null}
           <span className="flex items-center gap-3.5">
-            <span aria-hidden="true" className={`grid h-10 w-10 flex-none place-items-center rounded-full ${after ? "bg-[color-mix(in_srgb,var(--accent)_14%,transparent)] text-accent" : "border-[1.5px] border-[var(--line-strong)]/70 text-ink-2"}`}>
+            <span aria-hidden="true" className={`grid h-10 w-10 flex-none place-items-center rounded-full ${after ? "border-[1.5px] border-accent/55 text-accent" : "border-[1.5px] border-[var(--line-strong)]/70 text-ink-2"}`}>
               <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d={ICON[k]} /></svg>
             </span>
             <span className={`text-[17px] leading-snug ${after ? "font-medium text-ink" : "text-ink-2"}`}>{s}</span>

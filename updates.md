@@ -209,3 +209,4 @@ One line per commit: the commit message. Newest day at the bottom. Never rewrite
 - 2026-11-27: the background says how Groundwork adds the missing check: a source on every drafted line, and a person approves before anything saves.
 - 2026-11-27: the journey drawn like Morning Crate's, side by side with icons; the eyebrows above section titles are gone (decision 0146).
 - 2026-11-27: the problem reel drops its top rule.
+- 2026-11-27: the challenge and the research chapters align to the top; After icons in a thin rose ring, no fill.
