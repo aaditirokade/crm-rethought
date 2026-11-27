@@ -130,7 +130,6 @@ export function ScrollSteps({ id, kicker, title, intro, steps }: { id: string; k
   return (
     <section aria-labelledby={id} className="border-t border-[var(--rule)] py-16 lg:py-24">
       <div className="max-w-2xl">
-        <p className="font-mono text-meta tracking-wide text-accent">{kicker.toUpperCase()}</p>
         <h2 id={id} className="mt-3 text-[1.75rem] font-medium leading-tight tracking-tight sm:text-[2rem]">
           {title}
         </h2>

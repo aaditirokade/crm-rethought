@@ -3,42 +3,67 @@
 
 import { BASE } from "@/lib/base";
 
-const kick = "font-mono text-meta tracking-wide text-ink-2";
 
-const BEFORE = ["Prep from five tabs", "Take notes on paper", "Type the call in later", "A promise slips", "The record goes stale"];
-const AFTER = ["Read the brief", "Talk", "Approve the drafted log", "Follow ups land on Your tasks"];
+/* Decision 0146: the meeting loop as Morning Crate and Firstword tell it on the portfolio: two cards side by side,
+   each step a line icon in a ring, joined by a dotted line. Before in grey, After in rose on a light pink card. */
+const ICON: Record<string, string> = {
+  tabs: "M3 6h18v13H3zM3 9.5h18M7 6V4h5v2M13 6V4h5v2",
+  paper: "M6 3h9l3 3v15H6zM15 3v3h3M9 10h6M9 13.5h6M9 17h4",
+  type: "M3 8h18v10H3zM6.5 11.5h1M9.5 11.5h1M12.5 11.5h1M15.5 11.5h1M8 15h8",
+  slip: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7.5v5l3 2M3.5 3.5l17 17",
+  stale: "M5 4h14v16H5zM8.5 8.5h7M8.5 12h7M8.5 15.5h4M16.5 15.5l2.5 2.5",
+  brief: "M6 3h12v18H6zM9 7.5h6M9 11h6M9 14.5h4M18.5 2.5l.8 1.8 1.8.8-1.8.8-.8 1.8-.8-1.8-1.8-.8 1.8-.8z",
+  talk: "M4 5h12v8H8l-4 3zM10 15v1h6l4 3v-9h-2",
+  approve: "M5 4h14v16H5zM8.5 12.5l2.5 2.5 4.5-5",
+  tasks: "M9 6h11M9 12h11M9 18h11M4 5.5l1 1 2-2M4 11.5l1 1 2-2M4 17.5l1 1 2-2",
+};
+const BEFORE: [string, string][] = [["Prep from five tabs", "tabs"], ["Take notes on paper", "paper"], ["Type the call in later", "type"], ["A promise slips", "slip"], ["The record goes stale", "stale"]];
+const AFTER: [string, string][] = [["Read the brief", "brief"], ["Talk", "talk"], ["Approve the drafted log", "approve"], ["Follow ups land on Your tasks", "tasks"]];
 
-function Steps({ items, after = false }: { items: string[]; after?: boolean }) {
+function Steps({ items, after = false }: { items: [string, string][]; after?: boolean }) {
   return (
-    <ol className="flex flex-wrap items-center gap-x-2 gap-y-3">
-      {items.map((s, i) => (
-        <li key={s} className="flex items-center gap-2">
-          <span className={`rounded-full px-3.5 py-1.5 text-small ${after ? "bg-accent font-medium text-accent-ink" : "border border-[var(--rule)] text-ink-2"}`}>{s}</span>
-          {i < items.length - 1 ? <span aria-hidden="true" className="text-ink-2">→</span> : null}
+    <ol className="mt-6">
+      {items.map(([s, k], i) => (
+        <li key={s} className="relative pb-6 last:pb-0">
+          {i < items.length - 1 ? <span aria-hidden="true" className={`absolute bottom-[4px] left-[19px] top-[46px] border-l-[2.5px] border-dotted ${after ? "border-accent/45" : "border-[var(--line-strong)]/50"}`} /> : null}
+          <span className="flex items-center gap-3.5">
+            <span aria-hidden="true" className={`grid h-10 w-10 flex-none place-items-center rounded-full ${after ? "bg-[color-mix(in_srgb,var(--accent)_14%,transparent)] text-accent" : "border-[1.5px] border-[var(--line-strong)]/70 text-ink-2"}`}>
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d={ICON[k]} /></svg>
+            </span>
+            <span className={`text-[17px] leading-snug ${after ? "font-medium text-ink" : "text-ink-2"}`}>{s}</span>
+          </span>
         </li>
       ))}
     </ol>
   );
 }
 
-/** The meeting loop, before and after, under the problem chapter. */
+const word = "relative inline-block px-1 text-[1.6rem] font-medium leading-none tracking-tight";
+
+/** The meeting loop, before and after. */
 export function LoopBeforeAfter() {
   return (
     <section aria-labelledby="loop-h" className="border-t border-[var(--rule)] py-14 lg:py-16">
-      <h2 id="loop-h" className="max-w-[40ch] text-[1.5rem] font-medium leading-snug tracking-tight sm:text-[1.75rem]">
-        Take the typing out of the week.
+      <h2 id="loop-h" className="max-w-[40ch] text-[1.75rem] font-medium leading-tight tracking-tight sm:text-[2rem]">
+        Take the typing out of the week
       </h2>
       <p className="mt-4 max-w-[60ch] text-[17px] leading-relaxed text-ink-2">
         The AI drafts, the person approves, and the record is current by the end of the call.
       </p>
-      <div className="mt-8 grid gap-5">
-        <div className="rounded-2xl bg-surface p-5 card-lift sm:p-6">
-          <p className={kick}>BEFORE · THE RECORD IS A CHORE</p>
-          <div className="mt-4"><Steps items={BEFORE} /></div>
+      <div className="mt-8 grid gap-5 md:grid-cols-2">
+        <div className="card-lift rounded-2xl bg-surface p-5 sm:p-6">
+          <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+            <span className={word}><span aria-hidden="true" className="absolute inset-x-0 bottom-0 top-[45%] -rotate-1 rounded-sm bg-[var(--surface-2)]" /><span className="relative">Before</span></span>
+            <span className="text-[13px] font-medium uppercase tracking-[0.14em] text-ink-2">The record is a chore</span>
+          </p>
+          <Steps items={BEFORE} />
         </div>
-        <div className="rounded-2xl bg-[var(--draft)] p-5 card-lift sm:p-6">
-          <p className={kick}>AFTER · THE RECORD IS A BY PRODUCT</p>
-          <div className="mt-4"><Steps items={AFTER} after /></div>
+        <div className="card-lift rounded-2xl bg-[color-mix(in_srgb,var(--accent)_6%,var(--surface))] p-5 sm:p-6">
+          <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+            <span className={word}><span aria-hidden="true" className="absolute inset-x-0 bottom-0 top-[45%] -rotate-1 rounded-sm bg-[color-mix(in_srgb,var(--accent)_18%,transparent)]" /><span className="relative">After</span></span>
+            <span className="text-[13px] font-medium uppercase tracking-[0.14em] text-ink-2">The record is a by product</span>
+          </p>
+          <Steps items={AFTER} after />
         </div>
       </div>
     </section>
@@ -89,7 +114,6 @@ export function ApprovalExperiment() {
   return (
     <section aria-labelledby="ch-08" className="border-t border-[var(--rule)] py-16 lg:py-24">
       <div className="max-w-[60ch]">
-        <p className="font-mono text-meta tracking-wide text-accent">THE TEST I’D RUN FIRST</p>
         <h2 id="ch-08" className="mt-3 text-[1.75rem] font-medium leading-tight tracking-tight sm:text-[2rem]">
           Approve every line, or approve the meeting?
         </h2>

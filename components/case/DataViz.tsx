@@ -47,7 +47,6 @@ export function DataViz() {
   return (
     <section aria-labelledby="ch-04" className="border-t border-[var(--rule)] py-16 lg:py-24">
       <div className="max-w-[62ch]">
-        <p className="font-mono text-meta tracking-wide text-accent">DATA VISUALIZATION</p>
         <h2 id="ch-04" className="mt-3 text-[1.75rem] font-medium leading-tight tracking-tight sm:text-[2rem]">
           Every chart is built backward from a decision
         </h2>

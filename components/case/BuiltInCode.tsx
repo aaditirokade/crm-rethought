@@ -43,7 +43,6 @@ export function BuiltInCode() {
   return (
     <section aria-labelledby="ch-07" className="border-t border-[var(--rule)] py-16 lg:py-24">
       <div className="max-w-[60ch]">
-        <p className="font-mono text-meta tracking-wide text-accent">BUILT IN CODE</p>
         <h2 id="ch-07" className="mt-3 text-[1.75rem] font-medium leading-tight tracking-tight sm:text-[2rem]">
           Built in code, so the rules can be tested, not just shown
         </h2>

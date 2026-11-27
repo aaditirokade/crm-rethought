@@ -70,7 +70,6 @@ function Chapter({
     <section aria-labelledby={`ch-${n}`} className="border-t border-[var(--rule)] py-16 lg:py-24">
       <div className={`grid gap-10 lg:grid-cols-12 lg:gap-16 ${top ? "items-start" : "items-center"}`}>
         <div className={`${narrow ? "lg:col-span-7" : "lg:col-span-5"} ${flip ? "lg:order-2" : ""}`}>
-          {kicker ? <p className="font-mono text-meta tracking-wide text-accent">{kicker.toUpperCase()}</p> : null}
           <h2 id={`ch-${n}`} className="mt-3 text-[1.75rem] font-medium leading-tight tracking-tight sm:text-[2rem]">
             {title}
           </h2>
@@ -186,7 +185,6 @@ export default function Home() {
         {/* Decision 0142: the background, with the numbers that frame it, before the problem. */}
         <Part label="The context">
           <section aria-labelledby="ctx-h">
-            <p className="font-mono text-meta tracking-wide text-accent">BACKGROUND</p>
             <h2 id="ctx-h" className="mt-3 max-w-[30ch] text-[1.75rem] font-medium leading-tight tracking-tight sm:text-[2rem]">AI now sits around the sales meeting</h2>
             <div className="mt-5 max-w-[62ch] space-y-4 text-[17px] leading-relaxed text-ink-2">
               <p>Account managers look after a set of client accounts. After every call they are meant to log it in the CRM, mostly so a dashboard above them stays current.</p>
@@ -312,7 +310,6 @@ export default function Home() {
             link away at /mobile. */}
         <section aria-labelledby="phone-h" className="grid items-center gap-10 border-t border-[var(--rule)] py-16 lg:grid-cols-12 lg:gap-16 lg:py-24">
           <div className="lg:col-span-6">
-            <p className="text-[12px] font-medium uppercase tracking-[0.14em] text-ink-2">On the phone</p>
             <h2 id="phone-h" className="mt-3 text-[1.75rem] font-medium leading-tight tracking-tight sm:text-[2rem]">For the minutes between meetings</h2>
             <p className="mt-5 max-w-[52ch] text-[17px] leading-relaxed text-ink-2">
               On the way to a meeting, the phone shows what to know, not a dashboard. After it, a minute logs it. Same rule as

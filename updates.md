@@ -207,3 +207,4 @@ One line per commit: the commit message. Newest day at the bottom. Never rewrite
 - 2026-11-27: the background's source reads "Per my research, begun in May 2026 and updated Nov 6, 2026"; the counts are from the Nov 6 read of public pages.
 - 2026-11-27: the background's source back to one date: "Per my research as of Nov 6, 2026".
 - 2026-11-27: the background says how Groundwork adds the missing check: a source on every drafted line, and a person approves before anything saves.
+- 2026-11-27: the journey drawn like Morning Crate's, side by side with icons; the eyebrows above section titles are gone (decision 0146).

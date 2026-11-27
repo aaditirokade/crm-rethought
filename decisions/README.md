@@ -139,3 +139,4 @@ One file per decision: `NNNN-short-name.md`. Each answers four things in a few l
 | 0143 | [So what do account managers want?](0143-what-users-want.md) | 2026-11-27 |
 | 0144 | [Told as a story, not a report](0144-story-not-report.md) | 2026-11-27 |
 | 0145 | [A layer, not a destination](0145-layer-not-destination.md) | 2026-11-27 |
+| 0146 | [The journey drawn like Morning Crate's, and no eyebrows](0146-journey-like-portfolio.md) | 2026-11-27 |
