@@ -184,7 +184,7 @@ export function ProblemReel() {
         Three findings, shown in turn: 40% of a seller&apos;s time goes to selling; 68% of sellers say note taking and data entry take the most time;
         76% of CRM users say less than half their CRM data is accurate.
       </figcaption>
-      <div className="border-t border-[var(--rule)] pt-5 sm:pt-6">
+      <div>
         <div aria-hidden="true" key={run} className="flex min-h-[24.5rem] flex-col justify-center sm:min-h-[19rem]">
           <p className="flex items-baseline gap-3">
             <span className="text-[2.75rem] font-medium leading-none tracking-tight tabular-nums">{n}%</span>
