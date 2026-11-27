@@ -133,3 +133,4 @@ One file per decision: `NNNN-short-name.md`. Each answers four things in a few l
 | 0137 | [A data visualization chapter](0137-dataviz-chapter.md) | 2026-11-19 |
 | 0138 | [White phone, borderless cards, three palette rounds](0138-white-frames-no-borders.md) | 2026-11-27 |
 | 0139 | [The case study in the portfolio's part labels](0139-part-labels.md) | 2026-11-27 |
+| 0140 | [A rose Open the prototype, and a wider hero recording](0140-pink-prototype-wide-hero.md) | 2026-11-27 |

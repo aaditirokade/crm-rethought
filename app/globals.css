@@ -4881,3 +4881,12 @@ html:root body .proto-card.inter-item {
 
 /* Part labels (decision 0139): a section that opens a part drops its own top rule and padding. */
 .case-part-body > section:first-child { border-top: 0; padding-top: 0; margin-top: 0; }
+
+/* The hero recording (decision 0140): as wide as Morning Crate's on the portfolio, with Pause in its top right corner. */
+.case-hero .case-demo-frame {
+  max-width: 64rem;
+}
+.case-hero .case-demo-btn {
+  top: 0.75rem;
+  bottom: auto;
+}

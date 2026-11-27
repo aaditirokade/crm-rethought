@@ -26,7 +26,7 @@ function Links({ big = false, center = false }: { big?: boolean; center?: boolea
     <div className={`flex flex-wrap items-center gap-x-7 gap-y-4 ${center ? "justify-center" : ""}`}>
       <Link
         href="/prototype"
-        className={`group inline-flex items-center gap-2 rounded-full bg-ink font-medium text-bg transition-transform active:scale-[0.98] ${
+        className={`group inline-flex items-center gap-2 rounded-full bg-accent font-medium text-accent-ink transition-transform hover:brightness-110 active:scale-[0.98] ${
           big ? "px-7 py-4 text-body" : "px-5 py-3 text-small"
         }`}
       >
@@ -168,7 +168,7 @@ export default function Home() {
           A CRM that account managers keep current without the typing.
         </KeyGoal>
 
-        <section aria-label="Ask, working" className="mt-20 lg:mt-28 lg:pl-[218px]">
+        <section aria-label="Ask, working" className="case-hero mt-20 lg:mt-28 lg:pl-[218px]">
           <Demo
               priority
               name="ask"
