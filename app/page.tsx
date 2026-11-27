@@ -191,6 +191,7 @@ export default function Home() {
             <div className="mt-5 max-w-[62ch] space-y-4 text-[17px] leading-relaxed text-ink-2">
               <p>Account managers look after a set of client accounts. After every call they are meant to log it in the CRM, mostly so a dashboard above them stays current.</p>
               <p>AI has moved in around that meeting: briefs before it, automatic logs after it. What it hasn’t brought is a way to check where each line came from.</p>
+              <p>Groundwork adds that check. Every line the AI drafts carries its source, a tap away, and nothing reaches the record until a person approves it.</p>
             </div>
             <dl className="mt-10 grid gap-4 sm:grid-cols-3">
               {([
