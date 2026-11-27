@@ -3,11 +3,13 @@
 
 const REPO = "https://github.com/aaditirokade/crm-rethought";
 
-const STACK: [string, string][] = [
-  ["Next.js and React", "Web and phone from one codebase."],
-  ["TypeScript, strict", "A line without sources fails the build."],
-  ["Tailwind CSS", "Tokens for light and dark, contrast checked."],
-  ["No component library", "Focus and labels designed, not inherited."],
+/* Decision 0149: each stack card carries its version as a chip, tinted from Groundwork's palette
+   (periwinkle for the data and build side, rose for what people touch). */
+const STACK: { t: string; tag: string; d: string; tone: "peri" | "rose" }[] = [
+  { t: "Next.js and React", tag: "next 16 · react 19", d: "Web and phone from one codebase.", tone: "peri" },
+  { t: "TypeScript", tag: "strict", d: "A line without sources fails the build.", tone: "peri" },
+  { t: "Tailwind CSS", tag: "tailwind 4", d: "Tokens for light and dark, contrast checked.", tone: "rose" },
+  { t: "No component library", tag: "hand built", d: "Focus and labels designed, not inherited.", tone: "rose" },
 ];
 
 const CHANGES: { t: string; problem: string; change: string }[] = [
@@ -55,11 +57,12 @@ export function BuiltInCode() {
       </div>
 
       <h3 className="mt-12 font-mono text-meta tracking-wide text-ink-2">WHY THIS STACK</h3>
-      <ul className="mt-3 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-        {STACK.map(([t, d]) => (
-          <li key={t} className="border-t border-[var(--rule)] pt-4">
-            <p className="font-medium">{t}</p>
-            <p className="mt-1 text-small leading-relaxed text-ink-2">{d}</p>
+      <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {STACK.map((x) => (
+          <li key={x.t} className={`stack-card is-${x.tone} card-lift rounded-xl bg-surface p-5 sm:p-6`}>
+            <span className="stack-chip font-mono text-[12.5px]">{x.tag}</span>
+            <p className="mt-4 text-[17px] font-medium leading-snug">{x.t}</p>
+            <p className="mt-1.5 text-[15px] leading-relaxed text-ink-2">{x.d}</p>
           </li>
         ))}
       </ul>

@@ -5005,3 +5005,32 @@ html:root[data-theme="dark"] .reach-toggle:focus-visible { outline-color: #eceef
 :root[data-theme="dark"] [data-stage="Qualified"] { --stage-c: #8f9cf0; }
 :root[data-theme="dark"] [data-stage="Proposal"] { --stage-c: #f0b04f; }
 :root[data-theme="dark"] [data-stage="Committed"] { --stage-c: #6cc896; }
+
+/* Why this stack (decision 0149): white cards on a soft lift, a colored rule across the top, and the version as a
+   tinted chip. Periwinkle and rose from the palette; chip text passes AA on its tint in both themes. */
+.stack-card {
+  position: relative;
+  overflow: hidden;
+}
+.stack-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: var(--stack-c);
+}
+.stack-card.is-peri { --stack-c: #6f80d8; --stack-ink: #3b48a3; --stack-wash: rgb(111 128 216 / 0.14); }
+.stack-card.is-rose { --stack-c: #b03c77; --stack-ink: #a8376f; --stack-wash: rgb(176 60 119 / 0.11); }
+.stack-chip {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 3px 10px;
+  color: var(--stack-ink);
+  background: var(--stack-wash);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .stack-card.is-peri { --stack-c: #8f9cf0; --stack-ink: #c3cbff; --stack-wash: rgb(143 156 240 / 0.16); }
+  :root:not([data-theme="light"]) .stack-card.is-rose { --stack-c: #f394c4; --stack-ink: #f59cc8; --stack-wash: rgb(243 148 196 / 0.15); }
+}
+:root[data-theme="dark"] .stack-card.is-peri { --stack-c: #8f9cf0; --stack-ink: #c3cbff; --stack-wash: rgb(143 156 240 / 0.16); }
+:root[data-theme="dark"] .stack-card.is-rose { --stack-c: #f394c4; --stack-ink: #f59cc8; --stack-wash: rgb(243 148 196 / 0.15); }

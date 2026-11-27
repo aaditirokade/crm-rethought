@@ -213,3 +213,4 @@ One line per commit: the commit message. Newest day at the bottom. Never rewrite
 - 2026-11-27: walkthrough text above full-width recordings; phone clips side by side; the AI-is-wrong panels put text above the pictures (decision 0147).
 - 2026-11-27: hover flicker removed from the Review, Ask and Lists recordings; chapter 04's pictures show only the current theme (decision 0147).
 - 2026-11-27: hero and Review recordings redone without hover flicker, hero at 0.75 speed; Ask reading steps in rose; next move reworded; navy Why toggle; stage colors; Review buttons aligned; descriptive title and meta line; chapter 04 copy and palette layout (decision 0148).
+- 2026-11-27: Why this stack as lifted cards with version chips in periwinkle and rose (decision 0149).

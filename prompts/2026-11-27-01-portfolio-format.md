@@ -14,3 +14,4 @@ Prompts, edited for clarity, with what came back and the call made.
 - Put step text above full-width walkthrough recordings, the two phone clips side by side, and the AI-is-wrong panel text above the pictures (decision 0147).
 - Remove the hover flicker from the recordings and thumbnail; chapter 04 shows only the current theme's pictures.
 - Slow the hero and re-record it and Review without flicker; rose reading steps; clearer next move; navy Why pill; stage colors; aligned Review buttons; descriptive title; chapter 04 copy and palette layout; account manager wording (decision 0148).
+- Restyle Why this stack like Firstword's, in Groundwork's colors (decision 0149).

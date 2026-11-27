@@ -142,3 +142,4 @@ One file per decision: `NNNN-short-name.md`. Each answers four things in a few l
 | 0146 | [The journey drawn like Morning Crate's, and no eyebrows](0146-journey-like-portfolio.md) | 2026-11-27 |
 | 0147 | [Step text above full-width recordings; phones side by side](0147-steps-above-full-width.md) | 2026-11-27 |
 | 0148 | [A slower, re-recorded hero, and prototype polish](0148-hero-slower-and-prototype-polish.md) | 2026-11-27 |
+| 0149 | [Why this stack as cards in the palette](0149-stack-cards.md) | 2026-11-27 |
