@@ -239,6 +239,26 @@ export default function Home() {
             <p className="text-small">Interviews so far are simulated; real ones are next.</p>
           </Chapter>
 
+          {/* Decision 0143: what account managers want, said plainly, after the competitive read. */}
+          <section aria-labelledby="want-h" className="border-t border-[var(--rule)] py-16 lg:py-24">
+            <h2 id="want-h" className="max-w-[30ch] text-[1.75rem] font-medium leading-tight tracking-tight sm:text-[2rem]">So what do account managers want?</h2>
+            <p className="mt-4 max-w-[62ch] text-[17px] leading-relaxed text-ink-2">Five needs came out of the desk research and the competitive read. The interviews so far are simulated; real ones are next.</p>
+            <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {([
+                ["Less typing after the call", "The record should fill in from the meeting, not from notes typed in later."],
+                ["The brief before the meeting", "What changed since last time, on the way in."],
+                ["A reason with every risk", "A score alone gets ignored. A reason gets acted on."],
+                ["A source on every line", "To trust a line the AI wrote, they need to see where it came from."],
+                ["The final say", "Nothing saves to the record until a person approves it."],
+              ] as const).map(([t, d], i) => (
+                <li key={t} className="card-lift flex flex-col rounded-xl bg-surface p-5 sm:p-6">
+                  <span className="font-mono text-[13px] tracking-wide text-accent">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="mt-3 text-[17px] font-medium leading-snug">{t}</span>
+                  <span className="mt-2 text-[15px] leading-relaxed text-ink-2">{d}</span>
+                </li>
+              ))}
+            </ol>
+          </section>
         </Part>
 
         <Part label="Rethinking the journey">

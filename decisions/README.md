@@ -136,3 +136,4 @@ One file per decision: `NNNN-short-name.md`. Each answers four things in a few l
 | 0140 | [A rose Open the prototype, and a wider hero recording](0140-pink-prototype-wide-hero.md) | 2026-11-27 |
 | 0141 | [Cards on the case study lift, and a quiet Pause above the hero](0141-case-cards-lift.md) | 2026-11-27 |
 | 0142 | [A background with its numbers](0142-background-with-numbers.md) | 2026-11-27 |
+| 0143 | [So what do account managers want?](0143-what-users-want.md) | 2026-11-27 |
