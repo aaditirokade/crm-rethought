@@ -211,3 +211,4 @@ One line per commit: the commit message. Newest day at the bottom. Never rewrite
 - 2026-11-27: the problem reel drops its top rule.
 - 2026-11-27: the challenge and the research chapters align to the top; After icons in a thin rose ring, no fill.
 - 2026-11-27: walkthrough text above full-width recordings; phone clips side by side; the AI-is-wrong panels put text above the pictures (decision 0147).
+- 2026-11-27: hover flicker removed from the Review, Ask and Lists recordings; chapter 04's pictures show only the current theme (decision 0147).

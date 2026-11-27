@@ -4923,3 +4923,22 @@ html[data-theme="dark"] body .dv-frame img { box-shadow: inset 0 0 0 1px rgb(255
 
 /* The walkthrough's desktop recordings take the full width under their bullet (decision 0147). */
 .case-step-wide .case-demo-frame { max-width: none; }
+
+/* Chapter 04's pictures show one theme at a time: .dv-shot img's display beat .only-dark, so both showed. */
+.dv-shot img.only-dark {
+  display: none;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .dv-shot img.only-light {
+    display: none;
+  }
+  :root:not([data-theme="light"]) .dv-shot img.only-dark {
+    display: block;
+  }
+}
+:root[data-theme="dark"] .dv-shot img.only-light {
+  display: none;
+}
+:root[data-theme="dark"] .dv-shot img.only-dark {
+  display: block;
+}

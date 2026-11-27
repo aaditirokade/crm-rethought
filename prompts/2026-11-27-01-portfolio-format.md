@@ -12,3 +12,4 @@ Prompts, edited for clarity, with what came back and the call made.
 8. The storytelling article, pasted in full: apply it. Bottom line up front, a SIMULATED scenario, descriptive titles. Kept. (0144)
 9. Article on standalone AI apps losing to AI inside existing tools, "invisible to the user, accountable to the owner": how do we correct the framing? Groundwork as a layer, with what the team sees. Kept. (0145)
 - Put step text above full-width walkthrough recordings, the two phone clips side by side, and the AI-is-wrong panel text above the pictures (decision 0147).
+- Remove the hover flicker from the recordings and thumbnail; chapter 04 shows only the current theme's pictures.

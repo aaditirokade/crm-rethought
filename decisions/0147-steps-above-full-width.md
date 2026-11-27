@@ -10,3 +10,7 @@ Date: 2026-11-27
 ## Why
 - The recordings were small beside the text, so the taps were hard to follow.
 - The two phone clips belong together and read faster side by side.
+
+## Addendum: steady recordings, one theme per picture
+- The hover state on Approve flickered in the Review, Ask and Lists recordings. The flicker came from the old recorder re-sending the pointer each frame. Re-recording wasn't possible, so the existing takes were repaired: while the pointer rests on a button, its area holds one steady frame; one-to-three-frame blips are replaced by the frame before; the Review card's fade is a clean dissolve. Same for the portfolio's Groundwork thumbnail.
+- Chapter 04's pictures showed both the light and dark versions at once (a display rule overrode `.only-dark`). They now follow the page theme.
