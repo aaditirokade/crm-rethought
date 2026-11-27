@@ -108,7 +108,7 @@ export function BuiltInCode() {
             AI drafted components and tests. I read every change and made every call.
           </p>
         </div>
-        <ul className="space-y-2 rounded-lg bg-surface-2 p-5 font-mono text-[13px] leading-relaxed text-ink-2 lg:col-span-7">
+        <ul className="card-lift space-y-2 rounded-lg bg-surface-2 p-5 font-mono text-[13px] leading-relaxed text-ink-2 lg:col-span-7">
           {TESTS.map((t) => (
             <li key={t} className="flex gap-2">
               <span aria-hidden="true">✓</span>

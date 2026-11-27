@@ -32,11 +32,11 @@ export function LoopBeforeAfter() {
         The AI drafts, the person approves, and the record is current by the end of the call.
       </p>
       <div className="mt-8 grid gap-5">
-        <div className="rounded-2xl bg-surface p-5 shadow-[var(--shadow-lift)] sm:p-6">
+        <div className="rounded-2xl bg-surface p-5 card-lift sm:p-6">
           <p className={kick}>BEFORE · THE RECORD IS A CHORE</p>
           <div className="mt-4"><Steps items={BEFORE} /></div>
         </div>
-        <div className="rounded-2xl bg-[var(--draft)] p-5 shadow-[var(--shadow-lift)] sm:p-6">
+        <div className="rounded-2xl bg-[var(--draft)] p-5 card-lift sm:p-6">
           <p className={kick}>AFTER · THE RECORD IS A BY PRODUCT</p>
           <div className="mt-4"><Steps items={AFTER} after /></div>
         </div>
@@ -49,7 +49,7 @@ export function LoopBeforeAfter() {
 function MiniLog({ v }: { v: "lines" | "meeting" }) {
   const lines = ["Fernhill will renew all 40 stores on Jan 25.", "Price the 12 new stores as a separate expansion.", "Late data refreshes are their main complaint."];
   return (
-    <div className="rounded-xl bg-surface p-4 shadow-[var(--shadow-lift)]" aria-hidden="true">
+    <div className="rounded-xl bg-surface p-4 card-lift" aria-hidden="true">
       <p className="text-[12px] font-medium text-ink-2">Fernhill · today’s call · 6 lines drafted</p>
       {v === "lines" ? (
         <ul className="mt-3 space-y-2">
@@ -215,7 +215,7 @@ export function WhenWrong() {
       title: "It says how sure it is",
       body: "Every AI line carries its confidence. Medium means check this.",
       ui: (
-        <div className="rounded-lg bg-surface-2 p-3">
+        <div className="rounded-lg bg-surface-2 p-3 card-lift">
           <p className="text-[13px] leading-snug">Price the 12 new stores as a separate expansion.</p>
           <p className="mt-2 font-mono text-[12px] tracking-wide text-ink-2">CONFIDENCE MEDIUM · CHECK THIS</p>
         </div>
@@ -225,7 +225,7 @@ export function WhenWrong() {
       title: "Saying no takes one tap, and says why",
       body: "Dismiss a line and tap why. Undo is always there.",
       ui: (
-        <div className="rounded-lg bg-surface p-3 shadow-[var(--shadow-lift)]">
+        <div className="rounded-lg bg-surface p-3 card-lift">
           <p className="text-[13px] text-ink-2">Dismissed: Late data refreshes are their main complaint.</p>
           <p className="mt-2 flex flex-wrap items-center gap-1.5">
             <span className="font-mono text-[12px] tracking-wide text-ink-2">SENT TO THE TEAM ·</span>
@@ -240,7 +240,7 @@ export function WhenWrong() {
       title: "The team sees the pattern",
       body: "Corrections gather by source, so a bad source gets checked first.",
       ui: (
-        <div className="rounded-lg bg-surface p-3 shadow-[var(--shadow-lift)]">
+        <div className="rounded-lg bg-surface p-3 card-lift">
           <p className="flex justify-between font-mono text-[12px] tracking-wide text-ink-2">
             <span>WRONG 1</span>
             <span>OUT OF DATE 2</span>

@@ -24,13 +24,13 @@ export function KeyGoal({ children, facts, live }: { children: ReactNode; facts:
       <p className="max-w-3xl text-balance text-[1.45rem] font-medium leading-snug tracking-tight sm:text-[1.7rem]">{children}</p>
       <dl className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {facts.map(([l, v]) => (
-          <div key={l} className="rounded-xl bg-surface px-5 py-4 shadow-[var(--shadow-lift)]">
+          <div key={l} className="rounded-xl bg-surface px-5 py-4 card-lift">
             <dt className="text-[12.5px] font-semibold uppercase tracking-[0.12em] text-accent">{l}</dt>
             <dd className="mt-1.5 text-[16.5px] leading-snug">{v}</dd>
           </div>
         ))}
         {live ? (
-          <div className="rounded-xl bg-surface px-5 py-4 shadow-[var(--shadow-lift)]">
+          <div className="rounded-xl bg-surface px-5 py-4 card-lift">
             <dt className="text-[12.5px] font-semibold uppercase tracking-[0.12em] text-accent">Live</dt>
             <dd className="mt-2">{live}</dd>
           </div>

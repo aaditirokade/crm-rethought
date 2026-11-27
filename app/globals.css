@@ -4890,3 +4890,33 @@ html:root body .proto-card.inter-item {
   top: 0.75rem;
   bottom: auto;
 }
+
+/* Card elevation like Morning Crate's on the portfolio (decision 0140): no border, a soft lift. Each card keeps its
+   own background. */
+.card-lift { box-shadow: 0 1px 2px rgb(20 24 40 / 0.05), 0 10px 28px -14px rgb(20 24 40 / 0.22); }
+:root[data-theme="dark"] .card-lift { box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.06), 0 14px 32px -16px rgb(0 0 0 / 0.8); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .card-lift { box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.06), 0 14px 32px -16px rgb(0 0 0 / 0.8); }
+}
+
+/* The hero's Pause (decision 0140): outside the recording, above its top right corner, as a quiet secondary button. */
+.case-hero .case-demo { padding-top: 3.25rem; }
+.case-hero .case-demo-btn {
+  top: 0;
+  right: 0;
+  bottom: auto;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+}
+.case-hero .case-demo-btn:hover { box-shadow: inset 0 0 0 1px var(--ink-2); }
+html:root .aa-pic.card-lift { box-shadow: inset 3px 0 0 color-mix(in srgb, var(--accent) 70%, transparent), 0 1px 2px rgb(20 24 40 / 0.05), 0 10px 28px -14px rgb(20 24 40 / 0.22); }
+/* Cards on the case study page lift even inside the flat prototype rule (decision 0126 stays for the prototype). */
+html:root body .card-lift.card-lift { box-shadow: 0 1px 2px rgb(20 24 40 / 0.05), 0 10px 28px -14px rgb(20 24 40 / 0.22) !important; }
+html:root body :is(.aa-pic, .ask-tile.ds-swatch).card-lift.card-lift { box-shadow: inset 3px 0 0 color-mix(in srgb, var(--accent) 70%, transparent), 0 1px 2px rgb(20 24 40 / 0.05), 0 10px 28px -14px rgb(20 24 40 / 0.22) !important; }
+html[data-theme="dark"] body .card-lift.card-lift { box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.06), 0 14px 32px -16px rgb(0 0 0 / 0.8) !important; }
+html[data-theme="dark"] body :is(.aa-pic, .ask-tile.ds-swatch).card-lift.card-lift { box-shadow: inset 3px 0 0 color-mix(in srgb, var(--accent) 70%, transparent), inset 0 0 0 1px rgb(255 255 255 / 0.06), 0 14px 32px -16px rgb(0 0 0 / 0.8) !important; }
+html:root body .case-demo:not(.is-phone) .case-demo-frame,
+html:root body .dv-frame img { box-shadow: 0 1px 2px rgb(20 24 40 / 0.05), 0 10px 28px -14px rgb(20 24 40 / 0.22) !important; }
+html[data-theme="dark"] body .case-demo:not(.is-phone) .case-demo-frame,
+html[data-theme="dark"] body .dv-frame img { box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.06), 0 14px 32px -16px rgb(0 0 0 / 0.8) !important; }

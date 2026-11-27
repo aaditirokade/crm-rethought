@@ -198,3 +198,4 @@ One line per commit: the commit message. Newest day at the bottom. Never rewrite
 - 2026-11-27: like Morning Crate: a white phone (charcoal at night), borderless cards on the soft lift, rounded web recordings; How the palette was chosen shows three rounds (decision 0138).
 - 2026-11-27: the case study in the portfolio's part labels: key goal with fact tiles, the Ask recording as the work, chapters under fixed labels, Key learnings added; no chapter rail or numbers (decision 0139).
 - 2026-11-27: Open the prototype is a rose button; the hero recording is wider, with Pause in its top right corner (decision 0140).
+- 2026-11-27: cards on the case study lift like Morning Crate's; the hero's Pause sits above the recording as a secondary button (decision 0141).
