@@ -133,9 +133,12 @@ export function ScrollSteps({ id, kicker, title, intro, steps }: { id: string; k
         <h2 id={id} className="mt-3 text-[1.75rem] font-medium leading-tight tracking-tight sm:text-[2rem]">
           {title}
         </h2>
+        <p className="mt-4 text-[17px] leading-relaxed text-ink-2">{intro}</p>
+        <div className="mt-5">{pause}</div>
       </div>
 
-      <div className="mt-10 space-y-16 lg:mt-12 lg:space-y-24">
+      {/* Decision 0147: each step's bullet sits above its recording, and the recording takes the full width. */}
+      <div className="mt-12 space-y-16 lg:space-y-24">
         {steps.map((s, i) => (
           <div
             key={s.title}
@@ -143,24 +146,15 @@ export function ScrollSteps({ id, kicker, title, intro, steps }: { id: string; k
               items.current[i] = el;
             }}
             data-i={i}
-            // Text sits at the top of its row, beside the top of its recording. The phone row keeps the same
-            // narrow text column as the others, and the phone sits right beside it.
-            className={`grid gap-6 lg:grid-cols-12 lg:items-start lg:gap-16 ${s.phone ? "lg:gap-12" : ""}`}
           >
-            <div className="lg:col-span-5">
-              {i === 0 ? (
-                <div className="mb-10">
-                  <p className="text-[17px] leading-relaxed text-ink-2">{intro}</p>
-                  <div className="mt-6">{pause}</div>
-                </div>
-              ) : null}
+            <div className="max-w-[62ch]">
               <h3 className="flex items-baseline gap-2.5 text-xl font-medium leading-snug">
                 <span aria-hidden="true" className="relative -top-[3px] h-[6px] w-[6px] shrink-0 rounded-full bg-ink" />
                 {s.title}
               </h3>
-              <p className="mt-2 max-w-[62ch] leading-relaxed text-ink-2">{s.body}</p>
+              <p className="mt-2 leading-relaxed text-ink-2">{s.body}</p>
             </div>
-            <figure className={`min-w-0 lg:col-span-7 ${s.phone ? "case-step-phone" : ""}`}>
+            <figure className={`mt-6 min-w-0 ${s.phone ? "case-step-phone" : "case-step-wide"}`}>
               <figcaption className="sr-only">{s.alt}</figcaption>
               <StepVideo step={s} playing={playing && inView[i]} />
             </figure>

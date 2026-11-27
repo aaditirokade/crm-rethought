@@ -70,7 +70,7 @@ function Chapter({
     <section aria-labelledby={`ch-${n}`} className="border-t border-[var(--rule)] py-16 lg:py-24">
       <div className={`grid gap-10 lg:grid-cols-12 lg:gap-16 ${top ? "items-start" : "items-center"}`}>
         <div className={`${narrow ? "lg:col-span-7" : "lg:col-span-5"} ${flip ? "lg:order-2" : ""}`}>
-          <h2 id={`ch-${n}`} className="mt-3 text-[1.75rem] font-medium leading-tight tracking-tight sm:text-[2rem]">
+          <h2 id={`ch-${n}`} className={`${top ? "" : "mt-3 "}text-[1.75rem] font-medium leading-tight tracking-tight sm:text-[2rem]`}>
             {title}
           </h2>
           <div className="mt-5 max-w-[60ch] space-y-4 text-[17px] leading-relaxed text-ink-2">{children}</div>
@@ -107,15 +107,6 @@ const WALKTHROUGH: Step[] = [
     width: 1520,
     height: 960,
     alt: "Accounts: a person points at Fernhill on the portfolio map and its numbers appear, then picks “quiet for 2 weeks with more than 10 stores” under Lists; the AI shows how it understood it as two filter chips with a reason beside each account, and removing one chip drops that reason.",
-  },
-  {
-    title: "Keep going between meetings",
-    body: "On the way to a meeting: read, approve drafts, ask. Nothing saves without you.",
-    video: "mobile",
-    width: 750,
-    height: 1484,
-    phone: true,
-    alt: "Mobile app: from Next up, a person opens the drafts waiting for them and approves one card, then opens Ask, picks “Why is Fernhill slipping?”, reads the answer in bullets with its sources, three numbers and suggested actions, and chooses “Draft it”, which offers “Review it”.",
   },
 ];
 
@@ -302,18 +293,19 @@ export default function Home() {
           <ScrollSteps
             id="how"
             kicker="How it works"
-            title="Approve, ask for a list, and keep going on the phone"
-            intro="Recorded from the working prototype, in three steps."
+            title="Approve in place, and ask for a list"
+            intro="Recorded from the working prototype, in two steps."
             steps={WALKTHROUGH}
           />
 
         {/* Nov 2026 (decision 0118): the phone, right after the story. Since decision 0135 it plays the whole phone
             loop as a recording, so a reader sees the workflow without having to click through it; the live app is one
             link away at /mobile. */}
-        <section aria-labelledby="phone-h" className="grid items-center gap-10 border-t border-[var(--rule)] py-16 lg:grid-cols-12 lg:gap-16 lg:py-24">
-          <div className="lg:col-span-6">
-            <h2 id="phone-h" className="mt-3 text-[1.75rem] font-medium leading-tight tracking-tight sm:text-[2rem]">For the minutes between meetings</h2>
-            <p className="mt-5 max-w-[52ch] text-[17px] leading-relaxed text-ink-2">
+        {/* Decision 0147: both phone recordings side by side, beside the text, so the phone takes one row. */}
+        <section aria-labelledby="phone-h" className="grid gap-10 border-t border-[var(--rule)] py-16 lg:grid-cols-12 lg:gap-12 lg:py-24">
+          <div className="lg:col-span-4">
+            <h2 id="phone-h" className="text-[1.75rem] font-medium leading-tight tracking-tight sm:text-[2rem]">For the minutes between meetings</h2>
+            <p className="mt-5 text-[17px] leading-relaxed text-ink-2">
               On the way to a meeting, the phone shows what to know, not a dashboard. After it, a minute logs it. Same rule as
               the desktop: the AI drafts, a person approves.
             </p>
@@ -324,24 +316,47 @@ export default function Home() {
               <li><span className="font-medium">Voice note:</span> <span className="text-ink-2">each sentence becomes a line to approve.</span></li>
             </ul>
             <p className="mt-6 text-small text-ink-2">
-              The recording plays the loop above. <Link href="/mobile" className="font-medium text-ink underline underline-offset-4">Try the working app</Link> with sample data.
+              <Link href="/mobile" className="font-medium text-ink underline underline-offset-4">Try the working app</Link> with sample data.
             </p>
           </div>
-          <div className="lg:col-span-6">
-            <Demo
-              name="phone-tour"
-              phone
-              width={750}
-              height={1484}
-              alt="The phone loop, recorded: from Next up, a person approves a waiting card, asks why Fernhill is slipping and reads the sourced answer, then records a voice note, whose words become lines to approve as Draft log lines."
-            />
+          <div className="grid gap-10 sm:grid-cols-2 lg:col-span-8">
+            <div>
+              <div className="sm:min-h-[5rem]">
+              <p className="text-[17px] font-medium leading-snug">Keep going between meetings</p>
+              <p className="mt-1 text-[15px] leading-relaxed text-ink-2">Read, approve drafts, ask. Nothing saves without you.</p>
+              </div>
+              <div className="mt-5">
+                <Demo
+                  name="mobile"
+                  phone
+                  width={750}
+                  height={1484}
+                  alt="Mobile app: from Next up, a person opens the drafts waiting for them and approves one card, then opens Ask, picks “Why is Fernhill slipping?”, reads the answer in bullets with its sources, three numbers and suggested actions, and chooses “Draft it”, which offers “Review it”."
+                />
+              </div>
+            </div>
+            <div>
+              <div className="sm:min-h-[5rem]">
+              <p className="text-[17px] font-medium leading-snug">After the meeting, a voice note</p>
+              <p className="mt-1 text-[15px] leading-relaxed text-ink-2">Each sentence becomes a line to approve.</p>
+              </div>
+              <div className="mt-5">
+                <Demo
+                  name="phone-tour"
+                  phone
+                  width={750}
+                  height={1484}
+                  alt="The phone loop, recorded: from Next up, a person approves a waiting card, asks why Fernhill is slipping and reads the sourced answer, then records a voice note, whose words become lines to approve as Draft log lines."
+                />
+              </div>
+            </div>
           </div>
         </section>
 
           {/* Decision 0145: invisible to the account manager, accountable to the team. */}
           <section aria-labelledby="owner-h" className="border-t border-[var(--rule)] py-16 lg:py-24">
-            <h2 id="owner-h" className="max-w-[34ch] text-[1.75rem] font-medium leading-tight tracking-tight sm:text-[2rem]">Quiet for the account manager, on the record for the team</h2>
-            <p className="mt-4 max-w-[62ch] text-[17px] leading-relaxed text-ink-2">The account manager shouldn’t have to think about the AI. The team lead needs to see exactly what it did.</p>
+            <h2 id="owner-h" className="max-w-[34ch] text-[1.75rem] font-medium leading-tight tracking-tight sm:text-[2rem]">How does the team see what the AI did?</h2>
+            <p className="mt-4 max-w-[62ch] text-[17px] leading-relaxed text-ink-2">The account manager shouldn’t have to think about the AI. The team lead still needs to see exactly what it did. Three things make that possible.</p>
             <ul className="mt-10 grid gap-4 sm:grid-cols-3">
               {([
                 ["Every line keeps its source", "A saved line links to the email, ticket or call it came from."],
@@ -361,6 +376,7 @@ export default function Home() {
           <Chapter
             n="06"
             kicker="Built in the open"
+            top
             title="Every prompt, decision and commit is public"
             visual={
               <ul className="divide-y divide-[var(--rule)] border-y border-[var(--rule)]">
