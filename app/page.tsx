@@ -168,7 +168,7 @@ export default function Home() {
           A CRM that account managers keep current without the typing.
           <span className="mt-6 grid gap-4 text-[16.5px] font-normal leading-relaxed tracking-normal text-ink-2 sm:grid-cols-3">
             <span><b className="block text-[12.5px] font-semibold uppercase tracking-[0.12em] text-accent">The problem</b>Account managers type up every call for a dashboard above them. The record goes stale, and the AI on top can’t be trusted.</span>
-            <span><b className="block text-[12.5px] font-semibold uppercase tracking-[0.12em] text-accent">The solution</b>AI drafts the record from the meeting, every line shows its source, and nothing saves until a person approves.</span>
+            <span><b className="block text-[12.5px] font-semibold uppercase tracking-[0.12em] text-accent">The solution</b>A layer between the meeting and the record: AI drafts, every line shows its source, and nothing saves until a person approves.</span>
             <span><b className="block text-[12.5px] font-semibold uppercase tracking-[0.12em] text-accent">The result</b>A working web and phone app, built in code with tests. Next, I’d measure drafts approved without edits.</span>
           </span>
         </KeyGoal>
@@ -337,6 +337,25 @@ export default function Home() {
             />
           </div>
         </section>
+
+          {/* Decision 0145: invisible to the account manager, accountable to the team. */}
+          <section aria-labelledby="owner-h" className="border-t border-[var(--rule)] py-16 lg:py-24">
+            <h2 id="owner-h" className="max-w-[34ch] text-[1.75rem] font-medium leading-tight tracking-tight sm:text-[2rem]">Quiet for the account manager, on the record for the team</h2>
+            <p className="mt-4 max-w-[62ch] text-[17px] leading-relaxed text-ink-2">The account manager shouldn’t have to think about the AI. The team lead needs to see exactly what it did.</p>
+            <ul className="mt-10 grid gap-4 sm:grid-cols-3">
+              {([
+                ["Every line keeps its source", "A saved line links to the email, ticket or call it came from."],
+                ["Every save has a name", "The record says who approved each line, not just that the AI wrote it."],
+                ["Corrections reach the team", "Review shows what people corrected, by reason and by source, so a bad source gets checked first."],
+              ] as const).map(([t, d]) => (
+                <li key={t} className="card-lift flex flex-col rounded-xl bg-surface p-5 sm:p-6">
+                  <span className="text-[17px] font-medium leading-snug">{t}</span>
+                  <span className="mt-2 text-[15px] leading-relaxed text-ink-2">{d}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-6 max-w-[62ch] text-small text-ink-2">Designed to sit between the meeting and the CRM a team already keeps. The prototype runs on its own sample record.</p>
+          </section>
 
           <DataViz />
           <Chapter

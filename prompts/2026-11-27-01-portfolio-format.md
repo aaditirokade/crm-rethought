@@ -10,3 +10,4 @@ Prompts, edited for clarity, with what came back and the call made.
 6. "Explain the background and the problem with stats, like the Postman case study." The reference page could not be opened; built from the description. A background with three sourced numbers. Kept. (0142)
 7. "So what do the users want?" as a section title. Five needs after the research. Kept. (0143)
 8. The storytelling article, pasted in full: apply it. Bottom line up front, a SIMULATED scenario, descriptive titles. Kept. (0144)
+9. Article on standalone AI apps losing to AI inside existing tools, "invisible to the user, accountable to the owner": how do we correct the framing? Groundwork as a layer, with what the team sees. Kept. (0145)
