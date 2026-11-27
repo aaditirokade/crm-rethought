@@ -205,3 +205,4 @@ One line per commit: the commit message. Newest day at the bottom. Never rewrite
 - 2026-11-27: Groundwork as the layer between the meeting and the record; what the team lead sees (decision 0145).
 - 2026-11-27: the background's research source reads "Per my research as of Nov 6, 2026".
 - 2026-11-27: the background's source reads "Per my research, begun in May 2026 and updated Nov 6, 2026"; the counts are from the Nov 6 read of public pages.
+- 2026-11-27: the background's source back to one date: "Per my research as of Nov 6, 2026".
