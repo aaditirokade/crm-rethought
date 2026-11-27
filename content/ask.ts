@@ -56,7 +56,7 @@ const WRITTEN: (Answer & { match: (q: string) => boolean })[] = [
       { label: "Days to renewal", value: 74 },
     ],
     accounts: ["fernhill"],
-    next: "Bring a fix date for the refreshes and a new date for the report to today’s 10:00.",
+    next: "Before today’s 10:00, get a fix date for the refreshes from support and set a new date for the missed report.",
     actions: [
       { id: "fh-nora", kind: "email", title: "Draft a note to Nora Castell", detail: "Introduce yourself as her contact, own the missed markdown report and give a new date." },
       { id: "fh-ticket", kind: "task", title: "Ask support for a fix date on ticket 4821", detail: "Due before today’s 10:00, so you can bring it to the quarterly review.", due: "Today, 10:00" },

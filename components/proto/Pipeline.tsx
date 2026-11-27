@@ -61,7 +61,7 @@ export function Pipeline() {
                 }}
               >
                 <h3 id={`col-${stage}`} className="flex items-center justify-between px-1 font-mono text-meta tracking-wide">
-                  <span>{stage.toUpperCase()}</span>
+                  <span className="flex items-center gap-2"><span aria-hidden="true" className="stage-dot" data-stage={stage} />{stage.toUpperCase()}</span>
                   <span className="text-ink-2">{cards.length}</span>
                 </h3>
                 <ul className="mt-2 space-y-2">
@@ -179,7 +179,7 @@ function StageMenu({ stage, label, onPick }: { stage: Stage; label: string; onPi
           }
         }}
       >
-        <span>In {stage}</span>
+        <span className="flex items-center gap-2"><span aria-hidden="true" className="stage-dot" data-stage={stage} /> In {stage}</span>
         <span aria-hidden="true" className={`stage-chev ${open ? "is-open" : ""}`}>
           {"\u2304"}
         </span>
@@ -219,7 +219,7 @@ function StageMenu({ stage, label, onPick }: { stage: Stage; label: string; onPi
               onPointerEnter={() => setActive(i)}
               onClick={() => pick(st)}
             >
-              <span>{st === stage ? `In ${st}` : `Move to ${st}`}</span>
+              <span className="flex items-center gap-2"><span aria-hidden="true" className="stage-dot" data-stage={st} />{st === stage ? `In ${st}` : `Move to ${st}`}</span>
               {st === stage ? <span aria-hidden="true">{"\u2713"}</span> : null}
             </li>
           ))}

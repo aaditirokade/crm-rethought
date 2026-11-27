@@ -156,7 +156,7 @@ export function GateLine({ sug, icons = false }: { sug: Suggestion; icons?: bool
   if (e.status === "dismissed") return <DismissedRow id={sug.id} text={text} reason={e.reason} pad="px-3" />;
 
   return (
-    <li className={`gate-row @container rounded-xl px-3 py-3 ${e.status === "pending" ? "sig-row-draft" : "is-decided"}`}>
+    <li className={`gate-row @container flex flex-col rounded-xl px-3 py-3 ${e.status === "pending" ? "sig-row-draft" : "is-decided"}`}>
       {editing ? (
         <form
           onSubmit={(ev) => {
@@ -185,7 +185,7 @@ export function GateLine({ sug, icons = false }: { sug: Suggestion; icons?: bool
           </div>
         </form>
       ) : (
-        <div className="flex flex-col gap-3 @lg:flex-row @lg:items-start">
+        <div className="flex flex-1 flex-col gap-3 @lg:flex-row @lg:items-start">
           <div className="min-w-0 flex-1">
             {e.status === "pending" ? (
               <span className="sig-draft-tag">DRAFT</span>
@@ -197,7 +197,8 @@ export function GateLine({ sug, icons = false }: { sug: Suggestion; icons?: bool
             <p className="mt-1">{text}</p>
             <Meta sources={sug.sources} confidence={sug.confidence} />
           </div>
-          <div className="flex shrink-0 flex-wrap gap-2">
+          {/* In a narrow card the actions sit at its foot, so a row of cards lines its buttons up (decision 0148). */}
+          <div className="mt-auto flex shrink-0 flex-wrap gap-2 @lg:mt-0">
             {e.status === "pending" && icons ? (
               <>
                 <IconAction label="Approve" icon={CHECK} primary onClick={() => actions.approve(sug.id)} />

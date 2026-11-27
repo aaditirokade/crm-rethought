@@ -59,7 +59,7 @@ function Picture({ i }: { i: number }) {
           ))}
         </div>
         <p className="aa-in mt-3 truncate text-meta text-ink-2" style={{ animationDelay: "480ms" }}>
-          <span className="font-medium text-accent">Next:</span> bring a fix date to the 10:00
+          <span className="font-medium text-accent">Next:</span> get a fix date from support before the 10:00
         </p>
       </div>
     );

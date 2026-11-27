@@ -37,10 +37,17 @@ const RULES: [string, string][] = [
   ],
 ];
 
-const ROUNDS: { img: string; w: number; h: number; text: string }[] = [
-  { img: "round-dark", w: 1400, h: 601, text: "Dark and glossy first: glass cubes, faceted tetrahedra, prisms. Striking, and too heavy for a tool used all day." },
-  { img: "round-grass", w: 1400, h: 969, text: "Then light, and the art grew into glass leaves: broad ones against long arching ones. Broad won." },
-  { img: "round-blend-dark", w: 1400, h: 1731, text: "Periwinkle blended with rose quartz, seen at night. Rose leads won: on a periwinkle page, the rose actions are the one warm thing." },
+const ROUNDS: { imgs: { src: string; w: number; h: number }[]; text: string; wide?: boolean }[] = [
+  { imgs: [{ src: "round-dark", w: 1400, h: 601 }], text: "Dark and glossy first: glass cubes, faceted tetrahedra, prisms. Striking, and too heavy for a tool used all day." },
+  { imgs: [{ src: "round-grass", w: 1400, h: 969 }], text: "Then light, and the art grew into glass leaves: broad ones against long arching ones. Broad won." },
+  {
+    imgs: [
+      { src: "round-blend-peri", w: 1400, h: 862 },
+      { src: "round-blend-rose", w: 1400, h: 855 },
+    ],
+    text: "Periwinkle blended with rose quartz, seen at night. Rose leads won: on a periwinkle page, the rose actions are the one warm thing.",
+    wide: true,
+  },
 ];
 
 export function DataViz() {
@@ -48,18 +55,18 @@ export function DataViz() {
     <section aria-labelledby="ch-04" className="border-t border-[var(--rule)] py-16 lg:py-24">
       <div className="max-w-[62ch]">
         <h2 id="ch-04" className="mt-3 text-[1.75rem] font-medium leading-tight tracking-tight sm:text-[2rem]">
-          Every chart is built backward from a decision
+          Every chart leads to a next step
         </h2>
         <p className="mt-5 text-[17px] leading-relaxed text-ink-2">
-          A dashboard that only reports gets closed. Each chart here starts from a decision an account manager has to
-          make, and ends where the decision is made. The portfolio map is the longest walk.
+          A chart that only reports gets ignored. Each chart here answers a question an account manager has, and
+          leads to something they can do about it. The portfolio map shows the whole path.
         </p>
       </div>
 
       <div className="mt-10 grid gap-8 lg:grid-cols-12 lg:gap-10">
         <figure className="min-w-0 lg:col-span-8">
           <Shot name="dd1" w={1760} h={940} alt="The portfolio map: accounts plotted by days until renewal against the eight week usage trend, bubble size showing stores. A shaded corner is labeled renewing soon and falling. The cursor rests on Fernhill Outfitters, with a dotted day line at 74 days and a tooltip giving health, renewal, usage and stores." className="dv-frame" />
-          <figcaption className="mt-3 max-w-[58ch] text-[15px] leading-relaxed text-ink-2">
+          <figcaption className="mt-3 text-[15px] leading-relaxed text-ink-2">
             <span className="font-mono text-meta tracking-wide text-ink">01 · THE QUESTION ON THE WALL</span>
             <span className="mt-1 block">
               Days until renewal against the usage trend; the shaded corner is the one that costs money. The hover brings
@@ -87,7 +94,7 @@ export function DataViz() {
       </div>
 
       <div className="mt-14">
-        <h3 className="text-h3 font-semibold">The rules the charts follow</h3>
+        <h3 className="text-[1.5rem] font-medium leading-snug tracking-tight sm:text-[1.75rem]">The rules the charts follow</h3>
         <ul className="mt-5 grid gap-x-10 gap-y-6 sm:grid-cols-2">
           {RULES.map(([t, d]) => (
             <li key={t} className="border-t border-[var(--rule)] pt-4">
@@ -99,21 +106,26 @@ export function DataViz() {
       </div>
 
       <div className="mt-14">
-        <h3 className="text-h3 font-semibold">How the palette was chosen</h3>
+        <h3 className="text-[1.5rem] font-medium leading-snug tracking-tight sm:text-[1.75rem]">How the palette was chosen</h3>
         <p className="mt-2 max-w-[62ch] text-[17px] leading-relaxed text-ink-2">
           The colors came out of a recorded exploration, not a mood board: twelve rounds, each a set of options compared
           on the same screens. Three of them below.
         </p>
-        <ul className="mt-8 grid gap-x-8 gap-y-10 sm:grid-cols-3">
+        {/* Decision 0148: each round's line sits above its pictures; 01 and 02 share a row, 03 runs full width with its two pairs side by side. */}
+        <ul className="mt-8 grid gap-x-8 gap-y-12 sm:grid-cols-2">
           {ROUNDS.map((r, i) => (
-            <li key={r.img}>
-              <span className="dv-shot dv-frame">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={`${BASE}/case/viz/${r.img}.jpg`} width={r.w} height={r.h} alt="" loading="lazy" decoding="async" />
-              </span>
-              <p className="mt-2.5 text-[15px] leading-relaxed text-ink-2">
+            <li key={r.imgs[0].src} className={r.wide ? "sm:col-span-2" : ""}>
+              <p className="max-w-[62ch] text-[15px] leading-relaxed text-ink-2">
                 <span className="font-mono text-meta tracking-wide text-ink">{String(i + 1).padStart(2, "0")}</span> · {r.text}
               </p>
+              <div className={`mt-3 grid gap-6 ${r.imgs.length > 1 ? "sm:grid-cols-2" : ""}`}>
+                {r.imgs.map((m) => (
+                  <span key={m.src} className="dv-shot dv-frame">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={`${BASE}/case/viz/${m.src}.jpg`} width={m.w} height={m.h} alt="" loading="lazy" decoding="async" />
+                  </span>
+                ))}
+              </div>
             </li>
           ))}
         </ul>

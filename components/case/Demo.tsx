@@ -23,6 +23,7 @@ export function Demo({
   height,
   phone = false,
   priority = false,
+  rate = 1,
 }: {
   name: string;
   alt: string;
@@ -31,6 +32,8 @@ export function Demo({
   phone?: boolean;
   /** The page's first visual: its still loads first and eagerly. */
   priority?: boolean;
+  /** Playback speed; the hero plays slower so each step can be followed (decision 0148). */
+  rate?: number;
 }) {
   const theme = useTheme();
   const reduce = useSyncExternalStore(subscribe, () => window.matchMedia(reduceQuery).matches, () => true);
@@ -44,8 +47,12 @@ export function Demo({
   // Autoplay is decided after hydration (reduced motion and the theme are only known in the browser), so start it here.
   useEffect(() => {
     const v = video.current;
+    if (v) {
+      v.defaultPlaybackRate = rate;
+      v.playbackRate = rate;
+    }
     if (v && playing) void v.play().catch(() => {});
-  }, [playing, theme]);
+  }, [playing, theme, rate]);
 
   const toggle = () => {
     const v = video.current;
@@ -93,6 +100,9 @@ export function Demo({
             className={ready === theme ? "is-ready" : ""}
             onLoadedData={() => setReady(theme)}
             onPlaying={() => setReady(theme)}
+            onLoadedMetadata={(e) => {
+              e.currentTarget.playbackRate = rate;
+            }}
             aria-hidden="true"
           />
         ) : null}

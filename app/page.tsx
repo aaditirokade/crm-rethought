@@ -122,12 +122,16 @@ export default function Home() {
           exactly in place on both (decision 0055). The tabs above the title were removed (decision 0056). */}
       <main id="main" className="mx-auto w-full max-w-6xl px-6 pb-20 pt-28 xl:max-w-7xl">
         <header className="grid items-end gap-12 lg:grid-cols-12 lg:gap-16">
-          <div className="lg:col-span-5">
-            <p className="text-[14px] leading-5 tracking-wide text-ink-2">Concept case study · 2026</p>
+          <div className="lg:col-span-7">
+            <p className="text-[14px] leading-5 tracking-wide text-ink-2">AI Integrated CRM · Web first · 2026</p>
             {/* Title and line slide up from behind a clipped edge, as on aaditirokade.com (decision 0041). */}
             <h1 className="cs-title mt-4">
+              {/* A descriptive two-line title, like Morning Crate's (decision 0148). */}
               <span className="mask-line">
-                <span style={{ animationDelay: "150ms" }}>Groundwork</span>
+                <span style={{ animationDelay: "150ms" }}>Groundwork: a CRM where AI drafts</span>
+              </span>
+              <span className="mask-line">
+                <span style={{ animationDelay: "250ms" }}>and people approve every line</span>
               </span>
             </h1>
             <p className="mt-3 text-lg leading-snug text-ink-2 sm:text-xl">
@@ -140,7 +144,7 @@ export default function Home() {
               From research to a coded prototype.
             </p>
           </div>
-          <div className="lg:col-span-5 lg:col-start-8 lg:self-end">
+          <div className="lg:col-span-4 lg:col-start-9 lg:self-end">
             <p className="text-[13px] font-semibold uppercase tracking-[0.14em] text-accent">What I’d measure</p>
             <ul className="mt-3 space-y-2">
               {["Drafts approved without edits", "Meetings logged within a day", "Answers opened to their source"].map((t) => (
@@ -166,6 +170,7 @@ export default function Home() {
         <section aria-label="Ask, working" className="case-hero mt-20 lg:mt-28 lg:pl-[218px]">
           <Demo
               priority
+              rate={0.75}
               name="ask"
               width={1520}
               height={960}
@@ -353,10 +358,10 @@ export default function Home() {
           </div>
         </section>
 
-          {/* Decision 0145: invisible to the account manager, accountable to the team. */}
+          {/* Decision 0145, reworded in 0148: the account manager approves each line; the team lead sees the whole trail. */}
           <section aria-labelledby="owner-h" className="border-t border-[var(--rule)] py-16 lg:py-24">
             <h2 id="owner-h" className="max-w-[34ch] text-[1.75rem] font-medium leading-tight tracking-tight sm:text-[2rem]">How does the team see what the AI did?</h2>
-            <p className="mt-4 max-w-[62ch] text-[17px] leading-relaxed text-ink-2">The account manager shouldn’t have to think about the AI. The team lead still needs to see exactly what it did. Three things make that possible.</p>
+            <p className="mt-4 max-w-[62ch] text-[17px] leading-relaxed text-ink-2">The account manager checks every line before it saves. The team lead needs to see the rest: what the AI did across the team, and who approved it. Three things make that possible.</p>
             <ul className="mt-10 grid gap-4 sm:grid-cols-3">
               {([
                 ["Every line keeps its source", "A saved line links to the email, ticket or call it came from."],

@@ -492,6 +492,24 @@ button.sig-source:hover b {
   opacity: 1;
   transform: none;
 }
+/* Each finished reading step is a soft rose pill, so what the AI read stands out (decision 0148). */
+.ask-step {
+  border-radius: 999px;
+  padding: 2px 8px;
+  transition: opacity 240ms ease, transform 240ms ease, background-color 240ms ease;
+}
+.ask-step {
+  color: #a8376f; /* rose draft text, 6.1:1 */
+}
+.ask-step.is-done {
+  background: rgb(176 60 119 / 0.11);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .ask-step { color: #f59cc8; }
+  :root:not([data-theme="light"]) .ask-step.is-done { background: rgb(243 148 196 / 0.15); }
+}
+:root[data-theme="dark"] .ask-step { color: #f59cc8; }
+:root[data-theme="dark"] .ask-step.is-done { background: rgb(243 148 196 / 0.15); }
 .ask-spin {
   display: inline-block;
   animation: ask-spin 900ms linear infinite;
@@ -1377,9 +1395,9 @@ li.proto-card {
   transition: background-size 420ms cubic-bezier(0.3, 0.6, 0.2, 1), opacity 300ms ease;
 }
 .board-item.proto-card:hover,
-.board-item.proto-card:focus-within,
+.board-item.proto-card:has(:focus-visible),
 li.proto-card:hover,
-li.proto-card:focus-within {
+li.proto-card:has(:focus-visible) {
   transform: none;
   box-shadow: none;
   background-size: 100% 1px;
@@ -1677,11 +1695,11 @@ li.proto-card::before,
   pointer-events: none;
 }
 .board-item.proto-card:hover::before,
-.board-item.proto-card:focus-within::before,
+.board-item.proto-card:has(:focus-visible)::before,
 li.proto-card:hover::before,
-li.proto-card:focus-within::before,
+li.proto-card:has(:focus-visible)::before,
 .proto-card > li:not(.gate-row):hover::before,
-.proto-card > li:not(.gate-row):focus-within::before {
+.proto-card > li:not(.gate-row):has(:focus-visible)::before {
   opacity: 1;
   transform: none;
 }
@@ -1777,18 +1795,18 @@ li.proto-card:focus-within::before,
   transition: background 180ms ease, box-shadow 200ms ease, transform 200ms var(--press);
 }
 .gate-row.sig-row-draft:hover,
-.gate-row.sig-row-draft:focus-within {
+.gate-row.sig-row-draft:has(:focus-visible) {
   background: color-mix(in srgb, var(--accent) 10%, var(--draft));
   box-shadow: inset 3px 0 0 color-mix(in srgb, var(--accent) 70%, transparent), var(--shadow);
   transform: translateY(-1px);
 }
 .gate-row.is-decided:hover,
-.gate-row.is-decided:focus-within {
+.gate-row.is-decided:has(:focus-visible) {
   background: var(--hover-wash);
 }
 @media (prefers-reduced-motion: reduce) {
   .gate-row.sig-row-draft:hover,
-  .gate-row.sig-row-draft:focus-within {
+  .gate-row.sig-row-draft:has(:focus-visible) {
     transform: none;
   }
 }
@@ -2751,7 +2769,7 @@ input.proto-input:focus {
 .pipe-col[data-stage="Idea"] :is(.pipe-card, .pipe-ghost),
 .rail-box.is-ai .card-rail > li,
 .rail-box .card-rail > li:hover,
-.rail-box .card-rail > li:focus-within {
+.rail-box .card-rail > li:has(:focus-visible) {
   --bg: #2e2c8a;
   --surface: #3a37a0;
   --surface-2: #3f3ca8;
@@ -2799,7 +2817,7 @@ html:root .ask-wrap .ask-input {
 /* Review: each card lights up with the wash under the pointer (decision 0070; it was the whole group), and the
    cards Spotted by AI always sit on it. */
 .rail-box .card-rail > li:hover,
-.rail-box .card-rail > li:focus-within,
+.rail-box .card-rail > li:has(:focus-visible),
 .rail-box.is-ai .card-rail > li {
   background: var(--ai-grad);
 }
@@ -3055,7 +3073,7 @@ html:root .ask-wrap .ask-action {
   transition: background 160ms ease;
 }
 html:root .ask-wrap .ask-action:hover,
-html:root .ask-wrap .ask-action:focus-within {
+html:root .ask-wrap .ask-action:has(:focus-visible) {
   background: rgb(15 13 70 / 0.28);
 }
 html:root .ask-wrap .ask-actions > ul > li + li {
@@ -3110,7 +3128,7 @@ html:root .ask-wrap .ask-clear:focus-visible {
    lightest point: secondary text 4.9:1, violet 4.6:1, status 4.6:1 or more, rules 3.7:1. The suggestion pills are
    shorter. */
 html:root .ask-wrap .ask-action:hover,
-html:root .ask-wrap .ask-action:focus-within {
+html:root .ask-wrap .ask-action:has(:focus-visible) {
   background: rgb(255 255 255 / 0.08);
   --ink-2: #f7f6ff;
   --accent: #eef0ff;
@@ -3279,7 +3297,7 @@ html:root .ask-wrap .ask-actions {
   color: var(--ink);
 }
 html:root .ask-wrap .ask-actions .ask-action:hover,
-html:root .ask-wrap .ask-actions .ask-action:focus-within {
+html:root .ask-wrap .ask-actions .ask-action:has(:focus-visible) {
   --ink: #20222b;
   --ink-2: #4b4f66;
   --accent: #2e2c8a;
@@ -3439,7 +3457,7 @@ html:root .ask-wrap .ask-actions {
 }
 html:root .ask-wrap .ask-actions .ask-action,
 html:root .ask-wrap .ask-actions .ask-action:hover,
-html:root .ask-wrap .ask-actions .ask-action:focus-within {
+html:root .ask-wrap .ask-actions .ask-action:has(:focus-visible) {
   --ink: #ffffff;
   --ink-2: #f1f0fd;
   --accent: #e6e8ff;
@@ -3461,7 +3479,7 @@ html:root .ask-wrap .ask-actions > ul > li + li {
   border-top: 0;
 }
 html:root .ask-wrap .ask-actions .ask-action:hover,
-html:root .ask-wrap .ask-actions .ask-action:focus-within {
+html:root .ask-wrap .ask-actions .ask-action:has(:focus-visible) {
   --ink-2: #f7f6ff;
   --accent: #eef0ff;
   --good: #d8fae8;
@@ -3604,7 +3622,7 @@ html:root .ask-wrap .ask-actions .ask-action .sig-btn.ask-undo {
 .pipe-col[data-stage="Idea"] :is(.pipe-card, .pipe-ghost),
 .rail-box.is-ai .card-rail > li,
 .rail-box .card-rail > li:hover,
-.rail-box .card-rail > li:focus-within,
+.rail-box .card-rail > li:has(:focus-visible),
 .mob-ai {
   --bg: #24264f;
   --surface: #2e3060;
@@ -3718,7 +3736,7 @@ html:root .board-item.proto-card.pulse-glass::before {
   transition: transform 700ms cubic-bezier(0.3, 0.6, 0.2, 1), opacity 300ms ease;
 }
 html:root .board-item.proto-card.pulse-glass:hover,
-html:root .board-item.proto-card.pulse-glass:focus-within {
+html:root .board-item.proto-card.pulse-glass:has(:focus-visible) {
   transform: translateY(-2px);
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 1),
@@ -3726,7 +3744,7 @@ html:root .board-item.proto-card.pulse-glass:focus-within {
     0 22px 40px -20px rgb(90 80 160 / 0.5);
 }
 html:root .board-item.proto-card.pulse-glass:hover::before,
-html:root .board-item.proto-card.pulse-glass:focus-within::before {
+html:root .board-item.proto-card.pulse-glass:has(:focus-visible)::before {
   opacity: 0.9;
   transform: translateX(35%);
 }
@@ -4291,9 +4309,9 @@ html[data-theme="dark"] .acct-body {
 /* The pulse tiles and the reach cards are not links, so nothing about them answers the pointer (decision 0119):
    no lift, no deeper shadow, no moving streak, no thicker line. Their links and buttons keep their own states. */
 html:root .board-item.proto-card.pulse-glass:hover,
-html:root .board-item.proto-card.pulse-glass:focus-within,
+html:root .board-item.proto-card.pulse-glass:has(:focus-visible),
 html:root .reach-card.pulse-glass:hover,
-html:root .reach-card.pulse-glass:focus-within {
+html:root .reach-card.pulse-glass:has(:focus-visible) {
   transform: none;
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 1),
@@ -4301,13 +4319,13 @@ html:root .reach-card.pulse-glass:focus-within {
     0 16px 32px -20px rgb(90 80 160 / 0.4);
 }
 html[data-theme="dark"] .board-item.proto-card.pulse-glass:hover,
-html[data-theme="dark"] .board-item.proto-card.pulse-glass:focus-within,
+html[data-theme="dark"] .board-item.proto-card.pulse-glass:has(:focus-visible),
 html[data-theme="dark"] .reach-card.pulse-glass:hover,
-html[data-theme="dark"] .reach-card.pulse-glass:focus-within {
+html[data-theme="dark"] .reach-card.pulse-glass:has(:focus-visible) {
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12), 0 16px 32px -20px rgb(0 0 0 / 0.7);
 }
 html:root .board-item.proto-card.pulse-glass:hover::before,
-html:root .board-item.proto-card.pulse-glass:focus-within::before {
+html:root .board-item.proto-card.pulse-glass:has(:focus-visible)::before {
   opacity: 0.55;
   transform: translateX(-35%);
 }
@@ -4417,19 +4435,19 @@ html:root .pipe-card:hover {
    fill and a thin bright edge, without a drop shadow, in every state. */
 html:root .reach-card.pulse-glass,
 html:root .reach-card.pulse-glass:hover,
-html:root .reach-card.pulse-glass:focus-within,
+html:root .reach-card.pulse-glass:has(:focus-visible),
 html:root .board-item.proto-card.pulse-glass,
 html:root .board-item.proto-card.pulse-glass:hover,
-html:root .board-item.proto-card.pulse-glass:focus-within {
+html:root .board-item.proto-card.pulse-glass:has(:focus-visible) {
   border-color: var(--line);
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.9);
 }
 html[data-theme="dark"] .reach-card.pulse-glass,
 html[data-theme="dark"] .reach-card.pulse-glass:hover,
-html[data-theme="dark"] .reach-card.pulse-glass:focus-within,
+html[data-theme="dark"] .reach-card.pulse-glass:has(:focus-visible),
 html[data-theme="dark"] .board-item.proto-card.pulse-glass,
 html[data-theme="dark"] .board-item.proto-card.pulse-glass:hover,
-html[data-theme="dark"] .board-item.proto-card.pulse-glass:focus-within {
+html[data-theme="dark"] .board-item.proto-card.pulse-glass:has(:focus-visible) {
   border-color: rgb(255 255 255 / 0.1);
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.1);
 }
@@ -4942,3 +4960,48 @@ html[data-theme="dark"] body .dv-frame img { box-shadow: inset 0 0 0 1px rgb(255
 :root[data-theme="dark"] .dv-shot img.only-dark {
   display: block;
 }
+
+/* "Why, and the next move" is a quiet navy pill, so the rose stays on the actions (decision 0148). */
+html:root .reach-toggle {
+  color: #1e2140;
+  background: rgb(30 33 64 / 0.08);
+}
+html:root .reach-toggle:hover {
+  background: rgb(30 33 64 / 0.14);
+}
+html:root .reach-toggle:focus-visible {
+  outline-color: #1e2140;
+}
+@media (prefers-color-scheme: dark) {
+  html:root:not([data-theme="light"]) .reach-toggle { color: #eceefa; background: rgb(236 238 250 / 0.1); }
+  html:root:not([data-theme="light"]) .reach-toggle:hover { background: rgb(236 238 250 / 0.16); }
+  html:root:not([data-theme="light"]) .reach-toggle:focus-visible { outline-color: #eceefa; }
+}
+html:root[data-theme="dark"] .reach-toggle { color: #eceefa; background: rgb(236 238 250 / 0.1); }
+html:root[data-theme="dark"] .reach-toggle:hover { background: rgb(236 238 250 / 0.16); }
+html:root[data-theme="dark"] .reach-toggle:focus-visible { outline-color: #eceefa; }
+
+/* Each pipeline stage has its own color (decision 0148): a dot on the column, the card's menu and each option.
+   Idea gray, Qualified periwinkle, Proposal amber, Committed green; the word always sits beside the color. */
+.stage-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  flex: none;
+  border-radius: 999px;
+  background: var(--stage-c);
+}
+[data-stage="Idea"] { --stage-c: #8b90a8; }
+[data-stage="Qualified"] { --stage-c: #6f80d8; }
+[data-stage="Proposal"] { --stage-c: #c98316; }
+[data-stage="Committed"] { --stage-c: #2f8a58; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) [data-stage="Idea"] { --stage-c: #9fa4bd; }
+  :root:not([data-theme="light"]) [data-stage="Qualified"] { --stage-c: #8f9cf0; }
+  :root:not([data-theme="light"]) [data-stage="Proposal"] { --stage-c: #f0b04f; }
+  :root:not([data-theme="light"]) [data-stage="Committed"] { --stage-c: #6cc896; }
+}
+:root[data-theme="dark"] [data-stage="Idea"] { --stage-c: #9fa4bd; }
+:root[data-theme="dark"] [data-stage="Qualified"] { --stage-c: #8f9cf0; }
+:root[data-theme="dark"] [data-stage="Proposal"] { --stage-c: #f0b04f; }
+:root[data-theme="dark"] [data-stage="Committed"] { --stage-c: #6cc896; }

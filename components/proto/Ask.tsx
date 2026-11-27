@@ -390,12 +390,12 @@ export function Ask({ onFocus }: { onFocus: (ids: string[]) => void }) {
               <p className="font-mono text-meta tracking-wide text-ink-2">YOU ASKED</p>
               <p className="font-medium">{answer.question}</p>
 
-              <ol className="mt-3 flex flex-wrap gap-x-4 gap-y-1" aria-hidden="true">
+              <ol className="-ml-2 mt-3 flex flex-wrap gap-x-1.5 gap-y-1.5" aria-hidden="true">
                 {answer.steps.map((st, i) => {
                   const visible = elapsed >= i * STEP_MS;
                   const checked = elapsed >= (i + 1) * STEP_MS;
                   return (
-                    <li key={st} className={`ask-step font-mono text-meta ${visible ? "is-in" : ""} ${checked ? "text-ink-2" : "text-accent"}`}>
+                    <li key={st} className={`ask-step font-mono text-meta ${visible ? "is-in" : ""} ${checked ? "is-done" : ""}`}>
                       <span className={checked ? "" : "ask-spin"}>{checked ? "✓" : "◌"}</span> {st.toUpperCase()}
                     </li>
                   );
