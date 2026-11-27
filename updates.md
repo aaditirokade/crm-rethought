@@ -196,3 +196,4 @@ One line per commit: the commit message. Newest day at the bottom. Never rewrite
 - 2026-11-19: the account record's interactions run in two columns, tinted by family; the phone recordings' Pause button sits under the phone; the phone loop tightened to 15 seconds (decision 0136).
 - 2026-11-19: chapter 04, Data visualization: the portfolio map walked from question to move, the chart rules, and the recorded palette exploration; chapters renumbered; the exploration record committed (decision 0137).
 - 2026-11-27: like Morning Crate: a white phone (charcoal at night), borderless cards on the soft lift, rounded web recordings; How the palette was chosen shows three rounds (decision 0138).
+- 2026-11-27: the case study in the portfolio's part labels: key goal with fact tiles, the Ask recording as the work, chapters under fixed labels, Key learnings added; no chapter rail or numbers (decision 0139).

@@ -89,7 +89,7 @@ export function ApprovalExperiment() {
   return (
     <section aria-labelledby="ch-08" className="border-t border-[var(--rule)] py-16 lg:py-24">
       <div className="max-w-[60ch]">
-        <p className="font-mono text-meta tracking-wide text-accent">08 · THE TEST I’D RUN FIRST</p>
+        <p className="font-mono text-meta tracking-wide text-accent">THE TEST I’D RUN FIRST</p>
         <h2 id="ch-08" className="mt-3 text-[1.75rem] font-medium leading-tight tracking-tight sm:text-[2rem]">
           Approve every line, or approve the meeting?
         </h2>

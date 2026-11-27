@@ -4878,3 +4878,6 @@ html:root body .proto-card.inter-item {
   border-radius: 14px;
   box-shadow: var(--shadow-lift);
 }
+
+/* Part labels (decision 0139): a section that opens a part drops its own top rule and padding. */
+.case-part-body > section:first-child { border-top: 0; padding-top: 0; margin-top: 0; }

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Coverage } from "@/components/case/Coverage";
 import { Demo } from "@/components/case/Demo";
 import { ScrollSteps, type Step } from "@/components/case/ScrollSteps";
-import { ChapterRail, type Chapter as RailChapter } from "@/components/case/ChapterRail";
+import { KeyGoal, Part } from "@/components/case/Part";
 import { DataViz } from "@/components/case/DataViz";
 import { ProblemReel } from "@/components/case/ProblemReel";
 import { ThemeButton } from "@/components/case/ThemeButton";
@@ -70,9 +70,7 @@ function Chapter({
     <section aria-labelledby={`ch-${n}`} className="border-t border-[var(--rule)] py-16 lg:py-24">
       <div className={`grid gap-10 lg:grid-cols-12 lg:gap-16 ${top ? "items-start" : "items-center"}`}>
         <div className={`${narrow ? "lg:col-span-7" : "lg:col-span-5"} ${flip ? "lg:order-2" : ""}`}>
-          <p className="font-mono text-meta tracking-wide text-accent">
-            {n} · {kicker.toUpperCase()}
-          </p>
+          <p className="font-mono text-meta tracking-wide text-accent">{kicker.toUpperCase()}</p>
           <h2 id={`ch-${n}`} className="mt-3 text-[1.75rem] font-medium leading-tight tracking-tight sm:text-[2rem]">
             {title}
           </h2>
@@ -93,19 +91,6 @@ const SWATCHES = [
   { name: "Charts", light: "#6576d4", dark: "#8f9cf0" },
 ];
 
-const CHAPTERS: RailChapter[] = [
-  { id: "ch-01", label: "The problem" },
-  { id: "ch-02", label: "Research" },
-  { id: "ch-03", label: "Ask" },
-  { id: "how", label: "How it works" },
-  { id: "ch-04", label: "Data" },
-  { id: "ch-05", label: "Design system" },
-  { id: "ch-06", label: "Built in the open" },
-  { id: "ch-07", label: "Built in code" },
-  { id: "ch-08", label: "The test" },
-  { id: "ch-09", label: "Next" },
-  { id: "try", label: "Try it" },
-];
 
 const WALKTHROUGH: Step[] = [
   {
@@ -146,7 +131,7 @@ export default function Home() {
       {/* Same container, top padding and type as the Firstword case study, so the nav and title sit
           exactly in place on both (decision 0055). The tabs above the title were removed (decision 0056). */}
       <main id="main" className="mx-auto w-full max-w-6xl px-6 pb-20 pt-28 xl:max-w-7xl">
-        <header className="grid items-start gap-12 lg:grid-cols-12 lg:gap-16">
+        <header className="grid items-end gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-5">
             <p className="text-[14px] leading-5 tracking-wide text-ink-2">Concept case study · 2026</p>
             {/* Title and line slide up from behind a clipped edge, as on aaditirokade.com (decision 0041). */}
@@ -164,64 +149,109 @@ export default function Home() {
               A CRM where AI preps, drafts and answers, every line shows its source, and nothing saves until a person approves.
               From research to a coded prototype.
             </p>
-            <dl className="mt-8 grid grid-cols-3 gap-4 border-t border-[var(--rule)] pt-5 text-[14px] leading-5">
-              <div>
-                <dt className="text-ink-2">Role</dt>
-                <dd className="mt-1">Research, design, front end</dd>
-              </div>
-              <div>
-                <dt className="text-ink-2">Platforms</dt>
-                <dd className="mt-1">Desktop web and phone</dd>
-              </div>
-              <div>
-                <dt className="text-ink-2">Built with</dt>
-                <dd className="mt-1">Next.js, React, TypeScript</dd>
-              </div>
-            </dl>
-            <div className="mt-8">
-              <Links />
-            </div>
           </div>
-          <div className="min-w-0 lg:col-span-7 lg:self-center">
-            <Demo
+          <div className="lg:col-span-5 lg:col-start-8 lg:self-end">
+            <p className="text-[13px] font-semibold uppercase tracking-[0.14em] text-accent">What I’d measure</p>
+            <ul className="mt-3 space-y-2">
+              {["Drafts approved without edits", "Meetings logged within a day", "Answers opened to their source"].map((t) => (
+                <li key={t} className="flex items-baseline gap-3 text-[17px] leading-snug"><span aria-hidden="true" className="h-1.5 w-1.5 flex-none translate-y-[-0.15em] rounded-full bg-accent" />{t}</li>
+              ))}
+            </ul>
+          </div>
+        </header>
+
+        {/* Decision 0139: the key goal and its facts, then the work itself, as on every case study of the portfolio. */}
+        <KeyGoal
+          facts={[["Role", "Research, design, front end"], ["When", "2026"], ["Platforms", "Desktop web and phone"], ["Built with", "Next.js, React, TypeScript"], ["Status", "A concept, built in code with tests"]]}
+          live={<Links />}
+        >
+          A CRM that account managers keep current without the typing.
+        </KeyGoal>
+
+        <section aria-label="Ask, working" className="mt-20 lg:mt-28 lg:pl-[218px]">
+          <Demo
               priority
               name="ask"
               width={1520}
               height={960}
               alt="Ask about any account: a person picks “Why is Fernhill slipping?”, the AI reads emails, tickets, the last call and usage, then answers in three bullets with a source on every claim, three numbers, a suggested next move and suggested actions. Choosing “Draft it” drafts a note, and “Review it” opens Review, where the note waits under Drafted from Ask, ready to approve."
             />
-          </div>
-        </header>
-
-        {/* Nov 2026: the story in six lines sits in its own section just below the top (decisions 0114, 0115). */}
-        <section aria-label="The case at a glance" className="mt-16 grid gap-10 border-t border-[var(--rule)] pt-12 lg:grid-cols-12 lg:gap-16 lg:pt-16">
-          {/* Nov 2026: the whole case in six lines, in the order hiring teams read: goal to result. Numbered tiles,
-              three across on a wide screen (decision 0116). */}
-          <div className="lg:col-span-12">
-            <h2 className="text-[12px] font-medium uppercase tracking-[0.14em] text-ink-2">The story in six lines</h2>
-            <ol className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {([
-                ["Goal", "A CRM that account managers keep current without the typing."],
-                ["Problem", "68% of sellers say note taking and data entry take the most time (Salesforce State of Sales)."],
-                ["Approach", "AI drafts the record from meetings, every line shows its source, and a person approves."],
-                ["Decision", "Every AI line waits for a person, over saving on its own. None of 13 similar products shows a source on every line."],
-                ["Launch", "A concept: a working web and phone app, about 8,500 lines of TypeScript, with tests."],
-                ["Result", "What I’d measure: drafts approved without edits, and meetings logged within a day."],
-              ] as const).map(([step, text], i) => (
-                <li key={step} className="flex flex-col rounded-xl bg-surface p-5 shadow-[var(--shadow-lift)] sm:p-6">
-                  <span className="font-mono text-[13px] tracking-wide text-accent">{String(i + 1).padStart(2, "0")}</span>
-                  <span className="mt-3 text-[17px] font-medium leading-snug">{step}</span>
-                  <span className="mt-2 text-[15px] leading-relaxed text-ink-2 [text-wrap:pretty]">{text}</span>
-                </li>
-              ))}
-            </ol>
-          </div>
         </section>
+
+        <Part label="The challenge">
+          <Chapter
+            n="01"
+            kicker="The problem"
+            title="CRMs are built for reporting, not for the people who fill them in"
+            visual={<ProblemReel />}
+          >
+            <p>
+              Account managers type for a dashboard above them. The data goes stale, so the AI on top can&rsquo;t be trusted.
+            </p>
+            <p>I started from the people who keep the record.</p>
+          </Chapter>
+
+        </Part>
+
+        <Part label="Research">
+          <Chapter
+            n="02"
+            kicker="Research"
+            title="Briefs and automatic logs are now expected. Trust isn&rsquo;t built in yet."
+            flip
+            visual={<Coverage />}
+          >
+            <p>
+              I read thirteen products that already put AI around the meeting, from Salesforce and HubSpot to Gong, Attio and
+              newer AI first CRMs, against the six things Groundwork set out to do.
+            </p>
+            <p>
+              None of thirteen products shows a source on every AI line. So Groundwork competes on trust.
+            </p>
+            <p className="text-small">Interviews so far are simulated; real ones are next.</p>
+          </Chapter>
+
+        </Part>
+
+        <Part label="Rethinking the journey">
+          <LoopBeforeAfter />
+        </Part>
+
+        <Part label="Ideation">
+          <DirectionsNotTaken />
+          <WhenWrong />
+        </Part>
+
+        <Part label="Design">
+          <Chapter
+            n="03"
+            kicker="Ask"
+            title="Ask anything about an account. Every claim brings its source."
+            top
+            visual={
+              <div className="max-w-[32rem]">
+                <AskAnatomy />
+              </div>
+            }
+          >
+            <p>
+              Ask answers in plain words, with a source after each claim.
+            </p>
+            
+          </Chapter>
+
+          <ScrollSteps
+            id="how"
+            kicker="How it works"
+            title="Approve, ask for a list, and keep going on the phone"
+            intro="Recorded from the working prototype, in three steps."
+            steps={WALKTHROUGH}
+          />
 
         {/* Nov 2026 (decision 0118): the phone, right after the story. Since decision 0135 it plays the whole phone
             loop as a recording, so a reader sees the workflow without having to click through it; the live app is one
             link away at /mobile. */}
-        <section aria-labelledby="phone-h" className="mt-16 grid items-center gap-10 border-t border-[var(--rule)] pt-12 lg:grid-cols-12 lg:gap-16 lg:pt-16">
+        <section aria-labelledby="phone-h" className="grid items-center gap-10 border-t border-[var(--rule)] py-16 lg:grid-cols-12 lg:gap-16 lg:py-24">
           <div className="lg:col-span-6">
             <p className="text-[12px] font-medium uppercase tracking-[0.14em] text-ink-2">On the phone</p>
             <h2 id="phone-h" className="mt-3 text-[1.75rem] font-medium leading-tight tracking-tight sm:text-[2rem]">For the minutes between meetings</h2>
@@ -250,70 +280,44 @@ export default function Home() {
           </div>
         </section>
 
-        <div className="mt-20 xl:grid xl:grid-cols-[9.5rem_minmax(0,1fr)] xl:gap-14">
-          <ChapterRail chapters={CHAPTERS} />
-          <div className="min-w-0">
+          <DataViz />
           <Chapter
-            n="01"
-            kicker="The problem"
-            title="CRMs are built for reporting, not for the people who fill them in"
-            visual={<ProblemReel />}
-          >
-            <p>
-              Account managers type for a dashboard above them. The data goes stale, so the AI on top can&rsquo;t be trusted.
-            </p>
-            <p>I started from the people who keep the record.</p>
-          </Chapter>
-
-          <LoopBeforeAfter />
-
-          <Chapter
-            n="02"
-            kicker="Research"
-            title="Briefs and automatic logs are now expected. Trust isn&rsquo;t built in yet."
-            flip
-            visual={<Coverage />}
-          >
-            <p>
-              I read thirteen products that already put AI around the meeting, from Salesforce and HubSpot to Gong, Attio and
-              newer AI first CRMs, against the six things Groundwork set out to do.
-            </p>
-            <p>
-              None of thirteen products shows a source on every AI line. So Groundwork competes on trust.
-            </p>
-            <p className="text-small">Interviews so far are simulated; real ones are next.</p>
-          </Chapter>
-
-          <Chapter
-            n="03"
-            kicker="Ask"
-            title="Ask anything about an account. Every claim brings its source."
-            top
+            n="06"
+            kicker="Built in the open"
+            title="Every prompt, decision and commit is public"
             visual={
-              <div className="max-w-[32rem]">
-                <AskAnatomy />
-              </div>
+              <ul className="divide-y divide-[var(--rule)] border-y border-[var(--rule)]">
+                {[
+                  ["Decision records", "Short records of every call, from the clean room rule to the colors", `${REPO}/tree/main/decisions`],
+                  ["Prompt log", "The prompts behind each step, what came back and what I chose", `${REPO}/tree/main/prompts`],
+                  ["Research", "Desk research and the competitive read, every claim linked", `${REPO}/tree/main/research`],
+                  ["Wireframes", "The grayscale meeting loop before any color", "/wireframes"],
+                ].map(([t, d, href]) => (
+                  <li key={t}>
+                    <a href={href.startsWith("/") ? BASE + href : href} className="open-row group flex items-center justify-between gap-4 py-4">
+                      <span>
+                        <span className="block font-medium">{t}</span>
+                        <span className="block text-small text-ink-2">{d}</span>
+                      </span>
+                      <span aria-hidden="true" className="transition-transform duration-500 group-hover:translate-x-1">
+                        →
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
             }
           >
             <p>
-              Ask answers in plain words, with a source after each claim.
+              Built by prompting AI, with a record for every decision and prompt.
             </p>
-            
+            <p>It is designed from scratch and uses nothing from any CRM I worked on before.</p>
           </Chapter>
 
-          <ScrollSteps
-            id="how"
-            kicker="How it works"
-            title="Approve, ask for a list, and keep going on the phone"
-            intro="Recorded from the working prototype, in three steps."
-            steps={WALKTHROUGH}
-          />
+          <BuiltInCode />
+        </Part>
 
-          <WhenWrong />
-
-          {/* Nov 2026 (decision 0137): the data visualization work as its own chapter, before the design system. */}
-          <DataViz />
-
+        <Part label="Brand and art direction">
           <Chapter
             n="05"
             kicker="Design system"
@@ -353,45 +357,23 @@ export default function Home() {
             </p>
           </Chapter>
 
-          <DirectionsNotTaken />
+        </Part>
 
-          <Chapter
-            n="06"
-            kicker="Built in the open"
-            title="Every prompt, decision and commit is public"
-            visual={
-              <ul className="divide-y divide-[var(--rule)] border-y border-[var(--rule)]">
-                {[
-                  ["Decision records", "Short records of every call, from the clean room rule to the colors", `${REPO}/tree/main/decisions`],
-                  ["Prompt log", "The prompts behind each step, what came back and what I chose", `${REPO}/tree/main/prompts`],
-                  ["Research", "Desk research and the competitive read, every claim linked", `${REPO}/tree/main/research`],
-                  ["Wireframes", "The grayscale meeting loop before any color", "/wireframes"],
-                ].map(([t, d, href]) => (
-                  <li key={t}>
-                    <a href={href.startsWith("/") ? BASE + href : href} className="open-row group flex items-center justify-between gap-4 py-4">
-                      <span>
-                        <span className="block font-medium">{t}</span>
-                        <span className="block text-small text-ink-2">{d}</span>
-                      </span>
-                      <span aria-hidden="true" className="transition-transform duration-500 group-hover:translate-x-1">
-                        →
-                      </span>
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            }
-          >
-            <p>
-              Built by prompting AI, with a record for every decision and prompt.
-            </p>
-            <p>It is designed from scratch and uses nothing from any CRM I worked on before.</p>
-          </Chapter>
+        <Part label="Key learnings">
+          <ul className="grid gap-6 sm:grid-cols-3">
+            {[
+              ["Compete on trust", "None of thirteen similar products shows a source on every AI line. That became the reason to exist."],
+              ["The record as a by product", "Notes go stale because typing them is a chore. Drafting from the meeting makes the record a side effect of the work."],
+              ["Plan for the AI being wrong", "It says how sure it is, saying no takes one tap, and the team sees which sources keep failing."],
+            ].map(([t, d]) => (
+              <li key={t} className="border-l-2 border-accent/40 pl-4"><p className="text-balance text-xl font-medium leading-snug">{t}</p><p className="mt-2 text-[17px] leading-relaxed text-ink-2">{d}</p></li>
+            ))}
+          </ul>
+          <div className="mt-8 max-w-[60ch] text-[17px] leading-relaxed text-ink-2"><NextTime /></div>
+        </Part>
 
-          <BuiltInCode />
-
+        <Part label="What’s next">
           <ApprovalExperiment />
-
           <Chapter
             n="09"
             kicker="Next"
@@ -412,8 +394,9 @@ export default function Home() {
             }
           >
             <p>A concept, so no outcomes yet. What I’d measure:</p>
-            <NextTime />
           </Chapter>
+        </Part>
+
         <section aria-labelledby="try" className="border-t border-[var(--rule)] py-20 text-center">
           {/* On wide screens, center on the gap between the chapters' 5 and 7 column split: (100% + gap) / 6 off the right. */}
           <div className="lg:mr-[calc((100%_+_4rem)/6)]">
@@ -428,8 +411,6 @@ export default function Home() {
             </div>
           </div>
         </section>
-          </div>
-        </div>
 
       </main>
     </div>
