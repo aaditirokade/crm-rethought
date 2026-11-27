@@ -201,3 +201,4 @@ One line per commit: the commit message. Newest day at the bottom. Never rewrite
 - 2026-11-27: cards on the case study lift like Morning Crate's; the hero's Pause sits above the recording as a secondary button (decision 0141).
 - 2026-11-27: The context: a background with three sourced numbers before the problem (decision 0142).
 - 2026-11-27: Research ends on "So what do account managers want?", five needs in cards (decision 0143).
+- 2026-11-27: told as a story: the problem, solution and result up front, Daniel's slipped promise opens the challenge, descriptive titles; the session's prompt log (decision 0144).

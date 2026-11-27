@@ -179,10 +179,10 @@ export function DirectionsNotTaken() {
   return (
     <section aria-labelledby="dirs-h" className="border-t border-[var(--rule)] py-14 lg:py-16">
       <h2 id="dirs-h" className="max-w-[40ch] text-[1.5rem] font-medium leading-snug tracking-tight sm:text-[1.75rem]">
-        Three directions, one kept
+        Three looks, judged on one question: is a draft still a draft without color?
       </h2>
       <p className="mt-4 max-w-[60ch] text-[17px] leading-relaxed text-ink-2">
-        Three directions, judged on one question: does someone who can’t see color still know a line is a draft?
+        Only one passed. The others marked drafts with italics or a tint alone.
       </p>
       <ul className="mt-8 grid gap-6 md:grid-cols-3">
         {DIRS.map((d) => (

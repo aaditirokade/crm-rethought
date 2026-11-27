@@ -1,0 +1,12 @@
+# 2026-11-27 · The portfolio's format, applied to the case study
+
+Prompts, edited for clarity, with what came back and the call made.
+
+1. "How the palette was chosen: add only 2 or 3 explorations." Three rounds kept (dark first, glass leaves, the final blend at night), captions rewritten to stand alone. Kept. (0138)
+2. "Update the frames to white like Morning Crate; get rid of card borders." White phone, charcoal at night; borderless cards. Kept. (0138)
+3. "Apply the section structure to all projects." Part labels from the portfolio. Kept. (0139)
+4. "Open the prototype should be a pink button; the hero should be bigger with Pause top right." Kept. (0140)
+5. "Pause outside the frame, as a secondary button; add elevation to all cards." Kept; the flat rule of 0126 stays for the prototype. (0141)
+6. "Explain the background and the problem with stats, like the Postman case study." The reference page could not be opened; built from the description. A background with three sourced numbers. Kept. (0142)
+7. "So what do the users want?" as a section title. Five needs after the research. Kept. (0143)
+8. The storytelling article, pasted in full: apply it. Bottom line up front, a SIMULATED scenario, descriptive titles. Kept. (0144)

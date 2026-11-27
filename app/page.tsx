@@ -70,7 +70,7 @@ function Chapter({
     <section aria-labelledby={`ch-${n}`} className="border-t border-[var(--rule)] py-16 lg:py-24">
       <div className={`grid gap-10 lg:grid-cols-12 lg:gap-16 ${top ? "items-start" : "items-center"}`}>
         <div className={`${narrow ? "lg:col-span-7" : "lg:col-span-5"} ${flip ? "lg:order-2" : ""}`}>
-          <p className="font-mono text-meta tracking-wide text-accent">{kicker.toUpperCase()}</p>
+          {kicker ? <p className="font-mono text-meta tracking-wide text-accent">{kicker.toUpperCase()}</p> : null}
           <h2 id={`ch-${n}`} className="mt-3 text-[1.75rem] font-medium leading-tight tracking-tight sm:text-[2rem]">
             {title}
           </h2>
@@ -166,6 +166,11 @@ export default function Home() {
           live={<Links />}
         >
           A CRM that account managers keep current without the typing.
+          <span className="mt-6 grid gap-4 text-[16.5px] font-normal leading-relaxed tracking-normal text-ink-2 sm:grid-cols-3">
+            <span><b className="block text-[12.5px] font-semibold uppercase tracking-[0.12em] text-accent">The problem</b>Account managers type up every call for a dashboard above them. The record goes stale, and the AI on top can’t be trusted.</span>
+            <span><b className="block text-[12.5px] font-semibold uppercase tracking-[0.12em] text-accent">The solution</b>AI drafts the record from the meeting, every line shows its source, and nothing saves until a person approves.</span>
+            <span><b className="block text-[12.5px] font-semibold uppercase tracking-[0.12em] text-accent">The result</b>A working web and phone app, built in code with tests. Next, I’d measure drafts approved without edits.</span>
+          </span>
         </KeyGoal>
 
         <section aria-label="Ask, working" className="case-hero mt-20 lg:mt-28 lg:pl-[218px]">
@@ -209,14 +214,19 @@ export default function Home() {
         <Part label="The challenge">
           <Chapter
             n="01"
-            kicker="The problem"
+            kicker=""
             title="CRMs are built for reporting, not for the people who fill them in"
             visual={<ProblemReel />}
           >
             <p>
-              Account managers type for a dashboard above them. The data goes stale, so the AI on top can&rsquo;t be trusted.
+              Picture Daniel, an account manager. On Oct 14 he promises Fernhill a custom report by Nov 1. Three calls later, the
+              note is still in his notebook, never typed into the CRM. Nov 1 passes, and nobody notices until Fernhill does.
             </p>
-            <p>I started from the people who keep the record.</p>
+            <p>
+              That is the job today: type every call in later, for a dashboard above you. The record goes stale, so the AI on top
+              can&rsquo;t be trusted either.
+            </p>
+            <p className="text-small">Daniel is a SIMULATED persona, from the prototype&rsquo;s sample data.</p>
           </Chapter>
 
         </Part>
@@ -224,7 +234,7 @@ export default function Home() {
         <Part label="Research">
           <Chapter
             n="02"
-            kicker="Research"
+            kicker=""
             title="Briefs and automatic logs are now expected. Trust isn&rsquo;t built in yet."
             flip
             visual={<Coverage />}
@@ -368,7 +378,7 @@ export default function Home() {
         <Part label="Brand and art direction">
           <Chapter
             n="05"
-            kicker="Design system"
+            kicker=""
             title="Calm to use all day, rose where the AI asks you to act"
             flip
             narrow
@@ -424,7 +434,7 @@ export default function Home() {
           <ApprovalExperiment />
           <Chapter
             n="09"
-            kicker="Next"
+            kicker=""
             title="What I’d want to learn next, and how I’d measure it"
             visual={
               <ul className="divide-y divide-[var(--rule)] border-y border-[var(--rule)]">

@@ -21,7 +21,7 @@ export function Part({ label, children, className = "" }: { label: PartLabel; ch
 export function KeyGoal({ children, facts, live }: { children: ReactNode; facts: [string, string][]; live?: ReactNode }) {
   return (
     <Part label="Key goal" className="!mt-14">
-      <p className="max-w-3xl text-balance text-[1.45rem] font-medium leading-snug tracking-tight sm:text-[1.7rem]">{children}</p>
+      <div className="max-w-5xl text-balance text-[1.45rem] font-medium leading-snug tracking-tight sm:text-[1.7rem]">{children}</div>
       <dl className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {facts.map(([l, v]) => (
           <div key={l} className="rounded-xl bg-surface px-5 py-4 card-lift">

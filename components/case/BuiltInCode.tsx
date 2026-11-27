@@ -45,7 +45,7 @@ export function BuiltInCode() {
       <div className="max-w-[60ch]">
         <p className="font-mono text-meta tracking-wide text-accent">BUILT IN CODE</p>
         <h2 id="ch-07" className="mt-3 text-[1.75rem] font-medium leading-tight tracking-tight sm:text-[2rem]">
-          How it works, and why it is built this way
+          Built in code, so the rules can be tested, not just shown
         </h2>
         <div className="mt-5 space-y-4 text-[17px] leading-relaxed text-ink-2">
           <p>
