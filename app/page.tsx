@@ -178,6 +178,34 @@ export default function Home() {
             />
         </section>
 
+        {/* Decision 0142: the background, with the numbers that frame it, before the problem. */}
+        <Part label="The context">
+          <section aria-labelledby="ctx-h">
+            <p className="font-mono text-meta tracking-wide text-accent">BACKGROUND</p>
+            <h2 id="ctx-h" className="mt-3 max-w-[30ch] text-[1.75rem] font-medium leading-tight tracking-tight sm:text-[2rem]">AI now sits around the sales meeting</h2>
+            <div className="mt-5 max-w-[62ch] space-y-4 text-[17px] leading-relaxed text-ink-2">
+              <p>Account managers look after a set of client accounts. After every call they are meant to log it in the CRM, mostly so a dashboard above them stays current.</p>
+              <p>AI has moved in around that meeting: briefs before it, automatic logs after it. What it hasn’t brought is a way to check where each line came from.</p>
+            </div>
+            <dl className="mt-10 grid gap-4 sm:grid-cols-3">
+              {([
+                ["13", "products already put AI around the meeting, from Salesforce and HubSpot to Gong and Attio", "My read of their public pages, Nov 6, 2026"],
+                ["0 of 13", "show a source on every line the AI writes", "The same read"],
+                ["76%", "of CRM users say less than half of their CRM data is accurate", "Validity 2025 survey, via Cirrus Insight"],
+              ] as const).map(([v, l, src]) => (
+                <div key={v} className="card-lift flex flex-col rounded-xl bg-surface p-5 sm:p-6">
+                  <dt className="sr-only">{l}</dt>
+                  <dd className="flex flex-1 flex-col">
+                    <span className="text-[2.6rem] font-medium leading-none tracking-tight tabular-nums">{v}</span>
+                    <span className="mt-3 text-[16px] leading-snug">{l}</span>
+                    <span className="mt-auto pt-4 text-meta text-ink-2">{src}</span>
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+        </Part>
+
         <Part label="The challenge">
           <Chapter
             n="01"
