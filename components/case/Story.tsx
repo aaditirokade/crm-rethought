@@ -12,12 +12,13 @@ const ICON: Record<string, string> = {
   type: "M3 8h18v10H3zM6.5 11.5h1M9.5 11.5h1M12.5 11.5h1M15.5 11.5h1M8 15h8",
   slip: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7.5v5l3 2M3.5 3.5l17 17",
   stale: "M5 4h14v16H5zM8.5 8.5h7M8.5 12h7M8.5 15.5h4M16.5 15.5l2.5 2.5",
+  distrust: "M10 3l1.6 4.4L16 9l-4.4 1.6L10 15l-1.6-4.4L4 9l4.4-1.6zM15.5 15.5l5 5M20.5 15.5l-5 5",
   brief: "M6 3h12v18H6zM9 7.5h6M9 11h6M9 14.5h4M18.5 2.5l.8 1.8 1.8.8-1.8.8-.8 1.8-.8-1.8-1.8-.8 1.8-.8z",
   talk: "M4 5h12v8H8l-4 3zM10 15v1h6l4 3v-9h-2",
   approve: "M5 4h14v16H5zM8.5 12.5l2.5 2.5 4.5-5",
   tasks: "M9 6h11M9 12h11M9 18h11M4 5.5l1 1 2-2M4 11.5l1 1 2-2M4 17.5l1 1 2-2",
 };
-const BEFORE: [string, string][] = [["Prep from five tabs", "tabs"], ["Take notes on paper", "paper"], ["Type the call in later", "type"], ["A promise slips", "slip"], ["The record goes stale", "stale"]];
+const BEFORE: [string, string][] = [["Prep from five tabs", "tabs"], ["Take notes on paper", "paper"], ["Type the call in later", "type"], ["A promise slips", "slip"], ["The record goes stale", "stale"], ["AI built on it can’t be trusted", "distrust"]];
 const AFTER: [string, string][] = [["Read the brief", "brief"], ["Talk", "talk"], ["Approve the drafted log", "approve"], ["Follow ups go straight to your to-do list", "tasks"]];
 
 function Steps({ items, after = false }: { items: [string, string][]; after?: boolean }) {
