@@ -243,3 +243,4 @@ One line per commit: the commit message. Newest day at the bottom. Never rewrite
 - 2026-11-28: chapter 04's three shots joined by dotted 01-02-03 arrows (decision 0157).
 - 2026-11-28: chapter 04's 03 caption fills the space under 01; Review image stands alone below (decision 0157).
 - 2026-11-28: chapter 04's down arrow points from point 2 to the Review shot, which moves up (decision 0157).
+- 2026-11-28: chapter 04's 03 caption sits back under the Review image (decision 0157).

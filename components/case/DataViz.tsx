@@ -77,26 +77,16 @@ export function DataViz() {
 
       {/* Decision 0157: dotted arrows run 01 → 02 → 03, so the three shots read as one path. */}
       <div className="mt-10 grid items-start gap-6 lg:grid-cols-12 lg:gap-4">
-        {/* Decision 0157: 03's caption fills the space under 01, since the Review shot below is short. */}
-        <div className="flex min-w-0 flex-col gap-7 lg:col-span-7">
-          <figure>
-            <Shot name="dd1" w={1760} h={940} alt="The portfolio map: accounts plotted by days until renewal against the eight week usage trend, bubble size showing stores. A shaded corner is labeled renewing soon and falling. The cursor rests on Fernhill Outfitters, with a dotted day line at 74 days and a tooltip giving health, renewal, usage and stores." className="dv-frame" />
-            <figcaption className="mt-3 text-[15px] leading-relaxed text-ink-2">
-              <span className="font-mono text-meta tracking-wide text-ink">01 · THE QUESTION ON THE WALL</span>
-              <span className="mt-1 block">
-                Days until renewal against the usage trend; the shaded corner is the one that costs money. The hover brings
-                the exact numbers: Fernhill renews in 74 days with usage down 36%.
-              </span>
-            </figcaption>
-          </figure>
-          <p className="max-w-[58ch] border-t border-[var(--rule)] pt-4 text-[15px] leading-relaxed text-ink-2">
-            <span className="font-mono text-meta tracking-wide text-ink">03 · IT ENDS IN A MOVE</span>
+        <figure className="min-w-0 lg:col-span-7">
+          <Shot name="dd1" w={1760} h={940} alt="The portfolio map: accounts plotted by days until renewal against the eight week usage trend, bubble size showing stores. A shaded corner is labeled renewing soon and falling. The cursor rests on Fernhill Outfitters, with a dotted day line at 74 days and a tooltip giving health, renewal, usage and stores." className="dv-frame" />
+          <figcaption className="mt-3 text-[15px] leading-relaxed text-ink-2">
+            <span className="font-mono text-meta tracking-wide text-ink">01 · THE QUESTION ON THE WALL</span>
             <span className="mt-1 block">
-              Review holds the drafted lines the chart led to, each with its source and confidence. Approving saves to the
-              record; nothing moves without a person.
+              Days until renewal against the usage trend; the shaded corner is the one that costs money. The hover brings
+              the exact numbers: Fernhill renews in 74 days with usage down 36%.
             </span>
-          </p>
-        </div>
+          </figcaption>
+        </figure>
         <div className="flex justify-center self-center lg:col-span-1" aria-hidden="true">
           <span className="hidden lg:block">
             <DotArrow dir="right" />
@@ -118,6 +108,13 @@ export function DataViz() {
         </div>
         <figure className="min-w-0 lg:col-span-12 lg:-mt-2">
           <Shot name="dd3" w={2600} h={840} alt="Review: the Fernhill Outfitters quarterly review group with nine drafted cards, each carrying its source and confidence, with approve, edit and dismiss controls. This is where the chart's path ends; approving saves to the record." className="dv-frame" />
+          <figcaption className="mt-3 max-w-[58ch] text-[15px] leading-relaxed text-ink-2">
+            <span className="font-mono text-meta tracking-wide text-ink">03 · IT ENDS IN A MOVE</span>
+            <span className="mt-1 block">
+              Review holds the drafted lines the chart led to, each with its source and confidence. Approving saves to the
+              record; nothing moves without a person.
+            </span>
+          </figcaption>
         </figure>
       </div>
 
