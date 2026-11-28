@@ -56,8 +56,8 @@ export function BuiltInCode() {
         </div>
       </div>
 
-      <h3 className="mt-12 font-mono text-meta tracking-wide text-ink-2">WHY THIS STACK</h3>
-      <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <h3 className="mt-12 text-[1.5rem] font-medium leading-snug tracking-tight sm:text-[1.75rem]">Why this stack</h3>
+      <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {STACK.map((x) => (
           <li key={x.t} className={`stack-card is-${x.tone} card-lift rounded-xl bg-surface p-5 sm:p-6`}>
             <span className="stack-chip font-mono text-[12.5px]">{x.tag}</span>
@@ -67,8 +67,8 @@ export function BuiltInCode() {
         ))}
       </ul>
 
-      <h3 className="mt-14 font-mono text-meta tracking-wide text-ink-2">THREE CHANGES I’D WALK THROUGH</h3>
-      <ol className="mt-3 grid gap-8 lg:grid-cols-3">
+      <h3 className="mt-14 text-[1.5rem] font-medium leading-snug tracking-tight sm:text-[1.75rem]">Three changes I’d walk through</h3>
+      <ol className="mt-5 grid gap-8 lg:grid-cols-3">
         {CHANGES.map((c, i) => (
           <li key={c.t} className="border-t border-[var(--rule)] pt-4">
             <p className="text-[1.15rem] font-medium leading-snug">
@@ -88,7 +88,7 @@ export function BuiltInCode() {
 
       <div className="mt-14 grid gap-6 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-5">
-          <h3 className="font-mono text-meta tracking-wide text-ink-2">THE RULES, CHECKED IN CODE</h3>
+          <h3 className="text-[1.5rem] font-medium leading-snug tracking-tight sm:text-[1.75rem]">The rules, checked in code</h3>
           <p className="mt-3 text-small leading-relaxed text-ink-2">
             Nothing saves without you, and tests prove it.
           </p>
@@ -105,7 +105,7 @@ export function BuiltInCode() {
               </a>
             ))}
           </p>
-          <h3 className="mt-8 font-mono text-meta tracking-wide text-ink-2">WORKING WITH AI</h3>
+          <h3 className="mt-8 text-[1.5rem] font-medium leading-snug tracking-tight sm:text-[1.75rem]">Working with AI</h3>
           <p className="mt-3 text-small leading-relaxed text-ink-2">
             AI drafted components and tests. I read every change and made every call.
           </p>

@@ -7,3 +7,4 @@ Date: 2026-11-27
 
 ## Why
 The section read as a plain list next to richer sections. Firstword's and Morning Crate's stack cards show the same facts with more care; this does it in Groundwork's own colors.
+- The four subheads in Built in code (Why this stack, Three changes I’d walk through, The rules checked in code, Working with AI) are larger sentence case headings, matching chapter 04, instead of small caps labels.
