@@ -1870,16 +1870,17 @@ li.proto-card:has(:focus-visible)::before,
 
 /* The case study's title and line, matched to aaditirokade.com (decision 0041): Fraunces light at the
    site's heading size, each sliding up from behind a clipped edge on load. */
+/* Matches Morning Crate's title on the portfolio (Nov 28, 2026): Hanken Grotesk medium, 1.9rem, 2.4rem from 640px. */
 .cs-title {
-  font-family: var(--font-display), Georgia, serif;
-  font-weight: 400;
+  font-family: var(--font-heading), system-ui, sans-serif;
+  font-weight: 500;
   font-size: 1.9rem;
   line-height: 1.25;
   letter-spacing: normal;
 }
 @media (min-width: 640px) {
   .cs-title {
-    font-size: 2.25rem;
+    font-size: 2.4rem;
   }
 }
 .mask-line {

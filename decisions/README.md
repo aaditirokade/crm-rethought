@@ -147,3 +147,4 @@ One file per decision: `NNNN-short-name.md`. Each answers four things in a few l
 | 0151 | [The reel's tabs styled like Morning Crate's flow tabs](0151-reel-tabs.md) | 2026-11-28 |
 | 0152 | [The thirteen products, one click away](0152-thirteen-products.md) | 2026-11-28 |
 | 0153 | [Coverage segments name their products](0153-coverage-tooltips.md) | 2026-11-28 |
+| 0154 | [The title in the portfolio's project title face](0154-title-face.md) | 2026-11-28 |

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Fraunces, Geist } from "next/font/google";
+import { Fraunces, Geist, Hanken_Grotesk } from "next/font/google";
 import "./globals.css";
 import { THEME_SCRIPT } from "@/components/proto/ThemeToggle";
 
@@ -7,6 +7,8 @@ import { THEME_SCRIPT } from "@/components/proto/ThemeToggle";
 const ui = Geist({ subsets: ["latin"], variable: "--font-ui", display: "swap" });
 /* The case study's title, in the portfolio site's display face (decision 0041). */
 const display = Fraunces({ subsets: ["latin"], variable: "--font-display", display: "swap" });
+/* The title face of the portfolio's project pages, so this title matches Morning Crate's (Nov 28, 2026). */
+const heading = Hanken_Grotesk({ subsets: ["latin"], variable: "--font-heading", display: "swap" });
 
 export const metadata: Metadata = {
   title: "Groundwork · CRM, rethought",
@@ -16,7 +18,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${ui.variable} ${display.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${ui.variable} ${display.variable} ${heading.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>
