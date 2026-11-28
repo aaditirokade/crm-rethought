@@ -268,7 +268,6 @@ export default function Home() {
             <p>
               None of thirteen products shows a source on every AI line. So Groundwork competes on trust.
             </p>
-            <p className="text-small">Interviews so far are simulated; real ones are next.</p>
           </Chapter>
 
           {/* Decision 0143: what account managers want, said plainly, after the competitive read. */}
