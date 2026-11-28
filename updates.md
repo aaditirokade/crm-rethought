@@ -217,3 +217,4 @@ One line per commit: the commit message. Newest day at the bottom. Never rewrite
 - 2026-11-27: Built in code subheads larger, in sentence case (decision 0149).
 - 2026-11-27: the two lines under the title share one size.
 - 2026-11-27: Key goal line gets a comma.
+- 2026-11-28: the problem line in plain words (managers' reports, not a dashboard above them).

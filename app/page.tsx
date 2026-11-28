@@ -161,7 +161,7 @@ export default function Home() {
         >
           A CRM that account managers keep current, without the typing.
           <span className="mt-6 grid gap-4 text-[16.5px] font-normal leading-relaxed tracking-normal text-ink-2 sm:grid-cols-3">
-            <span><b className="block text-[12.5px] font-semibold uppercase tracking-[0.12em] text-accent">The problem</b>Account managers type up every call for a dashboard above them. The record goes stale, and the AI on top can’t be trusted.</span>
+            <span><b className="block text-[12.5px] font-semibold uppercase tracking-[0.12em] text-accent">The problem</b>Account managers type up every call, mostly so their managers’ reports stay full. It’s a chore, so the record goes stale, and AI built on it can’t be trusted.</span>
             <span><b className="block text-[12.5px] font-semibold uppercase tracking-[0.12em] text-accent">The solution</b>A layer between the meeting and the record: AI drafts, every line shows its source, and nothing saves until a person approves.</span>
             <span><b className="block text-[12.5px] font-semibold uppercase tracking-[0.12em] text-accent">The result</b>A working web and phone app, built in code with tests. Next, I’d measure drafts approved without edits.</span>
           </span>
@@ -183,7 +183,7 @@ export default function Home() {
           <section aria-labelledby="ctx-h">
             <h2 id="ctx-h" className="mt-3 max-w-[30ch] text-[1.75rem] font-medium leading-tight tracking-tight sm:text-[2rem]">AI now sits around the sales meeting</h2>
             <div className="mt-5 max-w-[62ch] space-y-4 text-[17px] leading-relaxed text-ink-2">
-              <p>Account managers look after a set of client accounts. After every call they are meant to log it in the CRM, mostly so a dashboard above them stays current.</p>
+              <p>Account managers look after a set of client accounts. After every call they are meant to log it in the CRM, mostly so their managers’ reports stay up to date.</p>
               <p>AI has moved in around that meeting: briefs before it, automatic logs after it. What it hasn’t brought is a way to check where each line came from.</p>
               <p>Groundwork adds that check. Every line the AI drafts carries its source, a tap away, and nothing reaches the record until a person approves it.</p>
             </div>
