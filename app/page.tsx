@@ -273,8 +273,7 @@ export default function Home() {
           {/* Decision 0143: what account managers want, said plainly, after the competitive read. */}
           <section aria-labelledby="want-h" className="border-t border-[var(--rule)] py-16 lg:py-24">
             <h2 id="want-h" className="max-w-[30ch] text-[1.75rem] font-medium leading-tight tracking-tight sm:text-[2rem]">So what do account managers want?</h2>
-            <p className="mt-4 max-w-[62ch] text-[17px] leading-relaxed text-ink-2">Five needs came out of the desk research and the competitive read. The interviews so far are simulated; real ones are next.</p>
-            <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <ol className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {([
                 ["Less typing after the call", "The record should fill in from the meeting, not from notes typed in later."],
                 ["The brief before the meeting", "What changed since last time, on the way in."],
