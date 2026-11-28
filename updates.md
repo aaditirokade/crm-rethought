@@ -219,3 +219,4 @@ One line per commit: the commit message. Newest day at the bottom. Never rewrite
 - 2026-11-27: Key goal line gets a comma.
 - 2026-11-28: the problem line in plain words (managers' reports, not a dashboard above them).
 - 2026-11-28: Key goal Live tile: Web Prototype and Mobile app on one line, row as short as the one above.
+- 2026-11-28: Key goal problem line simplified.
