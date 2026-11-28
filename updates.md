@@ -224,3 +224,4 @@ One line per commit: the commit message. Newest day at the bottom. Never rewrite
 - 2026-11-28: problem reel tabs numbered, larger, with a rose highlighter (decision 0151).
 - 2026-11-28: problem reel tabs sit closer to the finding above (reel height fitted to its tallest beat).
 - 2026-11-28: problem reel Pause moves to its top right.
+- 2026-11-28: Research moves up; the challenge chapter drops its bottom padding.

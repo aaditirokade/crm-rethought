@@ -54,6 +54,7 @@ function Chapter({
   flip = false,
   top = false,
   narrow = false,
+  last = false,
 }: {
   n: string;
   kicker: string;
@@ -65,9 +66,11 @@ function Chapter({
   top?: boolean;
   /** A small visual: it takes 5 columns and the text moves up beside it. */
   narrow?: boolean;
+  /** The last chapter in its part: no bottom padding, since the next part brings its own space. */
+  last?: boolean;
 }) {
   return (
-    <section aria-labelledby={`ch-${n}`} className="border-t border-[var(--rule)] py-16 lg:py-24">
+    <section aria-labelledby={`ch-${n}`} className={`border-t border-[var(--rule)] ${last ? "pt-16 lg:pt-24" : "py-16 lg:py-24"}`}>
       <div className={`grid gap-10 lg:grid-cols-12 lg:gap-16 ${top ? "items-start" : "items-center"}`}>
         <div className={`${narrow ? "lg:col-span-7" : "lg:col-span-5"} ${flip ? "lg:order-2" : ""}`}>
           <h2 id={`ch-${n}`} className={`${top ? "" : "mt-3 "}text-[1.75rem] font-medium leading-tight tracking-tight sm:text-[2rem]`}>
@@ -223,6 +226,7 @@ export default function Home() {
             kicker=""
             title="CRMs are built for reporting, not for the people who fill them in"
             top
+            last
             visual={<ProblemReel />}
           >
             <p>
