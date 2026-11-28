@@ -238,7 +238,8 @@ export function ProblemReel() {
         </div>
       </div>
       <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap gap-1">
+        {/* Decision 0151: numbered tabs with a hand-drawn highlight, like Morning Crate's flow tabs, in Groundwork's rose. */}
+        <div className="flex flex-wrap gap-x-6 gap-y-1">
           {BEATS.map((x, i) => (
             <button
               key={x.tab}
@@ -248,10 +249,13 @@ export function ProblemReel() {
                 setBeat(i);
                 setRun((r) => r + 1);
               }}
-              className={`sig-btn inline-flex min-h-9 items-center gap-2 rounded-full px-3 text-small ${i === beat ? "bg-surface-2 font-medium" : "text-ink-2 hover:text-ink"}`}
+              className={`flex min-h-11 items-baseline gap-2 text-[17px] font-semibold transition-colors ${i === beat ? "text-ink" : "text-ink-2 opacity-70 hover:opacity-100"}`}
             >
-              <span aria-hidden="true" className={`h-1.5 w-1.5 rounded-full ${i === beat ? "bg-ink" : "bg-[var(--line-strong)]"}`} />
-              {x.tab}
+              <span className={`text-[14px] ${i === beat ? "text-accent" : ""}`}>{i + 1}</span>
+              <span className="relative inline-block px-1">
+                {i === beat ? <span aria-hidden="true" className="reel-mark absolute inset-x-0 bottom-0 top-[45%] -rotate-1 rounded-sm" /> : null}
+                <span className="relative">{x.tab}</span>
+              </span>
             </button>
           ))}
         </div>

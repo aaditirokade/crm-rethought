@@ -5034,3 +5034,10 @@ html:root[data-theme="dark"] .reach-toggle:focus-visible { outline-color: #eceef
 }
 :root[data-theme="dark"] .stack-card.is-peri { --stack-c: #8f9cf0; --stack-ink: #c3cbff; --stack-wash: rgb(143 156 240 / 0.16); }
 :root[data-theme="dark"] .stack-card.is-rose { --stack-c: #f394c4; --stack-ink: #f59cc8; --stack-wash: rgb(243 148 196 / 0.15); }
+
+/* The problem reel's tabs (decision 0151): a soft rose highlighter under the chosen tab. */
+.reel-mark { background: rgb(176 60 119 / 0.16); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .reel-mark { background: rgb(243 148 196 / 0.2); }
+}
+:root[data-theme="dark"] .reel-mark { background: rgb(243 148 196 / 0.2); }

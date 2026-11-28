@@ -144,3 +144,4 @@ One file per decision: `NNNN-short-name.md`. Each answers four things in a few l
 | 0148 | [A slower, re-recorded hero, and prototype polish](0148-hero-slower-and-prototype-polish.md) | 2026-11-27 |
 | 0149 | [Why this stack as cards in the palette](0149-stack-cards.md) | 2026-11-27 |
 | 0150 | [A source close-up in the context, and blocks for every finding](0150-source-clip-and-reel-blocks.md) | 2026-11-28 |
+| 0151 | [The reel's tabs styled like Morning Crate's flow tabs](0151-reel-tabs.md) | 2026-11-28 |

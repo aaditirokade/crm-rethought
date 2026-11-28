@@ -221,3 +221,4 @@ One line per commit: the commit message. Newest day at the bottom. Never rewrite
 - 2026-11-28: Key goal Live tile: Web Prototype and Mobile app on one line, row as short as the one above.
 - 2026-11-28: Key goal problem line simplified.
 - 2026-11-28: source close-up clip in the context; filled blocks for the 68% and 76% findings, bottom-aligned numbers, larger source line; SIMULATED note removed (decision 0150).
+- 2026-11-28: problem reel tabs numbered, larger, with a rose highlighter (decision 0151).
