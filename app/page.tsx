@@ -397,7 +397,7 @@ export default function Home() {
                 </li>
               ))}
             </ul>
-            <p className="mt-6 max-w-[62ch] text-small text-ink-2">Designed to sit between the meeting and the CRM a team already keeps. The prototype runs on its own sample record.</p>
+            <p className="mt-6 max-w-[62ch] text-small text-ink-2">Designed to sit between the meeting and the CRM a team already keeps.</p>
           </section>
 
           <DataViz />
