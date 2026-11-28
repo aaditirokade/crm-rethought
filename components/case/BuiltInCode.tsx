@@ -9,7 +9,7 @@ const STACK: { t: string; tag: string; d: string; tone: "peri" | "rose" }[] = [
   { t: "Next.js and React", tag: "next 16 · react 19", d: "Web and phone from one codebase.", tone: "peri" },
   { t: "TypeScript", tag: "strict", d: "A line without sources fails the build.", tone: "peri" },
   { t: "Tailwind CSS", tag: "tailwind 4", d: "Tokens for light and dark, contrast checked.", tone: "rose" },
-  { t: "No UI or chart library", tag: "hand built", d: "Components and charts built in React and SVG, so focus, labels and each chart are designed, not inherited.", tone: "rose" },
+  { t: "React Aria Components", tag: "react-aria 1.22", d: "Menus, toggles and dialogs get focus, keyboard and ARIA from the toolkit; the design stays ours.", tone: "rose" },
 ];
 
 /* The repo's shape, disclosed plainly (decision 0158): what sits where. */
@@ -78,9 +78,15 @@ export function BuiltInCode() {
 
       <h3 className="mt-14 text-[1.5rem] font-medium leading-snug tracking-tight sm:text-[1.75rem]">How the repo is laid out</h3>
       <p className="mt-3 max-w-[62ch] text-[17px] leading-relaxed text-ink-2">
-        One Next.js app on the App Router. The components are hand-built React, with no component kit, and the charts are
-        drawn in plain SVG and CSS, with no charting library. The sample data lives apart from the components, and the
-        decisions, prompts and tests sit in the open beside the code.
+        One Next.js app on the App Router. The interactive components — the pipeline menu, the draft-card actions, the
+        toggles — are built on React Aria Components, so focus, keyboard and ARIA come from the toolkit and only the look
+        is ours. The sample data lives apart from the components, and the decisions, prompts and tests sit in the open
+        beside the code.
+      </p>
+      <p className="mt-4 max-w-[62ch] text-[17px] leading-relaxed text-ink-2">
+        The charts are the exception, drawn by hand in SVG and CSS. A general charting library — Recharts, Nivo,
+        Chart.js — would have meant generic shapes to fight: the portfolio map, the coverage bars and the trend lines
+        are each built to answer one question, so they are drawn from scratch rather than themed into a library’s.
       </p>
       <dl className="mt-6 divide-y divide-[var(--rule)] border-y border-[var(--rule)]">
         {TREE.map(([path, what]) => (

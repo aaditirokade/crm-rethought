@@ -17,3 +17,4 @@ Prompts, edited for clarity, with what came back and the call made.
 - Restyle Why this stack like Firstword's, in Groundwork's colors (decision 0149).
 - Add a zoomed source clip to the context, blocks for the reel's other findings, bottom-aligned numbers, larger source text; remove the SIMULATED persona note (decision 0150).
 - Replace the three AI-is-wrong tiles with clips that zoom on each interaction; remove Work and Resume from the case study nav (decision 0155).
+- Move the prototype's interactive components to React Aria Components; keep the charts hand-drawn and name why not a charting library (decision 0159).

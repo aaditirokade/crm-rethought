@@ -3,6 +3,7 @@
 import { useState } from "react";
 import type { Suggestion } from "@/content/prototype";
 import { Meta } from "./Source";
+import { Btn, Chip } from "./aria";
 import { REASONS, actions, entryOf, textOf, useProto } from "./store";
 
 /**
@@ -14,9 +15,9 @@ export function WhyWrong({ id, reason, className = "" }: { id: string; reason?: 
     <div className={`flex flex-wrap items-center gap-1.5 ${className}`} role="group" aria-label="Why was it wrong?">
       <span className="font-mono text-meta tracking-wide text-ink-2">{reason ? "SENT TO THE TEAM ·" : "WHY?"}</span>
       {REASONS.map((r) => (
-        <button key={r} type="button" className="why-chip" aria-pressed={reason === r} onClick={() => actions.reason(id, r)}>
+        <Chip key={r} className="why-chip" isSelected={reason === r} onPress={() => actions.reason(id, r)}>
           {r}
-        </button>
+        </Chip>
       ))}
     </div>
   );
@@ -27,9 +28,9 @@ function DismissedRow({ id, text, reason, pad = "" }: { id: string; text: string
     <li className={`row-out py-3 text-small text-ink-2 ${pad}`}>
       <div className="flex items-center justify-between gap-4">
         <span>Dismissed: {text}</span>
-        <button type="button" className="sig-btn shrink-0" onClick={() => actions.undo(id)}>
+        <Btn className="sig-btn shrink-0" onClick={() => actions.undo(id)}>
           Undo
-        </button>
+        </Btn>
       </div>
       <WhyWrong id={id} reason={reason} className="mt-2" />
     </li>
@@ -53,12 +54,12 @@ export function BriefLine({ sug }: { sug: Suggestion }) {
           <Meta sources={sug.sources} confidence={sug.confidence} />
         </div>
         <div className="flex shrink-0 gap-2">
-          <button type="button" className="sig-btn" aria-pressed={pinned} onClick={() => actions.pin(sug.id)}>
+          <Chip className="sig-btn" isSelected={pinned} onPress={() => actions.pin(sug.id)}>
             {pinned ? "Pinned" : "Pin"}
-          </button>
-          <button type="button" className="sig-btn" onClick={() => actions.dismiss(sug.id)}>
+          </Chip>
+          <Btn className="sig-btn" onClick={() => actions.dismiss(sug.id)}>
             Dismiss
-          </button>
+          </Btn>
         </div>
       </div>
     </li>
@@ -77,12 +78,12 @@ export function FixBox({ sug }: { sug: Suggestion }) {
           <p className="mt-1.5">{sug.text}</p>
           <p className="mt-1 text-small text-ink-2">Nothing changes in the record until you approve.</p>
           <div className="mt-3 flex flex-wrap gap-2">
-            <button type="button" className="sig-btn sig-btn-primary" onClick={() => actions.approve(sug.id)}>
+            <Btn className="sig-btn sig-btn-primary" onClick={() => actions.approve(sug.id)}>
               Approve
-            </button>
-            <button type="button" className="sig-btn" onClick={() => actions.dismiss(sug.id)}>
+            </Btn>
+            <Btn className="sig-btn" onClick={() => actions.dismiss(sug.id)}>
               Not right
-            </button>
+            </Btn>
           </div>
         </>
       ) : (
@@ -96,9 +97,9 @@ export function FixBox({ sug }: { sug: Suggestion }) {
             <span className="mt-1 block text-small">{sug.text}</span>
             {e.status === "dismissed" ? <WhyWrong id={sug.id} reason={e.reason} className="mt-2" /> : null}
           </span>
-          <button type="button" className="sig-btn" onClick={() => actions.undo(sug.id)}>
+          <Btn className="sig-btn" onClick={() => actions.undo(sug.id)}>
             Undo
-          </button>
+          </Btn>
         </div>
       )}
     </div>
@@ -135,10 +136,10 @@ const CROSS = "M6 6l12 12M18 6L6 18";
  */
 function IconAction({ label, icon, primary = false, onClick }: { label: string; icon: string; primary?: boolean; onClick: () => void }) {
   return (
-    <button type="button" className={`sig-btn icon-act ${primary ? "sig-btn-primary" : ""}`} onClick={onClick}>
+    <Btn className={`sig-btn icon-act ${primary ? "sig-btn-primary" : ""}`} onClick={onClick}>
       <ActIcon d={icon} />
       <span className="icon-act-label">{label}</span>
-    </button>
+    </Btn>
   );
 }
 
@@ -176,12 +177,12 @@ export function GateLine({ sug, icons = false }: { sug: Suggestion; icons?: bool
             onChange={(ev) => setDraft(ev.target.value)}
           />
           <div className="mt-2 flex gap-2">
-            <button type="submit" className="sig-btn sig-btn-primary">
+            <Btn type="submit" className="sig-btn sig-btn-primary">
               Save edit and approve
-            </button>
-            <button type="button" className="sig-btn" onClick={() => setEditing(false)}>
+            </Btn>
+            <Btn className="sig-btn" onClick={() => setEditing(false)}>
               Cancel
-            </button>
+            </Btn>
           </div>
         </form>
       ) : (
@@ -214,11 +215,10 @@ export function GateLine({ sug, icons = false }: { sug: Suggestion; icons?: bool
               </>
             ) : e.status === "pending" ? (
               <>
-                <button type="button" className="sig-btn sig-btn-primary" onClick={() => actions.approve(sug.id)}>
+                <Btn className="sig-btn sig-btn-primary" onClick={() => actions.approve(sug.id)}>
                   Approve
-                </button>
-                <button
-                  type="button"
+                </Btn>
+                <Btn
                   className="sig-btn"
                   onClick={() => {
                     setDraft(text);
@@ -226,15 +226,15 @@ export function GateLine({ sug, icons = false }: { sug: Suggestion; icons?: bool
                   }}
                 >
                   Edit
-                </button>
-                <button type="button" className="sig-btn" onClick={() => actions.dismiss(sug.id)}>
+                </Btn>
+                <Btn className="sig-btn" onClick={() => actions.dismiss(sug.id)}>
                   Dismiss
-                </button>
+                </Btn>
               </>
             ) : e.status === "approved" ? (
-              <button type="button" className="sig-btn" onClick={() => actions.undo(sug.id)}>
+              <Btn className="sig-btn" onClick={() => actions.undo(sug.id)}>
                 Undo
-              </button>
+              </Btn>
             ) : null}
           </div>
         </div>
@@ -253,12 +253,11 @@ export function EmailDraft({ sug, body }: { sug: Suggestion; body: string }) {
       <p className="mt-1">{sug.text}</p>
       <Meta sources={sug.sources} confidence={sug.confidence} />
       <div className="mt-3 flex flex-wrap gap-2">
-        <button type="button" className="sig-btn" aria-expanded={open} aria-controls={panel} onClick={() => setOpen(!open)}>
+        <Btn className="sig-btn" aria-expanded={open} aria-controls={panel} onClick={() => setOpen(!open)}>
           {open ? "Hide draft" : "Open draft"}
-        </button>
+        </Btn>
         {open ? (
-          <button
-            type="button"
+          <Btn
             className="sig-btn"
             onClick={async () => {
               try {
@@ -270,7 +269,7 @@ export function EmailDraft({ sug, body }: { sug: Suggestion; body: string }) {
             }}
           >
             Copy text
-          </button>
+          </Btn>
         ) : null}
       </div>
       {open ? (

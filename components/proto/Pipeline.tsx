@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { Button as AriaButton, ListBox, ListBoxItem, Popover, Select } from "react-aria-components";
 import { account, type Stage } from "@/content/prototype";
 import { Meta } from "./Source";
 import { actions, allSugs, entryOf, liveOpps, useProto } from "./store";
@@ -126,105 +127,46 @@ export function Pipeline() {
 }
 
 /**
- * The stage menu on a pipeline card (decision 0125): a field in the cards' own style that opens a small panel right
- * below it, instead of the system's native menu, which jumped over the card. A listbox: arrow keys move, Enter picks,
- * Escape or a click outside closes, and focus returns to the field.
+ * The stage menu on a pipeline card (decision 0125, 0159): a field in the cards' own style that opens a small panel
+ * right below it. Built on React Aria's Select \u2014 the listbox behaviour (arrow keys, type-ahead, Enter to pick, Escape
+ * to close, focus return) comes from the toolkit; the look is the cards' own.
  */
 function StageMenu({ stage, label, onPick }: { stage: Stage; label: string; onPick: (s: Stage) => void }) {
-  const [open, setOpen] = useState(false);
-  const [active, setActive] = useState(STAGES.indexOf(stage));
-  const btn = useRef<HTMLButtonElement>(null);
-  const list = useRef<HTMLUListElement>(null);
-  const id = useId();
-
-  useEffect(() => {
-    if (!open) return;
-    list.current?.focus();
-    const onDown = (e: PointerEvent) => {
-      const t = e.target as Node;
-      if (!list.current?.contains(t) && !btn.current?.contains(t)) setOpen(false);
-    };
-    window.addEventListener("pointerdown", onDown);
-    return () => window.removeEventListener("pointerdown", onDown);
-  }, [open]);
-
-  const close = () => {
-    setOpen(false);
-    btn.current?.focus();
-  };
-  const pick = (st: Stage) => {
-    if (st !== stage) onPick(st);
-    close();
-  };
-
   return (
-    <div className="stage-menu mt-2" draggable={false} onDragStart={(e) => e.preventDefault()}>
-      <button
-        ref={btn}
-        type="button"
-        className="stage-field"
-        aria-haspopup="listbox"
-        aria-expanded={open}
-        aria-controls={open ? `${id}-list` : undefined}
+    <div className="mt-2" draggable={false} onDragStart={(e) => e.preventDefault()}>
+      <Select
         aria-label={`${label}: in ${stage}`}
-        onClick={() => {
-          setActive(STAGES.indexOf(stage));
-          setOpen((v) => !v);
-        }}
-        onKeyDown={(e) => {
-          if (e.key === "ArrowDown" || e.key === "ArrowUp") {
-            e.preventDefault();
-            setActive(STAGES.indexOf(stage));
-            setOpen(true);
-          }
+        selectedKey={stage}
+        onSelectionChange={(key) => {
+          if (key && key !== stage) onPick(key as Stage);
         }}
       >
-        <span className="flex items-center gap-2"><span aria-hidden="true" className="stage-dot" data-stage={stage} /> In {stage}</span>
-        <span aria-hidden="true" className={`stage-chev ${open ? "is-open" : ""}`}>
-          {"\u2304"}
-        </span>
-      </button>
-      {open ? (
-        <ul
-          ref={list}
-          id={`${id}-list`}
-          role="listbox"
-          tabIndex={-1}
-          aria-label={label}
-          aria-activedescendant={`${id}-${active}`}
-          className="stage-panel"
-          onKeyDown={(e) => {
-            if (e.key === "ArrowDown") {
-              e.preventDefault();
-              setActive((i) => Math.min(STAGES.length - 1, i + 1));
-            } else if (e.key === "ArrowUp") {
-              e.preventDefault();
-              setActive((i) => Math.max(0, i - 1));
-            } else if (e.key === "Enter" || e.key === " ") {
-              e.preventDefault();
-              pick(STAGES[active]);
-            } else if (e.key === "Escape" || e.key === "Tab") {
-              e.preventDefault();
-              close();
-            }
-          }}
-        >
-          {STAGES.map((st, i) => (
-            <li
-              key={st}
-              id={`${id}-${i}`}
-              role="option"
-              aria-selected={st === stage}
-              className={`stage-opt ${i === active ? "is-active" : ""}`}
-              onPointerEnter={() => setActive(i)}
-              onClick={() => pick(st)}
-            >
-              <span className="flex items-center gap-2"><span aria-hidden="true" className="stage-dot" data-stage={st} />{st === stage ? `In ${st}` : `Move to ${st}`}</span>
-              {st === stage ? <span aria-hidden="true">{"\u2713"}</span> : null}
-            </li>
-          ))}
-        </ul>
-      ) : null}
+        <AriaButton className="stage-field">
+          <span className="flex items-center gap-2">
+            <span aria-hidden="true" className="stage-dot" data-stage={stage} /> In {stage}
+          </span>
+          <span aria-hidden="true" className="stage-chev">
+            {"\u2304"}
+          </span>
+        </AriaButton>
+        <Popover className="stage-pop" offset={6}>
+          <ListBox className="stage-panel" aria-label={label}>
+            {STAGES.map((st) => (
+              <ListBoxItem key={st} id={st} textValue={st === stage ? `In ${st}` : `Move to ${st}`} className="stage-opt">
+                {({ isSelected }) => (
+                  <>
+                    <span className="flex items-center gap-2">
+                      <span aria-hidden="true" className="stage-dot" data-stage={st} />
+                      {st === stage ? `In ${st}` : `Move to ${st}`}
+                    </span>
+                    {isSelected ? <span aria-hidden="true">{"\u2713"}</span> : null}
+                  </>
+                )}
+              </ListBoxItem>
+            ))}
+          </ListBox>
+        </Popover>
+      </Select>
     </div>
   );
 }
