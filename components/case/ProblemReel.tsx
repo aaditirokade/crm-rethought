@@ -207,7 +207,14 @@ export function ProblemReel() {
   const n = useCount(b.n, run, still);
 
   return (
-    <figure ref={box} className="max-w-[35rem]">
+    <figure ref={box} className="relative max-w-[35rem]">
+      {/* Pause sits at the reel's top right (Nov 28, 2026). */}
+      <button type="button" onClick={() => setChoice(!playing)} className="sig-btn absolute right-0 top-0 z-10 inline-flex min-h-9 items-center gap-2 text-small font-medium">
+        <span aria-hidden="true" className="text-[10px]">
+          {playing ? "❚❚" : "▶"}
+        </span>
+        {playing ? "Pause" : "Play"}
+      </button>
       <figcaption className="sr-only">
         Three findings, shown in turn: 40% of a seller&apos;s time goes to selling; 68% of sellers say note taking and data entry take the most time;
         76% of CRM users say less than half their CRM data is accurate.
@@ -217,7 +224,7 @@ export function ProblemReel() {
           {/* The number and its line sit on one bottom edge, even when the line wraps to two. */}
           <p className="flex items-end gap-3">
             <span className="text-[2.75rem] font-medium leading-[0.8] tracking-tight tabular-nums">{n}%</span>
-            <span className="max-w-[30ch] leading-snug">{b.text}</span>
+            <span className="max-w-[30ch] pr-20 leading-snug">{b.text}</span>
           </p>
           <div className="mt-6">
             {beat === 0 ? (
@@ -259,12 +266,6 @@ export function ProblemReel() {
             </button>
           ))}
         </div>
-        <button type="button" onClick={() => setChoice(!playing)} className="sig-btn inline-flex min-h-9 items-center gap-2 text-small font-medium">
-          <span aria-hidden="true" className="text-[10px]">
-            {playing ? "❚❚" : "▶"}
-          </span>
-          {playing ? "Pause" : "Play"}
-        </button>
       </div>
     </figure>
   );
