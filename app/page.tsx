@@ -182,10 +182,21 @@ export default function Home() {
         <Part label="The context">
           <section aria-labelledby="ctx-h">
             <h2 id="ctx-h" className="mt-3 max-w-[30ch] text-[1.75rem] font-medium leading-tight tracking-tight sm:text-[2rem]">AI now sits around the sales meeting</h2>
-            <div className="mt-5 max-w-[62ch] space-y-4 text-[17px] leading-relaxed text-ink-2">
+            {/* Decision 0150: beside the check it adds, a short clip zooms in on one line's source and opens it. */}
+            <div className="mt-5 grid items-start gap-8 lg:grid-cols-12 lg:gap-12">
+            <div className="max-w-[62ch] space-y-4 text-[17px] leading-relaxed text-ink-2 lg:col-span-6">
               <p>Account managers look after a set of client accounts. After every call they are meant to log it in the CRM, mostly so their managers’ reports stay up to date.</p>
               <p>AI has moved in around that meeting: briefs before it, automatic logs after it. What it hasn’t brought is a way to check where each line came from.</p>
               <p>Groundwork adds that check. Every line the AI drafts carries its source, a tap away, and nothing reaches the record until a person approves it.</p>
+            </div>
+            <div className="lg:col-span-6">
+              <Demo
+                name="source"
+                width={1200}
+                height={900}
+                alt="Close up on a drafted line in Review: “Fernhill will renew all 40 stores on Jan 25.” A pointer taps its source, CALL 12:05, and the quote opens in place: Sam saying they are renewing all 40. Then it closes."
+              />
+            </div>
             </div>
             <dl className="mt-10 grid gap-4 sm:grid-cols-3">
               {([
@@ -219,10 +230,9 @@ export default function Home() {
               note is still in his notebook, never typed into the CRM. Nov 1 passes, and nobody notices until Fernhill does.
             </p>
             <p>
-              That is the job today: type every call in later, for a dashboard above you. The record goes stale, so the AI on top
-              can&rsquo;t be trusted either.
+              That is the job today: type up every call later, mostly for your manager&rsquo;s reports. The notes fall behind, so AI
+              that reads them can&rsquo;t be trusted either.
             </p>
-            <p className="text-small">Daniel is a SIMULATED persona, from the prototype&rsquo;s sample data.</p>
           </Chapter>
 
         </Part>

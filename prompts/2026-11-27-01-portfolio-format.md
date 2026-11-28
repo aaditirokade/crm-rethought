@@ -15,3 +15,4 @@ Prompts, edited for clarity, with what came back and the call made.
 - Remove the hover flicker from the recordings and thumbnail; chapter 04 shows only the current theme's pictures.
 - Slow the hero and re-record it and Review without flicker; rose reading steps; clearer next move; navy Why pill; stage colors; aligned Review buttons; descriptive title; chapter 04 copy and palette layout; account manager wording (decision 0148).
 - Restyle Why this stack like Firstword's, in Groundwork's colors (decision 0149).
+- Add a zoomed source clip to the context, blocks for the reel's other findings, bottom-aligned numbers, larger source text; remove the SIMULATED persona note (decision 0150).

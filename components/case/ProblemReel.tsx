@@ -69,6 +69,34 @@ function Week() {
   );
 }
 
+/** Ten blocks filled to a share, like the seller's week, for the two survey findings (decision 0150). */
+function Blocks({ pct, a, b }: { pct: number; a: string; b: string }) {
+  const full = Math.floor(pct / 10);
+  const part = pct % 10;
+  const split = Math.round(pct / 10);
+  return (
+    <div>
+      <div className="grid max-w-[24rem] grid-cols-10 gap-1">
+        {Array.from({ length: 10 }, (_, i) => (
+          <span
+            key={i}
+            className="pr-rise relative h-7 overflow-hidden rounded-md border border-[var(--line-strong)] bg-surface-2"
+            style={{ animationDelay: `${i * 90}ms` }}
+          >
+            {i < full || (i === full && part) ? (
+              <span className="absolute inset-y-0 left-0 bg-data" style={{ width: i < full ? "100%" : `${part * 10}%` }} />
+            ) : null}
+          </span>
+        ))}
+      </div>
+      <div className="mt-2 grid max-w-[24rem] grid-cols-10 gap-1 font-mono text-meta text-ink-2">
+        <span className="border-t border-ink pt-1.5" style={{ gridColumn: `span ${split}` }}>{a}</span>
+        <span className="border-t border-[var(--line-strong)] pt-1.5" style={{ gridColumn: `span ${10 - split}` }}>{b}</span>
+      </div>
+    </div>
+  );
+}
+
 function Typing({ run, still }: { run: number; still: boolean }) {
   const min = useCount(18, run, still, 2600);
   const fields = [
@@ -185,13 +213,28 @@ export function ProblemReel() {
         76% of CRM users say less than half their CRM data is accurate.
       </figcaption>
       <div>
-        <div aria-hidden="true" key={run} className="flex min-h-[24.5rem] flex-col justify-start sm:min-h-[19rem]">
-          <p className="flex items-baseline gap-3">
-            <span className="text-[2.75rem] font-medium leading-none tracking-tight tabular-nums">{n}%</span>
+        <div aria-hidden="true" key={run} className="flex min-h-[30rem] flex-col justify-start sm:min-h-[25rem]">
+          {/* The number and its line sit on one bottom edge, even when the line wraps to two. */}
+          <p className="flex items-end gap-3">
+            <span className="text-[2.75rem] font-medium leading-[0.8] tracking-tight tabular-nums">{n}%</span>
             <span className="max-w-[30ch] leading-snug">{b.text}</span>
           </p>
-          <div className="mt-6">{beat === 0 ? <Week /> : beat === 1 ? <Typing run={run} still={still} /> : <Stale />}</div>
-          <p className="mt-4 text-meta text-ink-2">{b.src}</p>
+          <div className="mt-6">
+            {beat === 0 ? (
+              <Week />
+            ) : beat === 1 ? (
+              <>
+                <Blocks pct={68} a="NOTES AND DATA ENTRY TAKE THE MOST TIME" b="OTHER" />
+                <div className="mt-5"><Typing run={run} still={still} /></div>
+              </>
+            ) : (
+              <>
+                <Blocks pct={76} a="LESS THAN HALF THEIR DATA IS ACCURATE" b="OTHER" />
+                <div className="mt-5"><Stale /></div>
+              </>
+            )}
+          </div>
+          <p className="mt-4 text-small text-ink-2">{b.src}</p>
         </div>
       </div>
       <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
