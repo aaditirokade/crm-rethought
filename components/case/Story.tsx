@@ -209,16 +209,17 @@ export function DirectionsNotTaken() {
       <p className="mt-4 max-w-[60ch] text-[17px] leading-relaxed text-ink-2">
         Only one passed. The others marked drafts with italics or a tint alone.
       </p>
-      <ul className="mt-8 grid gap-6 md:grid-cols-3">
+      <ul className="mt-8 grid gap-6 md:grid-cols-3 md:gap-y-0">
         {DIRS.map((d) => (
-          <li key={d.name}>
+          // A subgrid keeps the three cards, names and lines on shared rows, whatever each card's height.
+          <li key={d.name} className="grid md:row-span-4 md:grid-rows-subgrid">
             <DirCard d={d} />
-            <p className="mt-3 flex items-baseline gap-2">
-              <span className="font-medium">{d.name}</span>
+            <p className="mt-4 flex items-baseline gap-2.5">
+              <span className="text-[17px] font-medium">{d.name}</span>
               <span className={`font-mono text-meta ${d.kept ? "text-accent" : "text-ink-2"}`}>{d.kept ? "KEPT" : "DROPPED"}</span>
             </p>
-            <p className="text-small text-ink-2">{d.idea}</p>
-            <p className="mt-2 text-small leading-relaxed text-ink-2">{d.verdict}</p>
+            <p className="mt-1 text-[15px] leading-snug text-ink">{d.idea}</p>
+            <p className="mt-2 text-[15px] leading-relaxed text-ink-2">{d.verdict}</p>
           </li>
         ))}
       </ul>

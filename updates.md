@@ -233,3 +233,4 @@ One line per commit: the commit message. Newest day at the bottom. Never rewrite
 - 2026-11-28: journey After step reads Follow ups go straight to your to-do list.
 - 2026-11-28: journey Before ends with AI built on it can't be trusted.
 - 2026-11-28: the three directions link reads Directions.
+- 2026-11-28: the three directions: larger names and lines, aligned on shared rows.
