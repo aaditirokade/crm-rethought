@@ -14,7 +14,7 @@ const PARTS = [
   { lead: "Reads", rest: "emails, tickets, the last call and usage, showing each step as it goes." },
   { lead: "Answers", rest: "in plain words, with a source after every claim, each one a click away." },
   { lead: "Sums up", rest: "the three numbers that matter for this question, and one next move." },
-  { lead: "Changes nothing —", rest: "read only, and it says so, so nothing reaches the record." },
+  { lead: "Changes nothing.", rest: "It is read only, and it says so, so nothing reaches the record." },
 ];
 
 function Picture({ i }: { i: number }) {

@@ -247,3 +247,4 @@ One line per commit: the commit message. Newest day at the bottom. Never rewrite
 - 2026-11-28: Three changes I'd walk through gets an intro line saying it's the interview walk-through.
 - 2026-11-28: Built-in-code reframed as plain disclosure: no UI or chart library, a folder layout, and the three decisions retitled (decision 0158).
 - 2026-11-28: interactive prototype components moved to React Aria Components (pipeline Select, draft-card Buttons, why/pin ToggleButtons); charts stay hand-drawn SVG, case study names why not Recharts/Nivo/Chart.js; react-aria-components added (decision 0159).
+- 2026-11-28: remove em dashes from the build disclosure and Ask anatomy copy (no dashes in portfolio writeups).
