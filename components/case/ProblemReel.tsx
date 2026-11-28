@@ -213,7 +213,7 @@ export function ProblemReel() {
         76% of CRM users say less than half their CRM data is accurate.
       </figcaption>
       <div>
-        <div aria-hidden="true" key={run} className="flex min-h-[30rem] flex-col justify-start sm:min-h-[25rem]">
+        <div aria-hidden="true" key={run} className="flex min-h-[24rem] flex-col justify-start sm:min-h-[21rem]">
           {/* The number and its line sit on one bottom edge, even when the line wraps to two. */}
           <p className="flex items-end gap-3">
             <span className="text-[2.75rem] font-medium leading-[0.8] tracking-tight tabular-nums">{n}%</span>
