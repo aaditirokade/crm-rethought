@@ -9,11 +9,12 @@ import { useEffect, useRef, useState } from "react";
  * The pictures play once when the grid comes into view and stay still for reduced
  * motion. They are decoration; each tile's words carry the meaning.
  */
+// Nov 28, 2026: no numbers, and each tile's lead and line read as one sentence.
 const PARTS = [
-  { title: "Reads", body: "Emails, tickets, the last call and usage, showing each step as it goes." },
-  { title: "Answers", body: "Plain words with a source after every claim, each one a click away." },
-  { title: "Sums up", body: "The three numbers that matter for this question, and one next move." },
-  { title: "Changes nothing", body: "Read only, and it says so. Nothing reaches the record." },
+  { lead: "Reads", rest: "emails, tickets, the last call and usage, showing each step as it goes." },
+  { lead: "Answers", rest: "in plain words, with a source after every claim, each one a click away." },
+  { lead: "Sums up", rest: "the three numbers that matter for this question, and one next move." },
+  { lead: "Changes nothing —", rest: "read only, and it says so, so nothing reaches the record." },
 ];
 
 function Picture({ i }: { i: number }) {
@@ -105,13 +106,13 @@ export function AskAnatomy() {
   return (
     <ul ref={ref} className={`aa grid gap-3 sm:grid-cols-2 ${seen ? "is-seen" : ""}`}>
       {PARTS.map((p, i) => (
-        <li key={p.title} className="ask-tile flex flex-col">
+        <li key={p.lead} className="ask-tile flex flex-col">
           <div aria-hidden="true" className="aa-pic card-lift h-[8.25rem] overflow-hidden p-3">
             <Picture i={i} />
           </div>
-          <span className="mt-3 font-mono text-meta text-ink-2">{String(i + 1).padStart(2, "0")}</span>
-          <span className="mt-0.5 block text-lg font-medium">{p.title}</span>
-          <span className="mt-1 block text-small leading-snug text-ink-2">{p.body}</span>
+          <p className="mt-3 block text-[15px] leading-snug text-ink-2">
+            <span className="font-medium text-ink">{p.lead}</span> {p.rest}
+          </p>
         </li>
       ))}
     </ul>

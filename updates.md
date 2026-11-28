@@ -237,3 +237,4 @@ One line per commit: the commit message. Newest day at the bottom. Never rewrite
 - 2026-11-28: case study title in Hanken Grotesk medium, matching Morning Crate's (decision 0154).
 - 2026-11-28: the AI-is-wrong panel titles and lines are larger.
 - 2026-11-28: the three AI-is-wrong points show zooming clips; Work and Resume links removed from the case study nav (decision 0155).
+- 2026-11-28: Ask anatomy tiles drop the numbers; lead and line read as one sentence.
