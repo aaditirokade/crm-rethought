@@ -5050,3 +5050,7 @@ html:root[data-theme="dark"] .reach-toggle:focus-visible { outline-color: #eceef
 }
 :root[data-theme="dark"] .cov-tip { background: #eceefa; color: #1e2140; }
 .cov-seg { cursor: default; }
+
+/* Chapter 04's progression arrows (decision 0157): dotted connector, rotated for the down direction. */
+.dv-arrow { display: inline-flex; }
+.dv-arrow-down { transform: rotate(90deg); }

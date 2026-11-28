@@ -240,3 +240,4 @@ One line per commit: the commit message. Newest day at the bottom. Never rewrite
 - 2026-11-28: Ask anatomy tiles drop the numbers; lead and line read as one sentence.
 - 2026-11-28: drop the sample-record note from the owner section.
 - 2026-11-28: Ask and the team-visibility section merged into one; Ask body no longer repeats its title (decision 0156).
+- 2026-11-28: chapter 04's three shots joined by dotted 01-02-03 arrows (decision 0157).

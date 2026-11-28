@@ -50,6 +50,18 @@ const ROUNDS: { imgs: { src: string; w: number; h: number }[]; text: string; wid
   },
 ];
 
+/** A short dotted connector with an arrowhead, showing one shot leads to the next (decision 0157). */
+function DotArrow({ dir }: { dir: "right" | "down" }) {
+  return (
+    <span aria-hidden="true" className={`dv-arrow text-[var(--line-strong)] ${dir === "down" ? "dv-arrow-down" : ""}`}>
+      <svg width="58" height="16" viewBox="0 0 58 16" fill="none">
+        <line x1="2" y1="8" x2="44" y2="8" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeDasharray="1 5" />
+        <path d="M44 3l8 5-8 5z" fill="currentColor" />
+      </svg>
+    </span>
+  );
+}
+
 export function DataViz() {
   return (
     <section aria-labelledby="ch-04" className="border-t border-[var(--rule)] py-16 lg:py-24">
@@ -63,8 +75,9 @@ export function DataViz() {
         </p>
       </div>
 
-      <div className="mt-10 grid gap-8 lg:grid-cols-12 lg:gap-10">
-        <figure className="min-w-0 lg:col-span-8">
+      {/* Decision 0157: dotted arrows run 01 → 02 → 03, so the three shots read as one path. */}
+      <div className="mt-10 grid items-start gap-6 lg:grid-cols-12 lg:gap-4">
+        <figure className="min-w-0 lg:col-span-7">
           <Shot name="dd1" w={1760} h={940} alt="The portfolio map: accounts plotted by days until renewal against the eight week usage trend, bubble size showing stores. A shaded corner is labeled renewing soon and falling. The cursor rests on Fernhill Outfitters, with a dotted day line at 74 days and a tooltip giving health, renewal, usage and stores." className="dv-frame" />
           <figcaption className="mt-3 text-[15px] leading-relaxed text-ink-2">
             <span className="font-mono text-meta tracking-wide text-ink">01 · THE QUESTION ON THE WALL</span>
@@ -74,6 +87,14 @@ export function DataViz() {
             </span>
           </figcaption>
         </figure>
+        <div className="flex justify-center self-center lg:col-span-1" aria-hidden="true">
+          <span className="hidden lg:block">
+            <DotArrow dir="right" />
+          </span>
+          <span className="lg:hidden">
+            <DotArrow dir="down" />
+          </span>
+        </div>
         <figure className="min-w-0 lg:col-span-4">
           <Shot name="dd2" w={1036} h={1640} alt="The account panel opened from the map: Fernhill Outfitters with its health tag, renewal, usage, last touch and store count on a night periwinkle block, then the next step, ten lines waiting for approval with a Review link, people, the renewal opportunity, and the latest interactions." className="dv-frame" />
           <figcaption className="mt-3 text-[15px] leading-relaxed text-ink-2">
@@ -81,6 +102,9 @@ export function DataViz() {
             <span className="mt-1 block">Selecting the bubble opens the account in place: the numbers, the people, and what waits for approval.</span>
           </figcaption>
         </figure>
+        <div className="flex justify-center lg:col-span-12" aria-hidden="true">
+          <DotArrow dir="down" />
+        </div>
         <figure className="min-w-0 lg:col-span-12">
           <Shot name="dd3" w={2600} h={840} alt="Review: the Fernhill Outfitters quarterly review group with nine drafted cards, each carrying its source and confidence, with approve, edit and dismiss controls." className="dv-frame" />
           <figcaption className="mt-3 max-w-[58ch] text-[15px] leading-relaxed text-ink-2">
