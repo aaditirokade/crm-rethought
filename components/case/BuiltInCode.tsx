@@ -68,7 +68,11 @@ export function BuiltInCode() {
       </ul>
 
       <h3 className="mt-14 text-[1.5rem] font-medium leading-snug tracking-tight sm:text-[1.75rem]">Three changes I’d walk through</h3>
-      <ol className="mt-5 grid gap-8 lg:grid-cols-3">
+      <p className="mt-3 max-w-[62ch] text-[17px] leading-relaxed text-ink-2">
+        The build decisions I’d open the repo to talk through in an interview. Each is a small change that keeps the
+        approval rule intact as the app grew.
+      </p>
+      <ol className="mt-6 grid gap-8 lg:grid-cols-3">
         {CHANGES.map((c, i) => (
           <li key={c.t} className="border-t border-[var(--rule)] pt-4">
             <p className="text-[1.15rem] font-medium leading-snug">
