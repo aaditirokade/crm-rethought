@@ -159,7 +159,7 @@ export default function Home() {
           facts={[["Role", "Research, design, front end"], ["When", "2026"], ["Platforms", "Desktop web and phone"], ["Built with", "Next.js, React, TypeScript"], ["Status", "A concept, built in code with tests"]]}
           live={<Links />}
         >
-          A CRM that account managers keep current without the typing.
+          A CRM that account managers keep current, without the typing.
           <span className="mt-6 grid gap-4 text-[16.5px] font-normal leading-relaxed tracking-normal text-ink-2 sm:grid-cols-3">
             <span><b className="block text-[12.5px] font-semibold uppercase tracking-[0.12em] text-accent">The problem</b>Account managers type up every call for a dashboard above them. The record goes stale, and the AI on top can’t be trusted.</span>
             <span><b className="block text-[12.5px] font-semibold uppercase tracking-[0.12em] text-accent">The solution</b>A layer between the meeting and the record: AI drafts, every line shows its source, and nothing saves until a person approves.</span>

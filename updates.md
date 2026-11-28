@@ -216,3 +216,4 @@ One line per commit: the commit message. Newest day at the bottom. Never rewrite
 - 2026-11-27: Why this stack as lifted cards with version chips in periwinkle and rose (decision 0149).
 - 2026-11-27: Built in code subheads larger, in sentence case (decision 0149).
 - 2026-11-27: the two lines under the title share one size.
+- 2026-11-27: Key goal line gets a comma.
