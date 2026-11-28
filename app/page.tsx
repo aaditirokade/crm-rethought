@@ -134,12 +134,12 @@ export default function Home() {
                 <span style={{ animationDelay: "250ms" }}>and people approve every line</span>
               </span>
             </h1>
-            <p className="mt-3 text-lg leading-snug text-ink-2 sm:text-xl">
+            <p className="mt-4 text-lg leading-relaxed text-ink-2 sm:text-xl">
               <span className="mask-line">
                 <span style={{ animationDelay: "300ms" }}>CRM, rethought. The AI does the groundwork; your team makes every call.</span>
               </span>
             </p>
-            <p className="mt-5 text-[17px] leading-relaxed text-ink-2">
+            <p className="mt-3 text-lg leading-relaxed text-ink-2 sm:text-xl">
               A CRM where AI preps, drafts and answers, every line shows its source, and nothing saves until a person approves.
               From research to a coded prototype.
             </p>
