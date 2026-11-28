@@ -222,9 +222,11 @@ export function DirectionsNotTaken() {
           </li>
         ))}
       </ul>
-      <p className="mt-6 text-small text-ink-2">
-        The three, as they were judged:{" "}
-        <a href={`${BASE}/directions`} className="font-medium text-ink underline underline-offset-4">see the directions page</a>.
+      <p className="mt-6 text-small">
+        <a href={`${BASE}/directions`} className="group inline-flex items-center gap-2 font-medium text-ink">
+          <span className="underline underline-offset-4">Directions</span>
+          <span aria-hidden="true" className="inline-block transition-transform duration-500 group-hover:translate-x-1">→</span>
+        </a>
       </p>
     </section>
   );
