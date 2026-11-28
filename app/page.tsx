@@ -254,6 +254,17 @@ export default function Home() {
               I read thirteen products that already put AI around the meeting, from Salesforce and HubSpot to Gong, Attio and
               newer AI first CRMs, against the six things Groundwork set out to do.
             </p>
+            {/* Decision 0152: the thirteen, one click away (the full matrix is in research/competitive-analysis.md). */}
+            <details className="products-acc group">
+              <summary className="inline-flex min-h-11 cursor-pointer list-none items-center gap-2 font-medium text-ink [&::-webkit-details-marker]:hidden">
+                <span className="underline underline-offset-4">See which 13 products</span>
+                <span aria-hidden="true" className="inline-block transition-transform duration-300 group-open:rotate-90">→</span>
+              </summary>
+              <p className="mt-1 text-[16px] leading-relaxed text-ink-2">
+                Salesforce Agentforce Sales, HubSpot Breeze, Attio, Gong, Clari, Day.ai, Granola, Sybill, Sentra, Lightfield,
+                AskElephant, Rox, Momentum.
+              </p>
+            </details>
             <p>
               None of thirteen products shows a source on every AI line. So Groundwork competes on trust.
             </p>
