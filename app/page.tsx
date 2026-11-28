@@ -301,22 +301,42 @@ export default function Home() {
         </Part>
 
         <Part label="Design">
-          <Chapter
-            n="03"
-            kicker="Ask"
-            title="Ask anything about an account. Every claim brings its source."
-            top
-            visual={
-              <div className="max-w-[32rem]">
-                <AskAnatomy />
+          {/* Decision 0156: Ask and what the team sees are one section; the source is made once, then shown to be kept. */}
+          <section aria-labelledby="ask-h" className="border-t border-[var(--rule)] py-16 lg:py-24">
+            <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-16">
+              <div className="lg:col-span-5">
+                <h2 id="ask-h" className="text-[1.75rem] font-medium leading-tight tracking-tight sm:text-[2rem]">Ask anything about an account. Every claim brings its source.</h2>
+                <p className="mt-5 max-w-[60ch] text-[17px] leading-relaxed text-ink-2">
+                  Ask reads the emails, tickets, calls and usage behind the account, then answers in plain words you can open
+                  to the source.
+                </p>
               </div>
-            }
-          >
-            <p>
-              Ask answers in plain words, with a source after each claim.
-            </p>
-            
-          </Chapter>
+              <div className="min-w-0 lg:col-span-7">
+                <div className="max-w-[32rem]">
+                  <AskAnatomy />
+                </div>
+              </div>
+            </div>
+
+            {/* The account manager approves each line; the team lead sees the whole trail (decisions 0145, 0148). */}
+            <div className="mt-14 lg:mt-20">
+              <h3 className="max-w-[40ch] text-[1.5rem] font-medium leading-snug tracking-tight sm:text-[1.75rem]">And the team can see everything the AI did</h3>
+              <p className="mt-4 max-w-[62ch] text-[17px] leading-relaxed text-ink-2">The account manager checks every line before it saves. The team lead sees the rest: what the AI did across the team, and who approved it.</p>
+              <ul className="mt-8 grid gap-4 sm:grid-cols-3">
+                {([
+                  ["Every line keeps its source", "A saved line links to the email, ticket or call it came from."],
+                  ["Every save has a name", "The record says who approved each line, not just that the AI wrote it."],
+                  ["Corrections reach the team", "Review shows what people corrected, by reason and by source, so a bad source gets checked first."],
+                ] as const).map(([t, d]) => (
+                  <li key={t} className="card-lift flex flex-col rounded-xl bg-surface p-5 sm:p-6">
+                    <span className="text-[17px] font-medium leading-snug">{t}</span>
+                    <span className="mt-2 text-[15px] leading-relaxed text-ink-2">{d}</span>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-6 max-w-[62ch] text-small text-ink-2">Designed to sit between the meeting and the CRM a team already keeps.</p>
+            </div>
+          </section>
 
           <ScrollSteps
             id="how"
@@ -380,25 +400,6 @@ export default function Home() {
             </div>
           </div>
         </section>
-
-          {/* Decision 0145, reworded in 0148: the account manager approves each line; the team lead sees the whole trail. */}
-          <section aria-labelledby="owner-h" className="border-t border-[var(--rule)] py-16 lg:py-24">
-            <h2 id="owner-h" className="max-w-[34ch] text-[1.75rem] font-medium leading-tight tracking-tight sm:text-[2rem]">How does the team see what the AI did?</h2>
-            <p className="mt-4 max-w-[62ch] text-[17px] leading-relaxed text-ink-2">The account manager checks every line before it saves. The team lead needs to see the rest: what the AI did across the team, and who approved it. Three things make that possible.</p>
-            <ul className="mt-10 grid gap-4 sm:grid-cols-3">
-              {([
-                ["Every line keeps its source", "A saved line links to the email, ticket or call it came from."],
-                ["Every save has a name", "The record says who approved each line, not just that the AI wrote it."],
-                ["Corrections reach the team", "Review shows what people corrected, by reason and by source, so a bad source gets checked first."],
-              ] as const).map(([t, d]) => (
-                <li key={t} className="card-lift flex flex-col rounded-xl bg-surface p-5 sm:p-6">
-                  <span className="text-[17px] font-medium leading-snug">{t}</span>
-                  <span className="mt-2 text-[15px] leading-relaxed text-ink-2">{d}</span>
-                </li>
-              ))}
-            </ul>
-            <p className="mt-6 max-w-[62ch] text-small text-ink-2">Designed to sit between the meeting and the CRM a team already keeps.</p>
-          </section>
 
           <DataViz />
           <Chapter
