@@ -227,3 +227,4 @@ One line per commit: the commit message. Newest day at the bottom. Never rewrite
 - 2026-11-28: Research moves up; the challenge chapter drops its bottom padding.
 - 2026-11-28: Research: See which 13 products opens the list (decision 0152).
 - 2026-11-28: Research drops the simulated interviews note under the competitive read.
+- 2026-11-28: Research bars: hover a segment to see which products it counts (decision 0153).

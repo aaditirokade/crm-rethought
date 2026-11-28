@@ -5041,3 +5041,11 @@ html:root[data-theme="dark"] .reach-toggle:focus-visible { outline-color: #eceef
   :root:not([data-theme="light"]) .reel-mark { background: rgb(243 148 196 / 0.2); }
 }
 :root[data-theme="dark"] .reel-mark { background: rgb(243 148 196 / 0.2); }
+
+/* Research coverage tooltip (decision 0153): which products make up a segment. Ink on light, light on dark. */
+.cov-tip { background: #1e2140; color: #ffffff; box-shadow: 0 10px 30px -12px rgb(30 33 64 / 0.5); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .cov-tip { background: #eceefa; color: #1e2140; }
+}
+:root[data-theme="dark"] .cov-tip { background: #eceefa; color: #1e2140; }
+.cov-seg { cursor: default; }
