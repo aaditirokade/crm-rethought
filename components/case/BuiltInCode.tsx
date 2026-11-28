@@ -6,36 +6,36 @@ const REPO = "https://github.com/aaditirokade/crm-rethought";
 /* Decision 0149: each stack card carries its version as a chip, tinted from Groundwork's palette
    (periwinkle for the data and build side, rose for what people touch). */
 const STACK: { t: string; tag: string; d: string; tone: "peri" | "rose" }[] = [
-  { t: "Next.js and React", tag: "next 16 · react 19", d: "Web and phone from one codebase.", tone: "peri" },
-  { t: "TypeScript", tag: "strict", d: "A line without sources fails the build.", tone: "peri" },
-  { t: "Tailwind CSS", tag: "tailwind 4", d: "Tokens for light and dark, contrast checked.", tone: "rose" },
-  { t: "React Aria Components", tag: "react-aria 1.22", d: "Menus, toggles and dialogs get focus, keyboard and ARIA from the toolkit; the design stays ours.", tone: "rose" },
+  { t: "Next.js and React", tag: "next 16 · react 19", d: "The web app and the phone app from one project.", tone: "peri" },
+  { t: "TypeScript", tag: "strict", d: "Catches a line that is missing its source before it ships.", tone: "peri" },
+  { t: "Tailwind CSS", tag: "tailwind 4", d: "One set of colours for light and dark, with the contrast checked.", tone: "rose" },
+  { t: "React Aria", tag: "react-aria 1.22", d: "Menus, toggles and dialogs get their keyboard and screen reader behaviour from the toolkit; the design stays ours.", tone: "rose" },
 ];
 
 /* The repo's shape, disclosed plainly (decision 0158): what sits where. */
 const TREE: [string, string][] = [
-  ["app/", "the routes: this case study, the working prototype, the mobile app, the wireframes"],
+  ["app/", "the pages: this case study, the working prototype, the mobile app, the wireframes"],
   ["components/case · proto · mobile", "the case study, the prototype and the phone app, kept apart"],
   ["content/", "the sample record and the page copy, as data separate from the components"],
   ["lib/", "small shared helpers: the base path, contrast checks, list parsing"],
-  ["decisions/ · prompts/ · research/ · test/", "the trail: every decision, prompt, source and the approval-rule tests"],
+  ["decisions/ · prompts/ · research/ · test/", "the trail: every decision, prompt, source and the tests for the approval rule"],
 ];
 
 const CHANGES: { t: string; problem: string; change: string }[] = [
   {
     t: "One gate for everything the AI writes",
-    problem: "Every new path to the record was a chance to skip review.",
-    change: "One gate for every line, with a test that proves it.",
+    problem: "Every new way to reach the record was a chance to skip the review step.",
+    change: "Everything the AI writes goes through one gate, and a test checks that nothing slips past it.",
   },
   {
-    t: "Phone and web share one store",
-    problem: "Phone and web had to agree.",
-    change: "One store and one commit function for both.",
+    t: "The phone and web stay in step",
+    problem: "The phone and the web had to show the same record.",
+    change: "They read and write the same record, so approving a line on one updates the other.",
   },
   {
     t: "“Drafted”, but where?",
-    problem: "A confirmation pointed to a draft with no way to reach it.",
-    change: "Review it now opens the draft, with focus moved there.",
+    problem: "A confirmation said a note was drafted, with no way to get to it.",
+    change: "The confirmation now has a “Review it” link that opens the exact draft.",
   },
 ];
 
@@ -61,11 +61,14 @@ export function BuiltInCode() {
           <p>
             An AI CRM is mostly rules about trust, and they only feel real when you can approve a line and watch the record change.
           </p>
-          <p>About 8,500 lines of TypeScript, over 100 commits.</p>
+          <p>
+            I’m a designer, not an engineer. I took on the code side with an AI pair so the rules would actually run,
+            reading every change and making the calls myself.
+          </p>
         </div>
       </div>
 
-      <h3 className="mt-12 text-[1.5rem] font-medium leading-snug tracking-tight sm:text-[1.75rem]">Why this stack</h3>
+      <h3 className="mt-12 text-[1.5rem] font-medium leading-snug tracking-tight sm:text-[1.75rem]">What I built it with</h3>
       <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {STACK.map((x) => (
           <li key={x.t} className={`stack-card is-${x.tone} card-lift rounded-xl bg-surface p-5 sm:p-6`}>
@@ -76,20 +79,21 @@ export function BuiltInCode() {
         ))}
       </ul>
 
-      <h3 className="mt-14 text-[1.5rem] font-medium leading-snug tracking-tight sm:text-[1.75rem]">How the repo is laid out</h3>
+      <h3 className="mt-14 text-[1.5rem] font-medium leading-snug tracking-tight sm:text-[1.75rem]">How it’s organised</h3>
       <p className="mt-3 max-w-[62ch] text-[17px] leading-relaxed text-ink-2">
-        It is one Next.js app, so the case study, the prototype and the phone app share a codebase. The interactive
-        components, like the pipeline menu, the draft card actions and the toggles, are built on{" "}
+        It’s all one project, so the case study, the prototype and the phone app share the same code. For the fiddly
+        interactive parts, like the pipeline menu and the draft buttons, I leaned on{" "}
         <a href="https://react-aria.adobe.com/" target="_blank" rel="noopener noreferrer" className="font-medium text-ink underline underline-offset-4">
-          React Aria Components
+          React Aria
         </a>
-        , so focus, keyboard and ARIA come from the toolkit and only the look is ours. The sample data lives apart from
-        the components, and the decisions, prompts and tests sit in the open beside the code.
+        , a toolkit that handles the keyboard and screen reader behaviour so I could spend my time on the design. The
+        sample data sits apart from the screens, and the decisions, prompts and tests are kept in the open beside the
+        code.
       </p>
       <p className="mt-4 max-w-[62ch] text-[17px] leading-relaxed text-ink-2">
-        The charts are the exception, drawn by hand in SVG and CSS. A general charting library, such as Recharts, Nivo or
-        Chart.js, would have meant generic shapes to fight. The portfolio map, the coverage bars and the trend lines are
-        each built to answer one question, so they are drawn from scratch rather than themed into a library’s.
+        The charts are the one thing I drew by hand rather than reach for a charting library like Recharts, Nivo or
+        Chart.js. The portfolio map, the coverage bars and the trend lines are each built to answer one question, so a
+        general library would have been more to fight than to use.
       </p>
       <dl className="mt-6 divide-y divide-[var(--rule)] border-y border-[var(--rule)]">
         {TREE.map(([path, what]) => (
@@ -133,7 +137,7 @@ export function BuiltInCode() {
           <p className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-small font-medium">
             {[
               ["See the tests", `${REPO}/blob/main/test/store.test.ts`],
-              ["See the store", `${REPO}/blob/main/components/proto/store.ts`],
+              ["See the rules in code", `${REPO}/blob/main/components/proto/store.ts`],
               ["All the code", REPO],
             ].map(([t, href]) => (
               <a key={t} href={href} target="_blank" rel="noopener noreferrer" className="text-ink underline underline-offset-4">
@@ -144,7 +148,7 @@ export function BuiltInCode() {
           </p>
           <h3 className="mt-8 text-[1.5rem] font-medium leading-snug tracking-tight sm:text-[1.75rem]">Working with AI</h3>
           <p className="mt-3 text-small leading-relaxed text-ink-2">
-            AI drafted components and tests. I read every change and made every call.
+            The AI drafted the screens and the tests. I read every change, tried it, and made the call on what stayed.
           </p>
         </div>
         <ul className="card-lift space-y-2 rounded-lg bg-surface-2 p-5 font-mono text-[13px] leading-relaxed text-ink-2 lg:col-span-7">

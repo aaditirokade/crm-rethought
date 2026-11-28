@@ -406,13 +406,13 @@ export default function Home() {
             n="06"
             kicker="Built in the open"
             top
-            title="Every prompt, decision and commit is public"
+            title="Every prompt and decision is in the open"
             visual={
               <ul className="divide-y divide-[var(--rule)] border-y border-[var(--rule)]">
                 {[
                   ["Decision records", "Short records of every call, from the clean room rule to the colors", `${REPO}/tree/main/decisions`],
                   ["Prompt log", "The prompts behind each step, what came back and what I chose", `${REPO}/tree/main/prompts`],
-                  ["Research", "Desk research and the competitive read, every claim linked", `${REPO}/tree/main/research`],
+                  ["Research", "The desk research and the look at other products, every claim linked", `${REPO}/tree/main/research`],
                   ["Wireframes", "The grayscale meeting loop before any color", "/wireframes"],
                 ].map(([t, d, href]) => (
                   <li key={t}>

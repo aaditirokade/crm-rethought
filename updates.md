@@ -250,3 +250,4 @@ One line per commit: the commit message. Newest day at the bottom. Never rewrite
 - 2026-11-28: remove em dashes from the build disclosure and Ask anatomy copy (no dashes in portfolio writeups).
 - 2026-11-28: link React Aria Components to react-aria.adobe.com in the build section.
 - 2026-11-28: plainer build line, drop App Router jargon (one app, shared codebase).
+- 2026-11-28: soften the build section's tech jargon, frame it as a designer taking on the code with AI; plainer stack cards; drop commit/repo/App Router/ARIA wording and hyphenated compounds.
