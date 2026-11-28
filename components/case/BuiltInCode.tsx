@@ -78,8 +78,8 @@ export function BuiltInCode() {
 
       <h3 className="mt-14 text-[1.5rem] font-medium leading-snug tracking-tight sm:text-[1.75rem]">How the repo is laid out</h3>
       <p className="mt-3 max-w-[62ch] text-[17px] leading-relaxed text-ink-2">
-        One Next.js app on the App Router. The interactive components, like the pipeline menu, the draft card actions and
-        the toggles, are built on{" "}
+        It is one Next.js app, so the case study, the prototype and the phone app share a codebase. The interactive
+        components, like the pipeline menu, the draft card actions and the toggles, are built on{" "}
         <a href="https://react-aria.adobe.com/" target="_blank" rel="noopener noreferrer" className="font-medium text-ink underline underline-offset-4">
           React Aria Components
         </a>
