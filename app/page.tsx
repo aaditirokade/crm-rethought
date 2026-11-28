@@ -21,21 +21,21 @@ export const metadata: Metadata = {
 
 const REPO = "https://github.com/aaditirokade/crm-rethought";
 
-function Links({ big = false, center = false }: { big?: boolean; center?: boolean }) {
+function Links({ big = false, center = false, compact = false }: { big?: boolean; center?: boolean; compact?: boolean }) {
   return (
-    <div className={`flex flex-wrap items-center gap-x-7 gap-y-4 ${center ? "justify-center" : ""}`}>
+    <div className={`flex flex-wrap items-center ${compact ? "gap-x-5 gap-y-2" : "gap-x-7 gap-y-4"} ${center ? "justify-center" : ""}`}>
       <Link
         href="/prototype"
         className={`group inline-flex items-center gap-2 rounded-full bg-accent font-medium text-accent-ink transition-transform hover:brightness-110 active:scale-[0.98] ${
-          big ? "px-7 py-4 text-body" : "px-5 py-3 text-small"
+          big ? "px-7 py-4 text-body" : compact ? "whitespace-nowrap px-4 py-1 text-small" : "px-5 py-3 text-small"
         }`}
       >
-        Open the prototype
+        Web Prototype
         <span aria-hidden="true" className="inline-block transition-transform duration-500 group-hover:translate-x-1">
           →
         </span>
       </Link>
-      <Link href="/mobile" className={`group inline-flex min-h-11 items-center gap-2 font-medium ${big ? "text-body" : "text-small"}`}>
+      <Link href="/mobile" className={`group inline-flex items-center gap-2 whitespace-nowrap font-medium ${compact ? "" : "min-h-11"} ${big ? "text-body" : "text-small"}`}>
         <span className="underline underline-offset-4">Mobile app</span>
         <span aria-hidden="true" className="inline-block transition-transform duration-500 group-hover:translate-x-1">
           →
@@ -157,7 +157,7 @@ export default function Home() {
         {/* Decision 0139: the key goal and its facts, then the work itself, as on every case study of the portfolio. */}
         <KeyGoal
           facts={[["Role", "Research, design, front end"], ["When", "2026"], ["Platforms", "Desktop web and phone"], ["Built with", "Next.js, React, TypeScript"], ["Status", "A concept, built in code with tests"]]}
-          live={<Links />}
+          live={<Links compact />}
         >
           A CRM that account managers keep current, without the typing.
           <span className="mt-6 grid gap-4 text-[16.5px] font-normal leading-relaxed tracking-normal text-ink-2 sm:grid-cols-3">

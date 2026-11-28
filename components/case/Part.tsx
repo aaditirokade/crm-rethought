@@ -32,7 +32,7 @@ export function KeyGoal({ children, facts, live }: { children: ReactNode; facts:
         {live ? (
           <div className="rounded-xl bg-surface px-5 py-4 card-lift">
             <dt className="text-[12.5px] font-semibold uppercase tracking-[0.12em] text-accent">Live</dt>
-            <dd className="mt-2">{live}</dd>
+            <dd className="mt-1">{live}</dd>
           </div>
         ) : null}
       </dl>
