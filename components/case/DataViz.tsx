@@ -112,10 +112,11 @@ export function DataViz() {
             <span className="mt-1 block">Selecting the bubble opens the account in place: the numbers, the people, and what waits for approval.</span>
           </figcaption>
         </figure>
-        <div className="flex justify-center lg:col-span-12" aria-hidden="true">
+        {/* The arrow drops from point 2 (right) to the Review shot below (decision 0157). */}
+        <div className="flex justify-center lg:col-span-12 lg:-mt-2 lg:justify-end lg:pr-[14%]" aria-hidden="true">
           <DotArrow dir="down" />
         </div>
-        <figure className="min-w-0 lg:col-span-12">
+        <figure className="min-w-0 lg:col-span-12 lg:-mt-2">
           <Shot name="dd3" w={2600} h={840} alt="Review: the Fernhill Outfitters quarterly review group with nine drafted cards, each carrying its source and confidence, with approve, edit and dismiss controls. This is where the chart's path ends; approving saves to the record." className="dv-frame" />
         </figure>
       </div>
