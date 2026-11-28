@@ -290,10 +290,10 @@ export function WhenWrong() {
       <ol className="mt-8 grid gap-x-6 gap-y-8 md:grid-cols-3 md:gap-y-0">
         {panels.map((p, i) => (
           <li key={p.title} className="grid content-start gap-y-1 md:row-span-3 md:grid-rows-subgrid md:gap-y-0">
-            <p className="font-medium">
+            <p className="text-[1.15rem] font-medium leading-snug">
               <span className="text-ink-2">{i + 1}.</span> {p.title}
             </p>
-            <p className="mt-1 text-small leading-relaxed text-ink-2">{p.body}</p>
+            <p className="mt-1.5 text-[15px] leading-relaxed text-ink-2">{p.body}</p>
             <div className="mt-3">{p.ui}</div>
           </li>
         ))}
