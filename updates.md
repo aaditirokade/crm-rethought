@@ -248,3 +248,4 @@ One line per commit: the commit message. Newest day at the bottom. Never rewrite
 - 2026-11-28: Built-in-code reframed as plain disclosure: no UI or chart library, a folder layout, and the three decisions retitled (decision 0158).
 - 2026-11-28: interactive prototype components moved to React Aria Components (pipeline Select, draft-card Buttons, why/pin ToggleButtons); charts stay hand-drawn SVG, case study names why not Recharts/Nivo/Chart.js; react-aria-components added (decision 0159).
 - 2026-11-28: remove em dashes from the build disclosure and Ask anatomy copy (no dashes in portfolio writeups).
+- 2026-11-28: link React Aria Components to react-aria.adobe.com in the build section.

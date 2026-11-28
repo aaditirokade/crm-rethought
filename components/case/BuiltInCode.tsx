@@ -79,9 +79,12 @@ export function BuiltInCode() {
       <h3 className="mt-14 text-[1.5rem] font-medium leading-snug tracking-tight sm:text-[1.75rem]">How the repo is laid out</h3>
       <p className="mt-3 max-w-[62ch] text-[17px] leading-relaxed text-ink-2">
         One Next.js app on the App Router. The interactive components, like the pipeline menu, the draft card actions and
-        the toggles, are built on React Aria Components, so focus, keyboard and ARIA come from the toolkit and only the
-        look is ours. The sample data lives apart from the components, and the decisions, prompts and tests sit in the
-        open beside the code.
+        the toggles, are built on{" "}
+        <a href="https://react-aria.adobe.com/" target="_blank" rel="noopener noreferrer" className="font-medium text-ink underline underline-offset-4">
+          React Aria Components
+        </a>
+        , so focus, keyboard and ARIA come from the toolkit and only the look is ours. The sample data lives apart from
+        the components, and the decisions, prompts and tests sit in the open beside the code.
       </p>
       <p className="mt-4 max-w-[62ch] text-[17px] leading-relaxed text-ink-2">
         The charts are the exception, drawn by hand in SVG and CSS. A general charting library, such as Recharts, Nivo or
