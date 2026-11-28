@@ -245,3 +245,4 @@ One line per commit: the commit message. Newest day at the bottom. Never rewrite
 - 2026-11-28: chapter 04's down arrow points from point 2 to the Review shot, which moves up (decision 0157).
 - 2026-11-28: chapter 04's 03 caption sits back under the Review image (decision 0157).
 - 2026-11-28: Three changes I'd walk through gets an intro line saying it's the interview walk-through.
+- 2026-11-28: Built-in-code reframed as plain disclosure: no UI or chart library, a folder layout, and the three decisions retitled (decision 0158).

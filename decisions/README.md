@@ -151,3 +151,4 @@ One file per decision: `NNNN-short-name.md`. Each answers four things in a few l
 | 0155 | [The three AI-is-wrong points show their interaction](0155-wrong-clips.md) | 2026-11-28 |
 | 0156 | [Ask and team visibility in one section](0156-ask-and-team-one-section.md) | 2026-11-28 |
 | 0157 | [Progression arrows in chapter 04](0157-dataviz-arrows.md) | 2026-11-28 |
+| 0158 | [Build section as plain disclosure, not interview](0158-build-disclosure.md) | 2026-11-28 |

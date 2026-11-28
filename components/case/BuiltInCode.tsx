@@ -1,5 +1,5 @@
-/* Built in code (decision 0103): how Groundwork is put together, why this stack, the changes worth walking through
-   in an interview, and the tests on the approval rules. Every claim here can be checked in the repo. */
+/* Built in code (decision 0103): how Groundwork is put together, why this stack, the folder layout and the decisions
+   that keep the approval rule, and the tests on that rule. Every claim here can be checked in the repo. */
 
 const REPO = "https://github.com/aaditirokade/crm-rethought";
 
@@ -9,7 +9,16 @@ const STACK: { t: string; tag: string; d: string; tone: "peri" | "rose" }[] = [
   { t: "Next.js and React", tag: "next 16 · react 19", d: "Web and phone from one codebase.", tone: "peri" },
   { t: "TypeScript", tag: "strict", d: "A line without sources fails the build.", tone: "peri" },
   { t: "Tailwind CSS", tag: "tailwind 4", d: "Tokens for light and dark, contrast checked.", tone: "rose" },
-  { t: "No component library", tag: "hand built", d: "Focus and labels designed, not inherited.", tone: "rose" },
+  { t: "No UI or chart library", tag: "hand built", d: "Components and charts built in React and SVG, so focus, labels and each chart are designed, not inherited.", tone: "rose" },
+];
+
+/* The repo's shape, disclosed plainly (decision 0158): what sits where. */
+const TREE: [string, string][] = [
+  ["app/", "the routes: this case study, the working prototype, the mobile app, the wireframes"],
+  ["components/case · proto · mobile", "the case study, the prototype and the phone app, kept apart"],
+  ["content/", "the sample record and the page copy, as data separate from the components"],
+  ["lib/", "small shared helpers: the base path, contrast checks, list parsing"],
+  ["decisions/ · prompts/ · research/ · test/", "the trail: every decision, prompt, source and the approval-rule tests"],
 ];
 
 const CHANGES: { t: string; problem: string; change: string }[] = [
@@ -67,10 +76,25 @@ export function BuiltInCode() {
         ))}
       </ul>
 
-      <h3 className="mt-14 text-[1.5rem] font-medium leading-snug tracking-tight sm:text-[1.75rem]">Three changes I’d walk through</h3>
+      <h3 className="mt-14 text-[1.5rem] font-medium leading-snug tracking-tight sm:text-[1.75rem]">How the repo is laid out</h3>
       <p className="mt-3 max-w-[62ch] text-[17px] leading-relaxed text-ink-2">
-        The build decisions I’d open the repo to talk through in an interview. Each is a small change that keeps the
-        approval rule intact as the app grew.
+        One Next.js app on the App Router. The components are hand-built React, with no component kit, and the charts are
+        drawn in plain SVG and CSS, with no charting library. The sample data lives apart from the components, and the
+        decisions, prompts and tests sit in the open beside the code.
+      </p>
+      <dl className="mt-6 divide-y divide-[var(--rule)] border-y border-[var(--rule)]">
+        {TREE.map(([path, what]) => (
+          <div key={path} className="grid gap-1 py-3 sm:grid-cols-[18rem_1fr] sm:gap-6">
+            <dt className="font-mono text-[13px] text-ink">{path}</dt>
+            <dd className="text-[15px] leading-relaxed text-ink-2">{what}</dd>
+          </div>
+        ))}
+      </dl>
+
+      <h3 className="mt-14 text-[1.5rem] font-medium leading-snug tracking-tight sm:text-[1.75rem]">Three decisions that keep the rule</h3>
+      <p className="mt-3 max-w-[62ch] text-[17px] leading-relaxed text-ink-2">
+        The build has to hold one line: nothing reaches the record without a person. Three decisions keep that true as the
+        app grew.
       </p>
       <ol className="mt-6 grid gap-8 lg:grid-cols-3">
         {CHANGES.map((c, i) => (
