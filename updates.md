@@ -230,3 +230,4 @@ One line per commit: the commit message. Newest day at the bottom. Never rewrite
 - 2026-11-28: Research bars: hover a segment to see which products it counts (decision 0153).
 - 2026-11-28: So what do account managers want? drops its intro line.
 - 2026-11-28: Rethinking the journey moves up; the needs section drops its bottom padding.
+- 2026-11-28: journey After step reads Follow ups go straight to your to-do list.

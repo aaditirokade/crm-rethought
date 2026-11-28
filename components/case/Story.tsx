@@ -18,7 +18,7 @@ const ICON: Record<string, string> = {
   tasks: "M9 6h11M9 12h11M9 18h11M4 5.5l1 1 2-2M4 11.5l1 1 2-2M4 17.5l1 1 2-2",
 };
 const BEFORE: [string, string][] = [["Prep from five tabs", "tabs"], ["Take notes on paper", "paper"], ["Type the call in later", "type"], ["A promise slips", "slip"], ["The record goes stale", "stale"]];
-const AFTER: [string, string][] = [["Read the brief", "brief"], ["Talk", "talk"], ["Approve the drafted log", "approve"], ["Follow ups land on Your tasks", "tasks"]];
+const AFTER: [string, string][] = [["Read the brief", "brief"], ["Talk", "talk"], ["Approve the drafted log", "approve"], ["Follow ups go straight to your to-do list", "tasks"]];
 
 function Steps({ items, after = false }: { items: [string, string][]; after?: boolean }) {
   return (
