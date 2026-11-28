@@ -19,7 +19,7 @@ export function SiteNav() {
 
   return (
     <header className={`site-nav fixed inset-x-0 top-0 z-40 ${scrolled ? "px-4" : "px-0"}`}>
-      <nav aria-label="Site" className={`site-nav-bar mx-auto flex items-center justify-between ${scrolled ? "is-pill" : ""}`}>
+      <nav aria-label="Site" className={`site-nav-bar mx-auto flex items-center justify-start ${scrolled ? "is-pill" : ""}`}>
         <div className="group relative">
           {/* The site's home page lives outside this app's /groundwork base path, so next/link would point back into Groundwork. */}
           {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
@@ -35,15 +35,7 @@ export function SiteNav() {
             ))}
           </div>
         </div>
-        <div className="flex items-center gap-4 text-small font-medium sm:gap-6">
-          {/* /work forwards to the work on the portfolio home page; a plain link, since this app has its own base path. */}
-          <a href="/work" className="site-nav-link">
-            Work
-          </a>
-          <a href="/resume" className="site-nav-link">
-            Resume
-          </a>
-        </div>
+        {/* Nov 28, 2026: the Work and Resume links are gone; the AR mark still returns to the portfolio. */}
       </nav>
     </header>
   );

@@ -2,6 +2,7 @@
    the approval step, and what I'd do differently. A plan, not a result: Groundwork has no users yet. */
 
 import { BASE } from "@/lib/base";
+import { Demo } from "./Demo";
 
 
 /* Decision 0146: the meeting loop as Morning Crate and Firstword tell it on the portfolio: two cards side by side,
@@ -238,6 +239,11 @@ export function WhenWrong() {
   const chip = (t: string, on = false) => (
     <span className={`rounded-full border px-2 py-0.5 text-[12px] ${on ? "border-accent bg-accent text-accent-ink" : "border-[var(--rule)] text-ink-2"}`}>{t}</span>
   );
+  const CLIPS = [
+    { name: "confidence", alt: "Close up on a drafted line in Review: the pointer rests on its confidence, three bars, two filled, reading Confidence medium, check this." },
+    { name: "dismiss", alt: "Close up on a drafted line: the pointer dismisses it, picks Out of date from Wrong, Out of date and Wrong source, and Undo stays beside it." },
+    { name: "pattern", alt: "A second line is dismissed as Wrong source, then the page scrolls to What people corrected, which counts the reasons and says two corrections trace back to the same call." },
+  ];
   const panels: { title: string; body: string; ui: React.ReactNode }[] = [
     {
       title: "It says how sure it is",
@@ -294,7 +300,10 @@ export function WhenWrong() {
               <span className="text-ink-2">{i + 1}.</span> {p.title}
             </p>
             <p className="mt-1.5 text-[15px] leading-relaxed text-ink-2">{p.body}</p>
-            <div className="mt-3">{p.ui}</div>
+            {/* Decision 0155: each point shows its interaction, a short clip that zooms in on it and back out. */}
+            <div className="mt-3">
+              <Demo name={`wrong-${CLIPS[i].name}`} width={1200} height={900} alt={CLIPS[i].alt} />
+            </div>
           </li>
         ))}
       </ol>
