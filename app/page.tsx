@@ -11,6 +11,7 @@ import { BASE } from "@/lib/base";
 import { AskAnatomy } from "@/components/case/AskAnatomy";
 import { SiteNav } from "@/components/case/SiteNav";
 import { SectionRail } from "@/components/case/SectionRail";
+import { BackToTop } from "@/components/case/BackToTop";
 import { BuiltInCode } from "@/components/case/BuiltInCode";
 import { ApprovalExperiment, DirectionsNotTaken, LoopBeforeAfter, NextTime, WhenWrong } from "@/components/case/Story";
 
@@ -121,6 +122,7 @@ export default function Home() {
       <SiteNav />
 
       <ThemeButton />
+      <BackToTop />
 
       <SectionRail
         sections={[

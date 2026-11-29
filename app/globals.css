@@ -5139,3 +5139,62 @@ html:root[data-theme="dark"] .reach-toggle:focus-visible { outline-color: #eceef
   .rail-dot::before,
   .rail-tip { transition: none; }
 }
+
+/* Back to top (Nov 2026): matched to the theme switch, stacked just above it in the bottom right.
+   Fades and slides in once you're past the first screen; out of the way and untouchable until then. */
+.totop-fab {
+  position: fixed;
+  right: 1.25rem;
+  bottom: calc(1.25rem + 2.25rem + 0.5rem); /* one theme-fab height plus a gap above it */
+  z-index: 30;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink-2);
+  box-shadow: 0 6px 16px rgb(40 48 90 / 0.22);
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(8px);
+  pointer-events: none;
+  transition: color 300ms ease, opacity 300ms ease, transform 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.totop-fab.is-on {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+:root[data-theme="dark"] .totop-fab {
+  box-shadow: 0 6px 16px rgb(0 0 0 / 0.45);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .totop-fab {
+    box-shadow: 0 6px 16px rgb(0 0 0 / 0.45);
+  }
+}
+.totop-fab:hover,
+.totop-fab:focus-visible {
+  color: var(--ink);
+  transform: translateY(0) scale(1.08);
+  outline: none;
+}
+.totop-fab:focus-visible {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 35%, transparent), 0 6px 16px rgb(40 48 90 / 0.22);
+}
+.totop-fab:active {
+  transform: translateY(0) scale(0.92);
+}
+@media (prefers-reduced-motion: reduce) {
+  .totop-fab {
+    transition: opacity 200ms ease;
+  }
+  .totop-fab,
+  .totop-fab:hover,
+  .totop-fab:focus-visible,
+  .totop-fab:active {
+    transform: none;
+  }
+}
