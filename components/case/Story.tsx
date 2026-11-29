@@ -159,7 +159,7 @@ export function NextTime() {
   return (
     <div className="mt-10 border-t border-[var(--rule)] pt-6">
       <p className="text-small font-medium text-ink">What I’d do differently</p>
-      <p className="mt-3 max-w-3xl text-balance text-[1.35rem] font-medium leading-snug text-ink">
+      <p className="mt-2.5 max-w-3xl text-balance text-[1.15rem] font-medium leading-snug text-ink">
         Talk to account managers first. Real interviews would have tested the core bet sooner.
       </p>
     </div>

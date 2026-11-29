@@ -525,7 +525,7 @@ export default function Home() {
             {/* Nov 28, 2026: one soft periwinkle panel with plain bulleted questions, styled like Morning
                 Crate’s "What I’d measure next" but in Groundwork’s palette: the draft wash and periwinkle dots. */}
             <div className="rounded-3xl px-6 py-8 sm:px-10 sm:py-10" style={{ background: "var(--draft)" }}>
-              <h2 id="ch-09" className="text-[1.75rem] font-medium leading-tight tracking-tight sm:text-[2rem]">
+              <h2 id="ch-09" className="text-[1.4rem] font-medium leading-tight tracking-tight sm:text-[1.6rem]">
                 What I’d want to learn next, and how I’d measure it
               </h2>
               <ul className="mt-6 grid gap-x-10 gap-y-5 sm:grid-cols-3">
@@ -537,8 +537,8 @@ export default function Home() {
                   <li key={t} className="flex gap-3">
                     <span aria-hidden="true" className="mt-[0.6em] h-2 w-2 flex-none rounded-full" style={{ background: "var(--data)" }} />
                     <span>
-                      <span className="block text-xl font-medium leading-snug">{t}</span>
-                      <span className="mt-1.5 block text-[17px] leading-relaxed text-ink-2">{d}</span>
+                      <span className="block text-[1.05rem] font-medium leading-snug">{t}</span>
+                      <span className="mt-1 block text-[15px] leading-relaxed text-ink-2">{d}</span>
                     </span>
                   </li>
                 ))}
