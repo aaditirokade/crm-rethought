@@ -132,7 +132,7 @@ export function BuiltInCode() {
               <span className="text-ink-2">{i + 1}.</span> {c.t}
             </p>
             <p className="mt-3 text-small leading-relaxed text-ink-2">
-              <span className="font-medium text-ink">Problem. </span>
+              <span className="font-medium text-accent">Problem. </span>
               {c.problem}
             </p>
             <p className="mt-2 text-small leading-relaxed text-ink-2">
