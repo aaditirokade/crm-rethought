@@ -526,8 +526,7 @@ export default function Home() {
             {/* Nov 28, 2026: one soft periwinkle panel with plain bulleted questions, styled like Morning
                 Crate’s "What I’d measure next" but in Groundwork’s palette: the draft wash and periwinkle dots. */}
             <div className="rounded-3xl px-6 py-8 sm:px-10 sm:py-10" style={{ background: "var(--draft)" }}>
-              <p className="text-small text-ink-2">A concept, so no outcomes yet. What I’d measure:</p>
-              <h2 id="ch-09" className="mt-2 text-[1.75rem] font-medium leading-tight tracking-tight sm:text-[2rem]">
+              <h2 id="ch-09" className="text-[1.75rem] font-medium leading-tight tracking-tight sm:text-[2rem]">
                 What I’d want to learn next, and how I’d measure it
               </h2>
               <ul className="mt-6 grid gap-x-10 gap-y-5 sm:grid-cols-3">
