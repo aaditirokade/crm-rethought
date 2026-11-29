@@ -157,9 +157,9 @@ export function ApprovalExperiment() {
 /** What I'd do differently, inside the Next chapter. */
 export function NextTime() {
   return (
-    <div className="border-t border-[var(--rule)] pt-5">
-      <p className="font-medium text-ink">What I’d do differently</p>
-      <p className="mt-2">
+    <div className="mt-10 border-t border-[var(--rule)] pt-6">
+      <p className="text-small font-medium text-ink">What I’d do differently</p>
+      <p className="mt-3 max-w-3xl text-balance text-[1.35rem] font-medium leading-snug text-ink">
         Talk to account managers first. Real interviews would have tested the core bet sooner.
       </p>
     </div>

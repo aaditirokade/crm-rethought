@@ -517,7 +517,6 @@ export default function Home() {
               <li key={t} className="border-l-2 border-accent/40 pl-4"><p className="text-balance text-xl font-medium leading-snug">{t}</p><p className="mt-2 text-[17px] leading-relaxed text-ink-2">{d}</p></li>
             ))}
           </ul>
-          <div className="mt-8 max-w-[60ch] text-[17px] leading-relaxed text-ink-2"><NextTime /></div>
         </Part>
 
         <Part label="What’s next" id="whats-next">
@@ -544,6 +543,7 @@ export default function Home() {
                   </li>
                 ))}
               </ul>
+              <NextTime />
             </div>
           </section>
         </Part>
