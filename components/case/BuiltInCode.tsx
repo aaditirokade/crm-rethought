@@ -30,7 +30,7 @@ const CHANGES: { t: string; problem: string; change: string }[] = [
   {
     t: "The phone and web stay in step",
     problem: "The phone and the web had to show the same record.",
-    change: "They read and write the same record, so approving a line on one updates the other.",
+    change: "They read and write the same record, so the phone and the web stay in sync. Approve a line on one and the other updates with it.",
   },
   {
     t: "“Drafted”, but where?",
