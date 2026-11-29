@@ -107,8 +107,9 @@ export function BuiltInCode() {
         <a href="https://www.chartjs.org/docs/latest/" target="_blank" rel="noopener noreferrer" className="font-medium text-ink underline underline-offset-4">
           Chart.js
         </a>
-        . The portfolio map, the coverage bars and the trend lines are each built to answer one question, so a general
-        library would have been more to fight than to use.
+        . The portfolio map, the coverage bars and the trend lines are each shaped around one question, so none is a
+        standard chart a library hands you. Building them myself let me control exactly how each one looks and reads, and
+        keep them consistent with the rest of the case study instead of bending a library to fit.
       </p>
       <dl className="mt-6 divide-y divide-[var(--rule)] border-y border-[var(--rule)]">
         {TREE.map(([path, what]) => (
