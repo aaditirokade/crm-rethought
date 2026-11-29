@@ -10,6 +10,7 @@ import { ThemeButton } from "@/components/case/ThemeButton";
 import { BASE } from "@/lib/base";
 import { AskAnatomy } from "@/components/case/AskAnatomy";
 import { SiteNav } from "@/components/case/SiteNav";
+import { SectionRail } from "@/components/case/SectionRail";
 import { BuiltInCode } from "@/components/case/BuiltInCode";
 import { ApprovalExperiment, DirectionsNotTaken, LoopBeforeAfter, NextTime, WhenWrong } from "@/components/case/Story";
 
@@ -121,6 +122,21 @@ export default function Home() {
 
       <ThemeButton />
 
+      <SectionRail
+        sections={[
+          { id: "key-goal", label: "Key goal" },
+          { id: "context", label: "The context" },
+          { id: "challenge", label: "The challenge" },
+          { id: "research", label: "Research" },
+          { id: "rethinking", label: "Rethinking the journey" },
+          { id: "ideation", label: "Ideation" },
+          { id: "design", label: "Design" },
+          { id: "brand", label: "Brand and art direction" },
+          { id: "learnings", label: "Key learnings" },
+          { id: "whats-next", label: "What’s next" },
+        ]}
+      />
+
       {/* Same container, top padding and type as the Firstword case study, so the nav and title sit
           exactly in place on both (decision 0055). The tabs above the title were removed (decision 0056). */}
       <main id="main" className="mx-auto w-full max-w-6xl px-6 pb-20 pt-28 xl:max-w-7xl">
@@ -159,6 +175,7 @@ export default function Home() {
 
         {/* Decision 0139: the key goal and its facts, then the work itself, as on every case study of the portfolio. */}
         <KeyGoal
+          id="key-goal"
           facts={[["Role", "Research, design, front end"], ["When", "2026"], ["Platforms", "Desktop web and phone"], ["Built with", "Next.js, React, TypeScript"], ["Status", "A concept, built in code with tests"]]}
           live={<Links compact />}
         >
@@ -182,7 +199,7 @@ export default function Home() {
         </section>
 
         {/* Decision 0142: the background, with the numbers that frame it, before the problem. */}
-        <Part label="The context">
+        <Part label="The context" id="context">
           <section aria-labelledby="ctx-h">
             <h2 id="ctx-h" className="mt-3 max-w-[30ch] text-[1.75rem] font-medium leading-tight tracking-tight sm:text-[2rem]">AI now sits around the sales meeting</h2>
             {/* Decision 0150: beside the check it adds, a short clip zooms in on one line's source and opens it. */}
@@ -220,7 +237,7 @@ export default function Home() {
           </section>
         </Part>
 
-        <Part label="The challenge">
+        <Part label="The challenge" id="challenge">
           <Chapter
             n="01"
             kicker=""
@@ -241,7 +258,7 @@ export default function Home() {
 
         </Part>
 
-        <Part label="Research">
+        <Part label="Research" id="research">
           <Chapter
             n="02"
             kicker=""
@@ -291,16 +308,16 @@ export default function Home() {
           </section>
         </Part>
 
-        <Part label="Rethinking the journey">
+        <Part label="Rethinking the journey" id="rethinking">
           <LoopBeforeAfter />
         </Part>
 
-        <Part label="Ideation">
+        <Part label="Ideation" id="ideation">
           <DirectionsNotTaken />
           <WhenWrong />
         </Part>
 
-        <Part label="Design">
+        <Part label="Design" id="design">
           {/* Decision 0156: Ask and what the team sees are one section; the source is made once, then shown to be kept. */}
           <section aria-labelledby="ask-h" className="border-t border-[var(--rule)] py-16 lg:py-24">
             <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-16">
@@ -439,7 +456,7 @@ export default function Home() {
           <BuiltInCode />
         </Part>
 
-        <Part label="Brand and art direction">
+        <Part label="Brand and art direction" id="brand">
           <Chapter
             n="05"
             kicker=""
@@ -488,7 +505,7 @@ export default function Home() {
 
         </Part>
 
-        <Part label="Key learnings">
+        <Part label="Key learnings" id="learnings">
           <ul className="grid gap-6 sm:grid-cols-3">
             {[
               ["Compete on trust", "None of thirteen similar products shows a source on every AI line. That became the reason to exist."],
@@ -501,7 +518,7 @@ export default function Home() {
           <div className="mt-8 max-w-[60ch] text-[17px] leading-relaxed text-ink-2"><NextTime /></div>
         </Part>
 
-        <Part label="What’s next">
+        <Part label="What’s next" id="whats-next">
           <ApprovalExperiment />
           <Chapter
             n="09"

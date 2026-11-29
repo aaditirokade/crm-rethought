@@ -4368,14 +4368,15 @@ html:root .board-item.proto-card.pulse-glass:has(:focus-visible)::before {
   color: var(--ink-2);
   transition: transform 200ms ease;
 }
-.stage-chev.is-open {
+/* React Aria sets aria-expanded on the Select trigger (decision 0159). */
+.stage-field[aria-expanded="true"] .stage-chev {
   transform: rotate(180deg);
 }
+/* React Aria's Popover carries the trigger width and positions the panel; the panel keeps the card's look. */
+.stage-pop {
+  width: var(--trigger-width);
+}
 .stage-panel {
-  position: absolute;
-  top: calc(100% + 6px);
-  left: 0;
-  right: 0;
   z-index: 40;
   border: 1px solid var(--line);
   border-radius: 12px;
@@ -4398,20 +4399,18 @@ html[data-theme="dark"] .stage-panel {
   padding: 0.4rem 0.55rem;
   font-size: var(--text-small);
   cursor: pointer;
+  outline: none;
 }
-.stage-opt.is-active {
+.stage-opt[data-hovered],
+.stage-opt[data-focused] {
   background: var(--hover-wash);
+}
+.stage-opt[data-focus-visible] {
+  box-shadow: inset 0 0 0 2px var(--accent);
 }
 .stage-opt[aria-selected="true"] {
   font-weight: 600;
   color: var(--accent);
-}
-.stage-panel:focus-visible .stage-opt.is-active {
-  box-shadow: inset 0 0 0 2px var(--accent);
-}
-/* An open menu lifts its card above the cards below it. */
-.pipe-card:has(.stage-panel) {
-  z-index: 30;
 }
 
 /* Pipeline cards sit flat (decision 0125): no shadow, and nothing changes under the pointer; a thin line edges them.
@@ -5054,3 +5053,89 @@ html:root[data-theme="dark"] .reach-toggle:focus-visible { outline-color: #eceef
 /* Chapter 04's progression arrows (decision 0157): dotted connector, rotated for the down direction. */
 .dv-arrow { display: inline-flex; }
 .dv-arrow-down { transform: rotate(90deg); }
+
+/* Section rail (Nov 2026): a column of dots down the right edge, one per section. The dot for the
+   section in view fills with the rose accent; hover or focus shows the section name. Decoration over
+   the real headings, so it only appears on wide screens and where a pointer can hover. */
+.section-rail {
+  position: fixed;
+  right: max(0.9rem, env(safe-area-inset-right));
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 30;
+  display: none;
+}
+@media (min-width: 1280px) and (hover: hover) {
+  .section-rail { display: block; }
+}
+.section-rail ul {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.rail-dot {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.rail-dot::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--line-strong);
+  transition: transform 0.18s ease, background-color 0.18s ease;
+}
+.rail-dot:hover::before {
+  background: var(--ink-2);
+  transform: scale(1.25);
+}
+.rail-dot[aria-current="true"]::before {
+  background: var(--accent);
+  transform: scale(1.9);
+}
+.rail-dot:focus-visible {
+  outline: none;
+}
+.rail-dot:focus-visible::before {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 35%, transparent);
+}
+.rail-tip {
+  position: absolute;
+  right: calc(100% + 9px);
+  top: 50%;
+  transform: translateY(-50%) translateX(4px);
+  white-space: nowrap;
+  padding: 4px 9px;
+  border-radius: 7px;
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0.01em;
+  opacity: 0;
+  pointer-events: none;
+  box-shadow: 0 6px 18px -8px rgb(0 0 0 / 0.45);
+  transition: opacity 0.16s ease, transform 0.16s ease;
+}
+.rail-dot:hover .rail-tip,
+.rail-dot:focus-visible .rail-tip {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .rail-dot::before,
+  .rail-tip { transition: none; }
+}
