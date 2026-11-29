@@ -470,6 +470,13 @@ export default function Home() {
               Space and rules instead of boxes, one friendly typeface, and one material: soft periwinkle blocks with glass leaves, night periwinkle in the dark.
             </p>
             <p>
+              The typeface is{" "}
+              <a href="https://vercel.com/font" target="_blank" rel="noopener noreferrer" className="font-medium text-ink underline underline-offset-4">
+                Geist
+              </a>
+              , a plain, screen first sans that stays quiet and easy to read all day, from the dense tables to the small print, with its matching monospace for the numbers and IDs. A tool you sit in for hours needs type that gets out of the way.
+            </p>
+            <p>
               Rose is the one warm color, for the AI and the actions it asks for. Periwinkle carries the data.
             </p>
             <p>
