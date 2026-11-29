@@ -129,10 +129,15 @@ export function ApprovalExperiment() {
       <div className="mt-10 grid gap-6 sm:grid-cols-2">
         {(["lines", "meeting"] as const).map((v) => (
           <figure key={v}>
-            <figcaption className="mb-3 flex items-baseline justify-between gap-3">
+            <figcaption className="mb-2 flex items-baseline justify-between gap-3">
               <span className="font-medium">{v === "lines" ? "A · One line at a time" : "B · The meeting at once"}</span>
               <span className="text-small text-ink-2">{v === "lines" ? "Today’s design" : "The challenger"}</span>
             </figcaption>
+            <p className="mb-3 text-small leading-relaxed text-ink-2">
+              {v === "lines"
+                ? "You check each drafted line and approve, edit or dismiss it one at a time."
+                : "You read the whole meeting’s draft and approve it in a single action."}
+            </p>
             <MiniLog v={v} />
           </figure>
         ))}

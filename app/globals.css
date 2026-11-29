@@ -5072,7 +5072,7 @@ html:root[data-theme="dark"] .reach-toggle:focus-visible { outline-color: #eceef
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 7px;
+  gap: 5px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -5081,8 +5081,8 @@ html:root[data-theme="dark"] .reach-toggle:focus-visible { outline-color: #eceef
   position: relative;
   display: grid;
   place-items: center;
-  width: 16px;
-  height: 16px;
+  width: 14px;
+  height: 14px;
   padding: 0;
   border: 0;
   background: transparent;
@@ -5091,10 +5091,10 @@ html:root[data-theme="dark"] .reach-toggle:focus-visible { outline-color: #eceef
 }
 .rail-dot::before {
   content: "";
-  width: 5px;
-  height: 5px;
+  width: 4px;
+  height: 4px;
   border-radius: 999px;
-  background: var(--line-strong);
+  background: color-mix(in srgb, var(--line-strong) 45%, var(--line));
   transition: transform 0.18s ease, background-color 0.18s ease;
 }
 .rail-dot:hover::before {
@@ -5103,7 +5103,7 @@ html:root[data-theme="dark"] .reach-toggle:focus-visible { outline-color: #eceef
 }
 .rail-dot[aria-current="true"]::before {
   background: var(--accent);
-  transform: scale(1.9);
+  transform: scale(2.1);
 }
 .rail-dot:focus-visible {
   outline: none;
