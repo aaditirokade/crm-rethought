@@ -522,27 +522,31 @@ export default function Home() {
 
         <Part label="What’s next" id="whats-next">
           <ApprovalExperiment />
-          <Chapter
-            n="09"
-            kicker=""
-            title="What I’d want to learn next, and how I’d measure it"
-            visual={
-              <ul className="divide-y divide-[var(--rule)] border-y border-[var(--rule)]">
+          <section aria-labelledby="ch-09" className="border-t border-[var(--rule)] py-16 lg:py-24">
+            {/* Nov 28, 2026: one soft periwinkle panel with plain bulleted questions, styled like Morning
+                Crate’s "What I’d measure next" but in Groundwork’s palette: the draft wash and periwinkle dots. */}
+            <div className="rounded-3xl px-6 py-8 sm:px-10 sm:py-10" style={{ background: "var(--draft)" }}>
+              <p className="text-small text-ink-2">A concept, so no outcomes yet. What I’d measure:</p>
+              <h2 id="ch-09" className="mt-2 text-[1.75rem] font-medium leading-tight tracking-tight sm:text-[2rem]">
+                What I’d want to learn next, and how I’d measure it
+              </h2>
+              <ul className="mt-6 grid gap-x-10 gap-y-5 sm:grid-cols-3">
                 {[
                   ["Do people approve drafts as they are?", "Drafts approved without edits."],
                   ["Is the record more complete?", "Meetings logged within a day."],
                   ["Do people trust Ask?", "Answers opened to their source."],
                 ].map(([t, d]) => (
-                  <li key={t} className="open-row py-4">
-                    <span className="block font-medium">{t}</span>
-                    <span className="block text-small text-ink-2">{d}</span>
+                  <li key={t} className="flex gap-3">
+                    <span aria-hidden="true" className="mt-[0.6em] h-2 w-2 flex-none rounded-full" style={{ background: "var(--data)" }} />
+                    <span>
+                      <span className="block text-xl font-medium leading-snug">{t}</span>
+                      <span className="mt-1.5 block text-[17px] leading-relaxed text-ink-2">{d}</span>
+                    </span>
                   </li>
                 ))}
               </ul>
-            }
-          >
-            <p>A concept, so no outcomes yet. What I’d measure:</p>
-          </Chapter>
+            </div>
+          </section>
         </Part>
 
         <section aria-labelledby="try" className="border-t border-[var(--rule)] py-20 text-center">
