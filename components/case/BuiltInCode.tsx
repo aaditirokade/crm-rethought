@@ -95,7 +95,7 @@ export function BuiltInCode() {
         code.
       </p>
       <p className="mt-4 max-w-[62ch] text-[17px] leading-relaxed text-ink-2">
-        The charts are the one thing I conceived and built myself rather than reach for a charting library like{" "}
+        The charts are the one thing I built independently rather than reach for a charting library like{" "}
         <a href="https://recharts.org/" target="_blank" rel="noopener noreferrer" className="font-medium text-ink underline underline-offset-4">
           Recharts
         </a>
