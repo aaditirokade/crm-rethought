@@ -81,8 +81,12 @@ export function BuiltInCode() {
 
       <h3 className="mt-14 text-[1.5rem] font-medium leading-snug tracking-tight sm:text-[1.75rem]">How it’s organised</h3>
       <p className="mt-3 max-w-[62ch] text-[17px] leading-relaxed text-ink-2">
-        It’s all one Next.js project, so the case study, the prototype and the phone app share the same code. For the
-        fiddly interactive parts, like the pipeline menu and the draft buttons, I leaned on{" "}
+        It’s all one{" "}
+        <a href="https://nextjs.org/docs" target="_blank" rel="noopener noreferrer" className="font-medium text-ink underline underline-offset-4">
+          Next.js
+        </a>{" "}
+        project, so the case study, the prototype and the phone app share the same code. For the fiddly interactive
+        parts, like the pipeline menu and the draft buttons, I leaned on{" "}
         <a href="https://react-aria.adobe.com/" target="_blank" rel="noopener noreferrer" className="font-medium text-ink underline underline-offset-4">
           React Aria
         </a>
