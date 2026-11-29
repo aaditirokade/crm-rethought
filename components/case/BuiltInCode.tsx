@@ -25,7 +25,7 @@ const CHANGES: { t: string; problem: string; change: string }[] = [
   {
     t: "One gate for everything the AI writes",
     problem: "Every new way to reach the record was a chance to skip the review step.",
-    change: "Everything the AI writes goes through one gate, and a test checks that nothing slips past it.",
+    change: "Everything the AI writes lands as a pending line in one place, and only approving it and then saving can move it onto the record. A test runs the app with nothing approved and checks the record stays untouched.",
   },
   {
     t: "The phone and web stay in step",
