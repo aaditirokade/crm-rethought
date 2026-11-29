@@ -122,7 +122,7 @@ export function BuiltInCode() {
 
       <h3 className="mt-14 text-[1.5rem] font-medium leading-snug tracking-tight sm:text-[1.75rem]">Three decisions that keep the rule</h3>
       <p className="mt-3 max-w-[62ch] text-[17px] leading-relaxed text-ink-2">
-        The build has to hold one line: nothing reaches the record without a person. Three decisions keep that true as the
+        The build has to hold one line: nothing reaches the record without a person approving it. Three decisions keep that true as the
         app grew.
       </p>
       <ol className="mt-6 grid gap-8 lg:grid-cols-3">
