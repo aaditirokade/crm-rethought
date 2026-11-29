@@ -252,3 +252,4 @@ One line per commit: the commit message. Newest day at the bottom. Never rewrite
 - 2026-11-28: plainer build line, drop App Router jargon (one app, shared codebase).
 - 2026-11-28: soften the build section's tech jargon, frame it as a designer taking on the code with AI; plainer stack cards; drop commit/repo/App Router/ARIA wording and hyphenated compounds.
 - 2026-11-28: name Next.js in the organised paragraph and link it to its docs.
+- 2026-11-28: link Recharts, Nivo and Chart.js to their docs in the charts note.

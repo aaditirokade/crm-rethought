@@ -95,9 +95,20 @@ export function BuiltInCode() {
         code.
       </p>
       <p className="mt-4 max-w-[62ch] text-[17px] leading-relaxed text-ink-2">
-        The charts are the one thing I drew by hand rather than reach for a charting library like Recharts, Nivo or
-        Chart.js. The portfolio map, the coverage bars and the trend lines are each built to answer one question, so a
-        general library would have been more to fight than to use.
+        The charts are the one thing I drew by hand rather than reach for a charting library like{" "}
+        <a href="https://recharts.org/" target="_blank" rel="noopener noreferrer" className="font-medium text-ink underline underline-offset-4">
+          Recharts
+        </a>
+        ,{" "}
+        <a href="https://nivo.rocks/" target="_blank" rel="noopener noreferrer" className="font-medium text-ink underline underline-offset-4">
+          Nivo
+        </a>{" "}
+        or{" "}
+        <a href="https://www.chartjs.org/docs/latest/" target="_blank" rel="noopener noreferrer" className="font-medium text-ink underline underline-offset-4">
+          Chart.js
+        </a>
+        . The portfolio map, the coverage bars and the trend lines are each built to answer one question, so a general
+        library would have been more to fight than to use.
       </p>
       <dl className="mt-6 divide-y divide-[var(--rule)] border-y border-[var(--rule)]">
         {TREE.map(([path, what]) => (
