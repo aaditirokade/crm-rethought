@@ -62,7 +62,7 @@ export function BuiltInCode() {
             An AI CRM is mostly rules about trust, and they only feel real when you can approve a line and watch the record change.
           </p>
           <p>
-            I’m a designer, not a software engineer. I took on the code side with an AI pair so the rules would actually run,
+            Writing production code isn’t my usual craft. I took on the code side with an AI pair so the rules would actually run,
             reading every change and making the calls myself.
           </p>
         </div>
