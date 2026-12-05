@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
    aaditirokade.com: Key goal, The context, The challenge, Research, Rethinking the journey, Ideation, Design, Brand
    and art direction, Key learnings, What's next. The label sits in a narrow column on the left (above the part on
    small screens); the part's own sections keep their headlines. */
-export type PartLabel = "Key goal" | "The context" | "The challenge" | "Research" | "Rethinking the journey" | "Ideation" | "Design" | "Brand and art direction" | "Testing and iteration" | "Key learnings" | "What’s next";
+export type PartLabel = "Key goal" | "The context" | "The challenge" | "Research" | "Rethinking the journey" | "Ideation" | "Design" | "Brand and art direction" | "Testing and iteration" | "Key learnings" | "Production reality" | "What’s next";
 
 export function Part({ label, children, className = "", id }: { label: PartLabel; children: ReactNode; className?: string; id?: string }) {
   return (

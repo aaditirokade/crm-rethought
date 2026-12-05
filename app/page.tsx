@@ -164,6 +164,19 @@ export default function Home() {
               A CRM where AI preps, drafts and answers, every line shows its source, and nothing saves until a person approves.
               From research to a coded prototype.
             </p>
+            {/* Dec 2026: Project snapshot, the same three facts on every concept case study. */}
+            <dl className="mt-8 grid gap-5 border-t border-[var(--rule)] pt-6 sm:grid-cols-3">
+              {([
+                ["Status", "Self-initiated concept and a working Next.js, React and TypeScript prototype"],
+                ["Role", "End-to-end product strategy, UX/UI, design tokens and front-end build"],
+                ["Core bet", "Testing whether inline sources and a person approving every line make AI-drafted CRM updates trustworthy enough for daily use"],
+              ] as const).map(([k, v]) => (
+                <div key={k}>
+                  <dt className="text-[12.5px] font-semibold uppercase tracking-[0.12em] text-accent">{k}</dt>
+                  <dd className="mt-1.5 text-[15px] leading-relaxed text-ink-2">{v}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
           <div className="lg:col-span-4 lg:col-start-9 lg:self-end">
             <p className="text-[13px] font-semibold uppercase tracking-[0.14em] text-accent">What I’d measure</p>
@@ -383,7 +396,7 @@ export default function Home() {
               <li><span className="font-medium">Voice note:</span> <span className="text-ink-2">each sentence becomes a line to approve.</span></li>
             </ul>
             <p className="mt-6 text-small text-ink-2">
-              <Link href="/mobile" className="font-medium text-ink underline underline-offset-4">Try the working app</Link> with sample data.
+              <Link href="/mobile" className="font-medium text-ink underline underline-offset-4">Try the working app</Link> with synthetic account data.
             </p>
           </div>
           <div className="grid gap-10 sm:grid-cols-2 lg:col-span-8">
@@ -519,6 +532,26 @@ export default function Home() {
           </ul>
         </Part>
 
+        {/* Dec 2026: what would break first in production, and the first test with real users. */}
+        <Part label="Production reality" id="production">
+          <section aria-labelledby="prod-h">
+            <h2 id="prod-h" className="max-w-[30ch] text-[1.75rem] font-medium leading-tight tracking-tight sm:text-[2rem]">Production reality: trade-offs and what would break first</h2>
+            <ol className="mt-8 grid gap-4 lg:grid-cols-3">
+              {([
+                ["Approval fatigue vs. accuracy", "Requiring a manual click for every drafted CRM line protects data integrity, but if 90% of drafts need zero edits, human gating becomes pure friction. In production, I would track edit rates per field type to graduate low-risk updates to auto-save, while keeping deal-stage changes and risk flags human-gated."],
+                ["Conflicting account signals", "When an email thread sounds positive but product usage drops 40%, the interface cannot average those signals together. It must surface the contradiction side by side, so the account owner decides which signal carries weight."],
+                ["First validation test", "Observe 5 account managers reviewing AI-drafted call notes right after a customer meeting, to measure whether they actually open inline sources or approve drafts blindly under time pressure."],
+              ] as const).map(([t, d], i) => (
+                <li key={t} className="card-lift flex flex-col rounded-xl bg-surface p-5 sm:p-6">
+                  <span className="font-mono text-[13px] tracking-wide text-accent">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="mt-3 text-[17px] font-medium leading-snug">{t}</span>
+                  <span className="mt-2 text-[15px] leading-relaxed text-ink-2">{d}</span>
+                </li>
+              ))}
+            </ol>
+          </section>
+        </Part>
+
         <Part label="What’s next" id="whats-next">
           <ApprovalExperiment />
           <section aria-labelledby="ch-09" className="border-t border-[var(--rule)] py-16 lg:py-24">
@@ -555,7 +588,8 @@ export default function Home() {
               Try it.
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-[17px] leading-relaxed text-ink-2">
-              Ask, approve, make a list. Next: real interviews.
+              Ask, approve, make a list. Built using synthetic account datasets and structured scenario testing to pressure-test
+              AI trust patterns, citation inspection and approval friction before live user testing.
             </p>
             <div className="mt-8">
               <Links big center />
