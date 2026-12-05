@@ -89,12 +89,12 @@ export function Review() {
         </div>
       ) : (
         <div className="mt-8 space-y-8">
-          {/* Meetings take the full width; what Ask drafted and what the AI spotted sit side by side (decision 0123). */}
+          {/* Meetings take the full width; what Ask drafted and what the AI spotted sit side by side from 1024px (decision 0123; was 1280px, Dec 2026). */}
           {groups.filter((g) => !paired(g.origin.key)).map((g) => (
             <Group key={g.origin.key} {...g} />
           ))}
           {groups.some((g) => paired(g.origin.key)) ? (
-            <div className={`grid gap-8 ${groups.filter((g) => paired(g.origin.key)).length > 1 ? "xl:grid-cols-2" : ""}`}>
+            <div className={`grid gap-8 ${groups.filter((g) => paired(g.origin.key)).length > 1 ? "lg:grid-cols-2" : ""}`}>
               {groups
                 .filter((g) => paired(g.origin.key))
                 .sort((x, y) => (x.origin.key === "opps" ? 1 : 0) - (y.origin.key === "opps" ? 1 : 0))
